@@ -60,9 +60,9 @@ showLastUpdated: true
 {% for t in s.types %}
 <section aria-labelledby="{{ t.type }}-heading" id="{{ t.type }}" class="border-top pt-4 mt-5">
   <h2 id="{{ t.type }}-heading">
-    {% if t.type == 'active' %}<i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-    {% elif t.type == 'redirect' %}<i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
-    {% elif t.type == 'inaccessible' %}<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+    {% if t.type == 'active' %}<i class="fa-solid fa-circle-check text-success" aria-hidden="true"></i>
+    {% elif t.type == 'redirect' %}<i class="fa-solid fa-arrow-right-arrow-left text-warning" aria-hidden="true"></i>
+    {% elif t.type == 'inaccessible' %}<i class="fa-solid fa-circle-xmark text-danger" aria-hidden="true"></i>
     {% endif %}
     {{ t.heading }}
   </h2>
