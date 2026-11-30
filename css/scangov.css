@@ -1721,20 +1721,8 @@ svg.fa-circle-check {
     fill: var(--bs-success);
 }
 
-svg.fa-circle-xmark {
-    fill: var(--bs-danger);
-}
-
-svg.fa-circle-exclamation {
-    fill: var(--bs-warning);
-}
-
 svg.fa-circle-right {
     fill: var(--bs-info);
-}
-
-svg.fa-arrow-right-arrow-left {
-    fill: var(--bs-warning);
 }
 
 /* Images */
@@ -1979,6 +1967,11 @@ a[href$=".gif"]::after {
     background-repeat: no-repeat;
 }
 
+/* The file type SVGs are black, so invert them on the dark background */
+:root:not([data-bs-theme=light]) a:is([href$=".doc"], [href$=".docx"], [href$=".ppt"], [href$=".pptx"], [href$=".xls"], [href$=".xlsx"], [href$=".pdf"], [href$=".mp3"], [href$=".mp4"], [href$=".avi"], [href$=".mpg"], [href$=".mpeg"], [href$=".mov"], [href$=".wmv"], [href$=".mkv"], [href$=".jpg"], [href$=".jpeg"], [href$=".png"], [href$=".gif"])::after {
+    filter: invert(1);
+}
+
 a[href$=".doc"]::after,
 a[href$=".docx"]::after {
     background-image: url(/assets/font-awesome/svgs/solid/file-word.svg);
@@ -2032,7 +2025,7 @@ a[href$=".mp4"]::after {
 }
 
 .fa-circle-exclamation {
-    color: #ffbc78 !important;
+    color: #ffbc78;
 }
 
 .fa-circle-plus,
@@ -2156,11 +2149,7 @@ a[href$=".mp4"]::after {
 }
 
 .fa-arrow-right-arrow-left {
-    color: #face00 !important;
-}
-
-.fa-diamond-turn-right {
-    color: #face00 !important;
+    color: #c3ebfa;
 }
 
 .fa-arrow-pointer {
@@ -2234,10 +2223,6 @@ a[href$=".mp4"]::after {
 
 .fa-circle-check {
     color: var(--bs-success) !important;
-}
-
-.fa-circle-xmark {
-    color: #e41d3d !important;
 }
 
 .fa-link-slash {
@@ -2664,6 +2649,47 @@ a .fa-up-right-from-square {
     color: #ffbc78 !important;
 }
 
+.fa-calendar-check {
+    color: #a8f2ff;
+}
+
+.fa-city {
+    color: #b7f5bd;
+}
+
+.fa-clipboard,
+.fa-table-list {
+    color: #7efbe1;
+}
+
+.fa-coins,
+.fa-trophy {
+    color: #ffe396;
+}
+
+.fa-flag-usa {
+    color: #b0d0f0;
+}
+
+.fa-gift {
+    color: #ffb4cf;
+}
+
+.fa-pen {
+    color: #d5bfff;
+}
+
+.fa-volume-high {
+    color: #c3ebfa;
+}
+
+/* Icons inside alerts and warning text take the surrounding color */
+.alert .fa-triangle-exclamation:not([class*="text-"]),
+.alert .fa-circle-exclamation:not([class*="text-"]),
+.text-warning .fa-triangle-exclamation:not([class*="text-"]) {
+    color: inherit;
+}
+
 /* Icons — light mode: inherit surrounding text color instead of individual accent colors.
    Excludes icons that carry their own Bootstrap text-color utility (e.g. the sidebar's
    pass/fail status dots, .text-success/.text-danger up/down changelog arrows) - those are
@@ -2678,18 +2704,9 @@ a .fa-up-right-from-square {
     color: inherit !important;
 }
 
-/* svg/use icons (as opposed to <i> font-glyph icons) render from a <symbol> defined
-   once in the hidden sprite sheet (svgsprites.mjs) and cloned via <use> at each call
-   site. Browsers differ on whether currentColor for that clone resolves against the
-   symbol's own class list or the call site's wrapping <svg class="fa-solid ...">, so
-   both are set explicitly (not "inherit", an actual value) to cover either resolution
-   path regardless of engine. */
-[data-bs-theme=light] symbol[data-prefix="fas"]:not([class*="text-"]),
-[data-bs-theme=light] symbol[data-prefix="far"]:not([class*="text-"]),
-[data-bs-theme=light] symbol[data-prefix="fab"]:not([class*="text-"]) {
-    color: var(--bs-body-color) !important;
-    fill: var(--bs-body-color) !important;
-}
+/* Sprite icons (<svg class="fa-solid fa-X"><use>) take their color from the outer <svg>.
+   Don't style the <symbol> or give it an icon class: browsers apply those rules to the
+   <use> clone differently, which overrides the color set on the outer <svg>. */
 
 /* Icons inside a plain link (sidebar nav, table cells, card links, breadcrumbs, etc.)
    should read as body text color, not link-blue - "inherit" above only works when the
@@ -2705,62 +2722,6 @@ a .fa-up-right-from-square {
     fill: var(--bs-body-color) !important;
 }
 
-/* Icons rendered via the <svg><use> sprite pattern (as opposed to <i> font-glyph
-   icons): currentColor can resolve against either the calling <svg> or the hidden
-   <symbol> definition depending on browser engine (see comment above on symbol
-   coverage), and the symbol itself carries the same fa-* class too - so any icon
-   used this way needs its own direct, theme-scoped override rather than relying
-   solely on the wrapper matching .fa-solid or the anchor-context rule above. Add
-   new icon classes here as the <svg class="fa-solid fa-X"><use>... pattern picks
-   up more icons (get-profile-000siteslug-details.mjs, get-docs.mjs, etc). */
-[data-bs-theme=light] .fa-universal-access:not([class*="text-"]),
-[data-bs-theme=light] .fa-bolt:not([class*="text-"]),
-[data-bs-theme=light] .fa-circle-question:not([class*="text-"]),
-[data-bs-theme=light] .fa-certificate:not([class*="text-"]),
-[data-bs-theme=light] .fa-scroll:not([class*="text-"]),
-[data-bs-theme=light] .fa-robot:not([class*="text-"]),
-[data-bs-theme=light] .fa-hand-pointer:not([class*="text-"]),
-[data-bs-theme=light] .fa-shield-halved:not([class*="text-"]),
-[data-bs-theme=light] .fa-truck-ramp-box:not([class*="text-"]),
-[data-bs-theme=light] .fa-circle-info:not([class*="text-"]),
-[data-bs-theme=light] .fa-user-group:not([class*="text-"]),
-[data-bs-theme=light] .fa-spray-can-sparkles:not([class*="text-"]),
-[data-bs-theme=light] .fa-sliders:not([class*="text-"]),
-[data-bs-theme=light] .fa-timeline:not([class*="text-"]),
-[data-bs-theme=light] .fa-circle-nodes:not([class*="text-"]),
-[data-bs-theme=light] .fa-scale-balanced:not([class*="text-"]),
-[data-bs-theme=light] .fa-link:not([class*="text-"]),
-[data-bs-theme=light] .fa-wand-magic-sparkles:not([class*="text-"]),
-[data-bs-theme=light] .fa-window-maximize:not([class*="text-"]),
-[data-bs-theme=light] .fa-copy:not([class*="text-"]),
-[data-bs-theme=light] .fa-rotate-left:not([class*="text-"]),
-[data-bs-theme=light] .fa-link-slash:not([class*="text-"]),
-[data-bs-theme=light] .fa-concierge-bell:not([class*="text-"]),
-[data-bs-theme=light] .fa-table:not([class*="text-"]),
-[data-bs-theme=light] .fa-circle-play:not([class*="text-"]),
-[data-bs-theme=light] .fa-download:not([class*="text-"]),
-[data-bs-theme=light] .fa-bullhorn:not([class*="text-"]),
-[data-bs-theme=light] .fa-filter:not([class*="text-"]),
-[data-bs-theme=light] .fa-graduation-cap:not([class*="text-"]),
-[data-bs-theme=light] .fa-chart-simple:not([class*="text-"]),
-[data-bs-theme=light] .fa-photo-film:not([class*="text-"]),
-[data-bs-theme=light] .fa-crown:not([class*="text-"]),
-[data-bs-theme=light] .fa-user-shield:not([class*="text-"]),
-[data-bs-theme=light] .fa-wave-square:not([class*="text-"]),
-[data-bs-theme=light] .fa-ranking-star:not([class*="text-"]),
-[data-bs-theme=light] .fa-book-open:not([class*="text-"]),
-[data-bs-theme=light] .fa-file-lines:not([class*="text-"]),
-[data-bs-theme=light] .fa-bars-progress:not([class*="text-"]),
-[data-bs-theme=light] .fa-star-half-stroke:not([class*="text-"]),
-[data-bs-theme=light] .fa-star:not([class*="text-"]),
-[data-bs-theme=light] .fa-arrow-right-to-bracket:not([class*="text-"]),
-[data-bs-theme=light] .fa-check-circle:not([class*="text-"]),
-[data-bs-theme=light] .fa-square-check:not([class*="text-"]),
-[data-bs-theme=light] .fa-note-sticky:not([class*="text-"]) {
-    color: var(--bs-body-color) !important;
-    fill: var(--bs-body-color) !important;
-}
-
 /* Exceptions to the inherit-text-color rule above: these keep a fixed, meaningful color
    regardless of theme rather than blending into surrounding text. Selectors here need to
    match the blanket rule's specificity (three class-tier selectors) to win - a plain
@@ -2770,28 +2731,20 @@ a .fa-up-right-from-square {
     color: #e41d3d !important;
 }
 
-/* Status icons (pass/redirect/inaccessible/warning) keep their semantic color in light mode instead of
-   blending into body text - matches how .text-success/.text-danger utility icons
-   are already excluded from the blanket rule above. */
+/* Status color is opt-in through .text-success / .text-warning / .text-danger, except the
+   pass icon, which stays green. The light-mode values are darker than the card
+   backgrounds so text and icons reach 4.5:1 on white. */
 [data-bs-theme=light] .fa-circle-check:not([class*="text-"]) {
-    color: var(--bs-success) !important;
-    fill: var(--bs-success) !important;
+    color: #4f7a14 !important;
+    fill: #4f7a14 !important;
 }
 
-[data-bs-theme=light] .fa-circle-xmark:not([class*="text-"]) {
-    color: #e41d3d !important;
-    fill: #e41d3d !important;
+[data-bs-theme=light] .text-success {
+    color: #4f7a14 !important;
 }
 
-[data-bs-theme=light] .fa-arrow-right-arrow-left:not([class*="text-"]),
-[data-bs-theme=light] .fa-diamond-turn-right:not([class*="text-"]) {
-    color: var(--bs-warning) !important;
-    fill: var(--bs-warning) !important;
-}
-
-[data-bs-theme=light] .fa-triangle-exclamation:not([class*="text-"]) {
-    color: var(--bs-danger) !important;
-    fill: var(--bs-danger) !important;
+[data-bs-theme=light] .text-warning {
+    color: #8a6d00 !important;
 }
 
 /* Opt-out marker for a status icon used decoratively (e.g. a "Risks" card label,
