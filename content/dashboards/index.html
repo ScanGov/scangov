@@ -21,7 +21,7 @@ keywords: dashboards, rankings, pulse, issues
 <h2 id="pulse">Pulse</h2>
 <p>How scores are distributed and where sites fail, for every site on the list and for each group.</p>
 <ul class="list-inline">
-  {% for pp in pulsePages %}<li class="list-inline-item mb-2"><a class="btn btn-outline-secondary btn-sm" href="{{ pp.permalink }}">{{ pp.label }} <span class="text-muted">({{ pp.summary.scoredCount | numberFormat }})</span></a></li>{% endfor %}
+  {% for pp in pulsePages %}<li class="list-inline-item mb-2"><a class="btn btn-outline-primary btn-sm" href="{{ pp.permalink }}">{{ pp.label }} <span class="text-muted">({{ pp.summary.scoredCount | numberFormat }})</span></a></li>{% endfor %}
 </ul>
 
 <h2 id="issues">Issues</h2>
@@ -40,7 +40,7 @@ keywords: dashboards, rankings, pulse, issues
 <h2 id="rankings">Rankings hubs</h2>
 <p><a href="/rankings/">All sites</a>, then one hub per group. The states, cities, counties and education hubs carry charts and a map; federal is a ranked table.</p>
 <ul class="list-inline">
-  {% for g in groupSummaries %}<li class="list-inline-item mb-2"><a class="btn btn-outline-secondary btn-sm" href="{{ g.hub }}">{{ g.label }} <span class="text-muted">({{ g.scoredCount | numberFormat }})</span></a></li>{% endfor %}
+  {% for g in groupSummaries %}<li class="list-inline-item mb-2"><a class="btn btn-outline-primary btn-sm" href="{{ g.hub }}">{{ g.label }} <span class="text-muted">({{ g.scoredCount | numberFormat }})</span></a></li>{% endfor %}
 </ul>
 
 <h2 id="maps">Maps</h2>
