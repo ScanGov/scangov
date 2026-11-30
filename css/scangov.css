@@ -2690,6 +2690,23 @@ a .fa-up-right-from-square {
     color: inherit;
 }
 
+/* A status color utility on an icon wins over the icon's own color. The element name adds just
+   enough specificity to beat the !important icon rules above. */
+i.text-success,
+svg.text-success {
+    color: rgba(var(--bs-success-rgb), var(--bs-text-opacity, 1)) !important;
+}
+
+i.text-warning,
+svg.text-warning {
+    color: rgba(var(--bs-warning-rgb), var(--bs-text-opacity, 1)) !important;
+}
+
+i.text-danger,
+svg.text-danger {
+    color: rgba(var(--bs-danger-rgb), var(--bs-text-opacity, 1)) !important;
+}
+
 /* Icons — light mode: inherit surrounding text color instead of individual accent colors.
    Excludes icons that carry their own Bootstrap text-color utility (e.g. the sidebar's
    pass/fail status dots, .text-success/.text-danger up/down changelog arrows) - those are
