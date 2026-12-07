@@ -190,6 +190,21 @@ export default async function(eleventyConfig) {
         return findAuditAttributeInfo(scorekey, attrKey)
     })
 
+    // WCAG 2.2 AA count for a site's accessibility results: how many checks that
+    // test a Level A or AA criterion ran, and how many failed. Related mappings do
+    // not count. Same rule as wcagInTarget in my.scangov.com at its default target.
+    eleventyConfig.addFilter('wcagSummary', (results) => {
+        let tested = 0
+        let failing = 0
+        for (const [attrKey, passed] of Object.entries(results || {})) {
+            const wcag = findAuditAttributeInfo('accessibility', attrKey)?.wcag
+            if (!wcag || wcag.related || wcag.level === 'AAA') continue
+            tested++
+            if (!passed) failing++
+        }
+        return { tested, failing }
+    })
+
     eleventyConfig.addFilter('getCategoryGuidance', (scorekey) => {
         const seen = new Set()
         const result = []
