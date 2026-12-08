@@ -57,14 +57,41 @@ permalink: "{{ ip.permalink }}"
   <p>{{ catInfo.risk }}</p>
 </section>
 
-<section aria-labelledby="what-we-check" style="content-visibility:auto;contain-intrinsic-size:auto 30rem">
+{# The accessibility table is too tall, and too different in height on a phone, for a placeholder size. #}
+<section aria-labelledby="what-we-check"{% if t != "accessibility" %} style="content-visibility:auto;contain-intrinsic-size:auto 30rem"{% endif %}>
   <h2 id="what-we-check">What we check</h2>
   <p>{{ catInfo.standardsDescription }}</p>
+  {% if t == "accessibility" %}
+  <p>The last column shows the Web Content Accessibility Guidelines (WCAG) rule each check tests. <a href="https://docs.scangov.org/wcag/">How ScanGov checks WCAG</a></p>
+  <div class="table-responsive">
+    <table class="table" data-sortable>
+      <caption class="visually-hidden">{{ catInfo.displayName }} standards</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="text-nowrap">Standards {% include "sort-icons.html" %}</th>
+          <th scope="col" data-sort-method="none">Description</th>
+          <th scope="col" class="text-nowrap">WCAG {% include "sort-icons.html" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for attr in catInfo.attributes | sort(false, false, "displayName") %}
+        <tr>
+          <td data-sort="{{ attr.displayName }}"><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr.displayName }}</a></td>
+          <td>{{ attr.description }}</td>
+          {% set wcagInfo = attr.wcag | directWcag %}
+          {% include "wcag-cell.html" %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
   <ul>
     {% for attr in catInfo.attributes | sort(false, false, "displayName") %}
     <li><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr.displayName }}</a>: {{ attr.description }}</li>
     {% endfor %}
   </ul>
+  {% endif %}
   {% set guidance = t | getCategoryGuidance %}
   {% if guidance.length %}
   <p>{{ catInfo.guidanceDescription }} Guidance:

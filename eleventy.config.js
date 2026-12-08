@@ -12,6 +12,7 @@ import * as fs from 'fs'
 import pluginFilters from './_config/filters.js'
 import fontAwesomePlugin from '@11ty/font-awesome'
 import { loadAudits } from './scripts/load-audits.js'
+import { indexAttributes, directWcag, wcagSummary } from './scripts/wcag.js'
 import { sitemapSectionFor } from './scripts/sitemap-sections.js';
 import slimHtmlPlugin from './_config/slim-html.js';
 import { isCore, isProfiles, isSingle, describeRole } from './_config/build-role.js';
@@ -33,6 +34,7 @@ export default async function(eleventyConfig) {
     // (scripts/load-audits.js): local file on the dev server or with
     // SCANGOV_AUDITS_PATH, GitHub main otherwise.
     const audits = await loadAudits();
+    const attributeIndex = indexAttributes(audits);
 
     eleventyConfig.addPlugin(fontAwesomePlugin)
 
@@ -162,33 +164,25 @@ export default async function(eleventyConfig) {
         })
     })
 
-    // Look up display name for an attribute key from audits.json; returns the key itself if not found
-    function findAuditDisplayName(scorekey, attrKey) {
-        if (audits[scorekey] && audits[scorekey].attributes) {
-            for (const attrEl of audits[scorekey].attributes) {
-                if (attrEl.key === attrKey || attrEl.scorekey === attrKey) {
-                    return attrEl.displayName
-                }
-            }
-        }
-        return attrKey
-    }
-
     // Look up full attribute info from audits.json; returns null if not found
     function findAuditAttributeInfo(scorekey, attrKey) {
-        if (audits[scorekey] && audits[scorekey].attributes) {
-            for (const attrEl of audits[scorekey].attributes) {
-                if (attrEl.key === attrKey || attrEl.scorekey === attrKey) {
-                    return attrEl
-                }
-            }
-        }
-        return null
+        return attributeIndex.get(scorekey)?.get(attrKey) || null
+    }
+
+    // Look up display name for an attribute key from audits.json; returns the key itself if not found
+    function findAuditDisplayName(scorekey, attrKey) {
+        const attrInfo = findAuditAttributeInfo(scorekey, attrKey)
+        return attrInfo ? attrInfo.displayName : attrKey
     }
 
     eleventyConfig.addFilter('findAuditAttribute', (log, scorekey, attrKey) => {
         return findAuditAttributeInfo(scorekey, attrKey)
     })
+
+    // WCAG 2.2 AA count for a site's accessibility results, and a check's WCAG
+    // mapping for the WCAG column (scripts/wcag.js).
+    eleventyConfig.addFilter('wcagSummary', (results) => wcagSummary(results, attributeIndex.get('accessibility')))
+    eleventyConfig.addFilter('directWcag', (wcag) => directWcag(wcag))
 
     eleventyConfig.addFilter('getCategoryGuidance', (scorekey) => {
         const seen = new Set()
