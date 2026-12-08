@@ -57,7 +57,8 @@ permalink: "{{ ip.permalink }}"
   <p>{{ catInfo.risk }}</p>
 </section>
 
-<section aria-labelledby="what-we-check" style="content-visibility:auto;contain-intrinsic-size:auto 30rem">
+{# The accessibility table is too tall, and too different in height on a phone, for a placeholder size. #}
+<section aria-labelledby="what-we-check"{% if t != "accessibility" %} style="content-visibility:auto;contain-intrinsic-size:auto 30rem"{% endif %}>
   <h2 id="what-we-check">What we check</h2>
   <p>{{ catInfo.standardsDescription }}</p>
   {% if t == "accessibility" %}
@@ -67,9 +68,9 @@ permalink: "{{ ip.permalink }}"
       <caption class="visually-hidden">{{ catInfo.displayName }} standards</caption>
       <thead>
         <tr>
-          <th scope="col" class="text-nowrap">Standards <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
+          <th scope="col" class="text-nowrap">Standards {% include "sort-icons.html" %}</th>
           <th scope="col" data-sort-method="none">Description</th>
-          <th scope="col" class="text-nowrap">WCAG <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
+          <th scope="col" class="text-nowrap">WCAG {% include "sort-icons.html" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -77,7 +78,7 @@ permalink: "{{ ip.permalink }}"
         <tr>
           <td data-sort="{{ attr.displayName }}"><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr.displayName }}</a></td>
           <td>{{ attr.description }}</td>
-          {% set wcagInfo = attr.wcag %}
+          {% set wcagInfo = attr.wcag | directWcag %}
           {% include "wcag-cell.html" %}
         </tr>
         {% endfor %}

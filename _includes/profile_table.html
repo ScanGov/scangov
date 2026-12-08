@@ -3,9 +3,9 @@
     <caption class="visually-hidden">Compliance status by standard</caption>
     <thead>
       <tr>
-        <th scope="col" class="text-nowrap" data-sort-default>Status <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
-        <th scope="col" class="text-nowrap">Standards <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
-        {% if scorekey == "accessibility" %}<th scope="col" class="text-nowrap">WCAG <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>{% endif %}
+        <th scope="col" class="text-nowrap" data-sort-default>Status {% include "sort-icons.html" %}</th>
+        <th scope="col" class="text-nowrap">Standards {% include "sort-icons.html" %}</th>
+        {% if showWcag %}<th scope="col" class="text-nowrap">WCAG {% include "sort-icons.html" %}</th>{% endif %}
       </tr>
     </thead>
     <tbody id="table-compliance-{{ scorekey }}">
@@ -39,8 +39,8 @@
                 {{ attrKey }}
               {% endif %}
             </td>
-            {% if scorekey == "accessibility" %}
-            {% set wcagInfo = attrInfo.wcag if attrInfo else "" %}
+            {% if showWcag %}
+            {% set wcagInfo = attrInfo.wcag | directWcag if attrInfo else null %}
             {% include "wcag-cell.html" %}
             {% endif %}
           </tr>

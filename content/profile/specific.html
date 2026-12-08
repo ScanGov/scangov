@@ -157,7 +157,7 @@ eleventyComputed:
               <p class="display-1">{% if noWcag %}-{% else %}{{ wcag.failing }}{% endif %}</p>
             </div>
             <div class="card-footer">
-              {% if noWcag %}-{% else %}{{ wcag.failing }} of {{ wcag.tested }} tested checks fail. Homepage only. Automated checks cover only part of the Web Content Accessibility Guidelines (WCAG).{% endif %}
+              {% if noWcag %}-{% else %}Out of {{ wcag.tested }} automated Web Content Accessibility Guidelines (WCAG) Level A and AA checks on the homepage. Automated checks can't find every issue.{% endif %}
             </div>
           </div>
         </div>
@@ -166,6 +166,7 @@ eleventyComputed:
       <div class="row">
         <div class="col-12">
           <h2 class="my-3">Standards</h2>
+            {% set showWcag = scorekey == "accessibility" %}
             {% include "profile_table.html" %}
         </div>
       </div>

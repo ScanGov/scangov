@@ -13,7 +13,7 @@
   The sort key is the first criterion as zero-padded digits, so 1.4.3 sorts before 1.4.10. No dots:
   tablesort's number plugin would read "01.04.03" as 1.04.
 #}
-{%- if wcagInfo and wcagInfo.criteria and not wcagInfo.related -%}
+{%- if wcagInfo and wcagInfo.criteria and wcagInfo.criteria.length and not wcagInfo.related -%}
 <td{% if wcagCellClass %} class="{{ wcagCellClass }}"{% endif %} data-sort="{% for part in wcagInfo.criteria[0].num.split('.') %}{{ ('0' ~ part).slice(-2) }}{% endfor %}">
   {% for criterion in wcagInfo.criteria %}<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/{{ criterion.id }}">{{ criterion.num }} {{ criterion.name | escape }}</a>, Level {{ wcagInfo.level }}</div>{% endfor %}
 </td>
