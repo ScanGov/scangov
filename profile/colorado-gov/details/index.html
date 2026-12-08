@@ -525,7 +525,7 @@ Email
 <div id="specific-accessibility">
 <h2 class="my-3" id="grade-score">Grade / score</h2>
 <div class="row g-3 pb-3 mb-3 border-bottom">
-<div class="col-12 col-sm-12 col-md-6 d-flex align-items-stretch">
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 <div class="card card-grade text-bg-secondary" id="grade-card-accessibility">
 <div class="card-header">
 Grade
@@ -540,7 +540,7 @@ Grade
 </div>
 </div>
 </div>
-<div class="col-12 col-sm-12 col-md-6 d-flex align-items-stretch">
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 <div class="card" id="score-accessibility">
 <div class="card-header">
 Score
@@ -560,6 +560,22 @@ Score
 </div>
 </div>
 </div>
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
+<div class="card" id="wcag-card">
+<div class="card-header">
+WCAG 2.2 AA issues
+<a href="https://docs.scangov.org/wcag/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about WCAG 2.2 AA issues" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="How ScanGov checks sites against WCAG. <a href=&quot;https://docs.scangov.org/wcag/&quot;>Learn more</a>">
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
+</a>
+</div>
+<div class="card-body text-center">
+<p class="display-1">-</p>
+</div>
+<div class="card-footer">
+-
+</div>
+</div>
+</div>
 </div>
 <div class="row">
 <div class="col-12">
@@ -569,8 +585,12 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">WCAG <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-accessibility">
@@ -604,6 +624,9 @@ Status
 <p>What we use to grade accessibility:</p>
 <ul>
 <li><a href="https://standards.scangov.org/wcag">Web Content Accessibility Guidelines (WCAG)</a></li>
+<li><a href="https://standards.scangov.org/section-508">Section 508</a></li>
+<li><a href="https://standards.scangov.org/28-cfr-part-35">28 CFR Part 35</a></li>
+<li><a href="https://standards.scangov.org/wai-aria">WAI-ARIA</a></li>
 </ul>
 <h3 id="grades-scores">Grades/scores</h3>
 <ul>
@@ -664,8 +687,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-botability">
@@ -763,8 +788,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-security">
@@ -863,8 +890,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-usability">
@@ -962,8 +991,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-readability">

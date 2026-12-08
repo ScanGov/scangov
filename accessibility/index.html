@@ -273,79 +273,460 @@ Email
 <p>People with disabilities need equal access to information and services online.</p>
 <p>People with disabilities cannot use your site.</p>
 </section>
-<section aria-labelledby="what-we-check" style="content-visibility:auto;contain-intrinsic-size:auto 30rem">
+<section aria-labelledby="what-we-check">
 <h2 id="what-we-check">What we check</h2>
 <p>Standards for making your website usable by people with disabilities.</p>
-<ul>
-<li><a href="https://standards.scangov.org/definition-list">&lt;dl&gt;&#39;s contain only properly-ordered &lt;dt&gt; and &lt;dd&gt; groups, &lt;script&gt;, &lt;template&gt; or &lt;div&gt; elements</a>: Definition lists use correct markup so screen readers can announce them properly.</li>
-<li><a href="https://standards.scangov.org/frame-title">&lt;frame&gt; or &lt;iframe&gt; elements have a title</a>: Embedded frames have titles so screen readers can describe their content.</li>
-<li><a href="https://standards.scangov.org/html-has-lang">&lt;html&gt; element has a [lang] attribute</a>: The page declares its language so screen readers use the correct voice.</li>
-<li><a href="https://standards.scangov.org/html-lang-valid">&lt;html&gt; element has a valid value for its [lang] attribute</a>: The page has a valid language code so screen readers pronounce content correctly.</li>
-<li><a href="https://standards.scangov.org/html-xml-lang-mismatch">&lt;html&gt; element has an [xml:lang] attribute with the same base language as the [lang] attribute</a>: The page&#39;s language setting is consistent so screen readers pronounce content correctly.</li>
-<li><a href="https://standards.scangov.org/input-image-alt">&lt;input type=&quot;image&quot;&gt; elements have [alt] text</a>: Image buttons have alt text that describes their action.</li>
-<li><a href="https://standards.scangov.org/object-alt">&lt;object&gt; elements have alternate text</a>: Embedded objects have alt text so screen readers can describe their content.</li>
-<li><a href="https://standards.scangov.org/td-has-header">&lt;td&gt; elements in a large &lt;table&gt; have one or more table headers</a>: Each cell in a large table is linked to a header so screen readers can navigate it.</li>
-<li><a href="https://standards.scangov.org/th-has-data-cells">&lt;th&gt; elements and elements with [role=&quot;columnheader&quot;/&quot;rowheader&quot;] have data cells they describe</a>: Table headers have associated data cells.</li>
-<li><a href="https://standards.scangov.org/video-caption">&lt;video&gt; elements contain a &lt;track&gt; element with [kind=&quot;captions&quot;]</a>: Videos include captions for users who are deaf or hard of hearing.</li>
-<li><a href="https://standards.scangov.org/accesskeys">[accesskey] values are unique</a>: Each access key shortcut is unique so keyboard navigation works correctly.</li>
-<li><a href="https://standards.scangov.org/aria-valid-attr">[aria-*] attributes are valid and not misspelled</a>: Accessibility attributes use valid, recognized names.</li>
-<li><a href="https://standards.scangov.org/aria-valid-attr-value">[aria-*] attributes have valid values</a>: Accessibility attributes use valid values so screen readers can interpret them.</li>
-<li><a href="https://standards.scangov.org/aria-allowed-attr">[aria-*] attributes match their roles</a>: Accessibility attributes are only used where they are supported.</li>
-<li><a href="https://standards.scangov.org/aria-hidden-focus">[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents</a>: Interactive elements are not hidden from screen reader users.</li>
-<li><a href="https://standards.scangov.org/aria-hidden-body">[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;</a>: The page body is not hidden from screen readers.</li>
-<li><a href="https://standards.scangov.org/valid-lang">[lang] attributes have a valid value</a>: Language codes on page elements are valid so screen readers pronounce content correctly.</li>
-<li><a href="https://standards.scangov.org/aria-roles">[role] values are valid</a>: Accessibility roles use valid, recognized values.</li>
-<li><a href="https://standards.scangov.org/aria-required-parent">[role]s are contained by their required parent element</a>: Interactive elements are nested inside the correct parent container.</li>
-<li><a href="https://standards.scangov.org/aria-required-attr">[role]s have all required [aria-*] attributes</a>: Accessibility roles include all required attributes so screen readers can describe the element.</li>
-<li><a href="https://standards.scangov.org/meta-viewport">[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5</a>: The page allows users to zoom in on mobile devices.</li>
-<li><a href="https://standards.scangov.org/empty-heading">All heading elements contain content</a>: Headings have visible, descriptive text so screen readers can announce them.</li>
-<li><a href="https://standards.scangov.org/aria-conditional-attr">ARIA attributes are used as specified for the element&#39;s role</a>: Accessibility attributes are only used when the element&#39;s role allows them.</li>
-<li><a href="https://standards.scangov.org/duplicate-id-aria">ARIA IDs are unique</a>: Each element has a unique ID so screen readers can reference it correctly.</li>
-<li><a href="https://standards.scangov.org/aria-input-field-name">ARIA input fields have accessible names</a>: Form input fields have labels that screen readers can announce.</li>
-<li><a href="https://standards.scangov.org/aria-meter-name">ARIA meter elements have accessible names</a>: Meter elements have labels so screen readers can announce their value.</li>
-<li><a href="https://standards.scangov.org/aria-progressbar-name">ARIA progressbar elements have accessible names</a>: Progress bars have labels so screen readers can describe their status.</li>
-<li><a href="https://standards.scangov.org/aria-toggle-field-name">ARIA toggle fields have accessible names</a>: Toggle controls have labels that screen readers can announce.</li>
-<li><a href="https://standards.scangov.org/aria-tooltip-name">ARIA tooltip elements have accessible names</a>: Tooltips have labels so screen readers can describe their content.</li>
-<li><a href="https://standards.scangov.org/aria-treeitem-name">ARIA treeitem elements have accessible names</a>: Tree navigation items have labels that screen readers can announce.</li>
-<li><a href="https://standards.scangov.org/color-contrast">Background and foreground colors have a sufficient contrast ratio</a>: Text and background colors meet minimum contrast ratios.</li>
-<li><a href="https://standards.scangov.org/aria-command-name">button, link, and menuitem elements have accessible names</a>: Buttons, links, and menu items have labels that screen readers can announce.</li>
-<li><a href="https://standards.scangov.org/button-name">Buttons have an accessible name</a>: Buttons have labels so screen readers can describe their action.</li>
-<li><a href="https://standards.scangov.org/td-headers-attr">Cells in a &lt;table&gt; element that use the [headers] attribute refer to table cells within the same table</a>: Table data cells correctly reference their header cells.</li>
-<li><a href="https://standards.scangov.org/charset">Character encoding</a>: The page declares its character encoding so text displays correctly.</li>
-<li><a href="https://standards.scangov.org/dlitem">Definition list items are wrapped in &lt;dl&gt; elements</a>: Definition list items are nested inside the correct parent element.</li>
-<li><a href="https://standards.scangov.org/aria-deprecated-role">Deprecated ARIA roles were not used</a>: Accessibility roles use current, supported values.</li>
-<li><a href="https://standards.scangov.org/document-title">Document has a &lt;title&gt; element</a>: The page has a descriptive title visible in browser tabs and search results.</li>
-<li><a href="https://standards.scangov.org/landmark-one-main">Document has a main landmark</a>: The page has exactly one main content area so screen readers can navigate to it.</li>
-<li><a href="https://standards.scangov.org/aria-prohibited-attr">Elements use only permitted ARIA attributes</a>: Accessibility attributes are not used where they are prohibited.</li>
-<li><a href="https://standards.scangov.org/aria-required-children">Elements with an ARIA [role] that require children to contain a specific [role] have all required children</a>: Interactive groups contain all the child elements they need to work correctly.</li>
-<li><a href="https://standards.scangov.org/aria-dialog-name">Elements with role=&quot;dialog&quot; or role=&quot;alertdialog&quot; have accessible names</a>: Dialog boxes have labels so screen readers can describe their purpose.</li>
-<li><a href="https://standards.scangov.org/aria-text">Elements with the role=text attribute do not have focusable descendents</a>: Text groupings do not hide interactive elements from screen readers.</li>
-<li><a href="https://standards.scangov.org/label-content-name-mismatch">Elements with visible text labels have matching accessible names</a>: A button or link&#39;s visible label matches what screen readers announce.</li>
-<li><a href="https://standards.scangov.org/label">Form elements have associated labels</a>: Form fields have labels so screen readers can identify them.</li>
-<li><a href="https://standards.scangov.org/heading-order">Heading elements appear in a sequentially-descending order</a>: Page headings follow a logical order without skipping levels.</li>
-<li><a href="https://standards.scangov.org/identical-links-same-purpose">Identical links have the same purpose</a>: Links to the same destination have consistent text across the page.</li>
-<li><a href="https://standards.scangov.org/image-aspect-ratio">Image aspect ratio</a>: Images display at their intended proportions.</li>
-<li><a href="https://standards.scangov.org/image-redundant-alt">Image elements do not have [alt] attributes that are redundant text</a>: Image alt text does not duplicate the surrounding visible text.</li>
-<li><a href="https://standards.scangov.org/image-alt">Image elements have [alt] attributes</a>: Images have descriptive alt text or are marked as decorative.</li>
-<li><a href="https://standards.scangov.org/input-button-name">Input buttons have discernible text</a>: Input buttons have labels so screen readers can describe their action.</li>
-<li><a href="https://standards.scangov.org/link-in-text-block">Links are distinguishable without relying on color</a>: Links in body text are visually distinct from surrounding text, not by color alone.</li>
-<li><a href="https://standards.scangov.org/link-name">Links have a discernible name</a>: Links have unique, descriptive text so users know where they go.</li>
-<li><a href="https://standards.scangov.org/listitem">List items (&lt;li&gt;) are contained within &lt;ul&gt;, &lt;ol&gt; or &lt;menu&gt; parent elements</a>: List items are nested inside a valid parent list element.</li>
-<li><a href="https://standards.scangov.org/list">Lists contain only &lt;li&gt; elements and script supporting elements (&lt;script&gt; and &lt;template&gt;)</a>: Lists use correct markup so screen readers can announce them properly.</li>
-<li><a href="https://standards.scangov.org/tabindex">No element has a [tabindex] value greater than 0</a>: The page uses natural keyboard tab order without manual overrides.</li>
-<li><a href="https://standards.scangov.org/form-field-multiple-labels">No form fields have multiple labels</a>: Each form field has only one label so screen readers announce it correctly.</li>
-<li><a href="https://standards.scangov.org/select-name">Select elements have associated label elements</a>: Dropdown menus have labels so screen readers can identify them.</li>
-<li><a href="https://standards.scangov.org/skip-link">Skip links are focusable</a>: Skip links are visible and reachable by keyboard so users can bypass navigation.</li>
-<li><a href="https://standards.scangov.org/table-duplicate-name">Tables have different content in the summary attribute and &lt;caption&gt;</a>: Table captions and summaries have different content.</li>
-<li><a href="https://standards.scangov.org/table-fake-caption">Tables use &lt;caption&gt; instead of cells with the [colspan] attribute to indicate a caption</a>: Tables use the caption element to label their content.</li>
-<li><a href="https://standards.scangov.org/meta-refresh">The document does not use &lt;meta http-equiv=&quot;refresh&quot;&gt;</a>: The page does not use automatic refresh or redirect tags.</li>
-<li><a href="https://standards.scangov.org/bypass">The page contains a heading, skip link, or landmark region</a>: The page has a skip link so keyboard users can bypass repeated navigation.</li>
-<li><a href="https://standards.scangov.org/target-size">Touch targets have sufficient size and spacing</a>: Buttons and interactive elements are large enough to tap easily on touch screens.</li>
-<li><a href="https://standards.scangov.org/aria-allowed-role">Uses ARIA roles only on compatible elements</a>: Accessibility roles are only applied to elements that support them.</li>
-<li><a href="https://standards.scangov.org/doctype">Valid doctype</a>: The page has a doctype declaration so browsers render it correctly.</li>
-</ul>
+<p>The last column shows the Web Content Accessibility Guidelines (WCAG) rule each check tests. <a href="https://docs.scangov.org/wcag/">How ScanGov checks WCAG</a></p>
+<div class="table-responsive">
+<table class="table" data-sortable="">
+<caption class="visually-hidden">Accessibility standards</caption>
+<thead>
+<tr>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" data-sort-method="none">Description</th>
+<th scope="col" class="text-nowrap">WCAG <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-sort="&lt;dl&gt;&#39;s contain only properly-ordered &lt;dt&gt; and &lt;dd&gt; groups, &lt;script&gt;, &lt;template&gt; or &lt;div&gt; elements"><a href="https://standards.scangov.org/definition-list">&lt;dl&gt;&#39;s contain only properly-ordered &lt;dt&gt; and &lt;dd&gt; groups, &lt;script&gt;, &lt;template&gt; or &lt;div&gt; elements</a></td>
+<td>Definition lists use correct markup so screen readers can announce them properly.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;frame&gt; or &lt;iframe&gt; elements have a title"><a href="https://standards.scangov.org/frame-title">&lt;frame&gt; or &lt;iframe&gt; elements have a title</a></td>
+<td>Embedded frames have titles so screen readers can describe their content.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;html&gt; element has a [lang] attribute"><a href="https://standards.scangov.org/html-has-lang">&lt;html&gt; element has a [lang] attribute</a></td>
+<td>The page declares its language so screen readers use the correct voice.</td>
+<td data-sort="030101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page">3.1.1 Language of Page</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;html&gt; element has a valid value for its [lang] attribute"><a href="https://standards.scangov.org/html-lang-valid">&lt;html&gt; element has a valid value for its [lang] attribute</a></td>
+<td>The page has a valid language code so screen readers pronounce content correctly.</td>
+<td data-sort="030101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page">3.1.1 Language of Page</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;html&gt; element has an [xml:lang] attribute with the same base language as the [lang] attribute"><a href="https://standards.scangov.org/html-xml-lang-mismatch">&lt;html&gt; element has an [xml:lang] attribute with the same base language as the [lang] attribute</a></td>
+<td>The page&#39;s language setting is consistent so screen readers pronounce content correctly.</td>
+<td data-sort="030101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page">3.1.1 Language of Page</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;input type=&quot;image&quot;&gt; elements have [alt] text"><a href="https://standards.scangov.org/input-image-alt">&lt;input type=&quot;image&quot;&gt; elements have [alt] text</a></td>
+<td>Image buttons have alt text that describes their action.</td>
+<td data-sort="010101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a>, Level A</div><div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;object&gt; elements have alternate text"><a href="https://standards.scangov.org/object-alt">&lt;object&gt; elements have alternate text</a></td>
+<td>Embedded objects have alt text so screen readers can describe their content.</td>
+<td data-sort="010101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;td&gt; elements in a large &lt;table&gt; have one or more table headers"><a href="https://standards.scangov.org/td-has-header">&lt;td&gt; elements in a large &lt;table&gt; have one or more table headers</a></td>
+<td>Each cell in a large table is linked to a header so screen readers can navigate it.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;th&gt; elements and elements with [role=&quot;columnheader&quot;/&quot;rowheader&quot;] have data cells they describe"><a href="https://standards.scangov.org/th-has-data-cells">&lt;th&gt; elements and elements with [role=&quot;columnheader&quot;/&quot;rowheader&quot;] have data cells they describe</a></td>
+<td>Table headers have associated data cells.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="&lt;video&gt; elements contain a &lt;track&gt; element with [kind=&quot;captions&quot;]"><a href="https://standards.scangov.org/video-caption">&lt;video&gt; elements contain a &lt;track&gt; element with [kind=&quot;captions&quot;]</a></td>
+<td>Videos include captions for users who are deaf or hard of hearing.</td>
+<td data-sort="010202">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded">1.2.2 Captions (Prerecorded)</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[accesskey] values are unique"><a href="https://standards.scangov.org/accesskeys">[accesskey] values are unique</a></td>
+<td>Each access key shortcut is unique so keyboard navigation works correctly.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="[aria-*] attributes are valid and not misspelled"><a href="https://standards.scangov.org/aria-valid-attr">[aria-*] attributes are valid and not misspelled</a></td>
+<td>Accessibility attributes use valid, recognized names.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[aria-*] attributes have valid values"><a href="https://standards.scangov.org/aria-valid-attr-value">[aria-*] attributes have valid values</a></td>
+<td>Accessibility attributes use valid values so screen readers can interpret them.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[aria-*] attributes match their roles"><a href="https://standards.scangov.org/aria-allowed-attr">[aria-*] attributes match their roles</a></td>
+<td>Accessibility attributes are only used where they are supported.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents"><a href="https://standards.scangov.org/aria-hidden-focus">[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents</a></td>
+<td>Interactive elements are not hidden from screen reader users.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;"><a href="https://standards.scangov.org/aria-hidden-body">[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;</a></td>
+<td>The page body is not hidden from screen readers.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div><div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[lang] attributes have a valid value"><a href="https://standards.scangov.org/valid-lang">[lang] attributes have a valid value</a></td>
+<td>Language codes on page elements are valid so screen readers pronounce content correctly.</td>
+<td data-sort="030102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts">3.1.2 Language of Parts</a>, Level AA</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[role] values are valid"><a href="https://standards.scangov.org/aria-roles">[role] values are valid</a></td>
+<td>Accessibility roles use valid, recognized values.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[role]s are contained by their required parent element"><a href="https://standards.scangov.org/aria-required-parent">[role]s are contained by their required parent element</a></td>
+<td>Interactive elements are nested inside the correct parent container.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[role]s have all required [aria-*] attributes"><a href="https://standards.scangov.org/aria-required-attr">[role]s have all required [aria-*] attributes</a></td>
+<td>Accessibility roles include all required attributes so screen readers can describe the element.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5"><a href="https://standards.scangov.org/meta-viewport">[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5</a></td>
+<td>The page allows users to zoom in on mobile devices.</td>
+<td data-sort="010404">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text">1.4.4 Resize Text</a>, Level AA</div>
+</td>
+</tr>
+<tr>
+<td data-sort="All heading elements contain content"><a href="https://standards.scangov.org/empty-heading">All heading elements contain content</a></td>
+<td>Headings have visible, descriptive text so screen readers can announce them.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="ARIA attributes are used as specified for the element&#39;s role"><a href="https://standards.scangov.org/aria-conditional-attr">ARIA attributes are used as specified for the element&#39;s role</a></td>
+<td>Accessibility attributes are only used when the element&#39;s role allows them.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA IDs are unique"><a href="https://standards.scangov.org/duplicate-id-aria">ARIA IDs are unique</a></td>
+<td>Each element has a unique ID so screen readers can reference it correctly.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA input fields have accessible names"><a href="https://standards.scangov.org/aria-input-field-name">ARIA input fields have accessible names</a></td>
+<td>Form input fields have labels that screen readers can announce.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA meter elements have accessible names"><a href="https://standards.scangov.org/aria-meter-name">ARIA meter elements have accessible names</a></td>
+<td>Meter elements have labels so screen readers can announce their value.</td>
+<td data-sort="010101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA progressbar elements have accessible names"><a href="https://standards.scangov.org/aria-progressbar-name">ARIA progressbar elements have accessible names</a></td>
+<td>Progress bars have labels so screen readers can describe their status.</td>
+<td data-sort="010101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA toggle fields have accessible names"><a href="https://standards.scangov.org/aria-toggle-field-name">ARIA toggle fields have accessible names</a></td>
+<td>Toggle controls have labels that screen readers can announce.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA tooltip elements have accessible names"><a href="https://standards.scangov.org/aria-tooltip-name">ARIA tooltip elements have accessible names</a></td>
+<td>Tooltips have labels so screen readers can describe their content.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="ARIA treeitem elements have accessible names"><a href="https://standards.scangov.org/aria-treeitem-name">ARIA treeitem elements have accessible names</a></td>
+<td>Tree navigation items have labels that screen readers can announce.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Background and foreground colors have a sufficient contrast ratio"><a href="https://standards.scangov.org/color-contrast">Background and foreground colors have a sufficient contrast ratio</a></td>
+<td>Text and background colors meet minimum contrast ratios.</td>
+<td data-sort="010403">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">1.4.3 Contrast (Minimum)</a>, Level AA</div>
+</td>
+</tr>
+<tr>
+<td data-sort="button, link, and menuitem elements have accessible names"><a href="https://standards.scangov.org/aria-command-name">button, link, and menuitem elements have accessible names</a></td>
+<td>Buttons, links, and menu items have labels that screen readers can announce.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Buttons have an accessible name"><a href="https://standards.scangov.org/button-name">Buttons have an accessible name</a></td>
+<td>Buttons have labels so screen readers can describe their action.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Cells in a &lt;table&gt; element that use the [headers] attribute refer to table cells within the same table"><a href="https://standards.scangov.org/td-headers-attr">Cells in a &lt;table&gt; element that use the [headers] attribute refer to table cells within the same table</a></td>
+<td>Table data cells correctly reference their header cells.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Character encoding"><a href="https://standards.scangov.org/charset">Character encoding</a></td>
+<td>The page declares its character encoding so text displays correctly.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Definition list items are wrapped in &lt;dl&gt; elements"><a href="https://standards.scangov.org/dlitem">Definition list items are wrapped in &lt;dl&gt; elements</a></td>
+<td>Definition list items are nested inside the correct parent element.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Deprecated ARIA roles were not used"><a href="https://standards.scangov.org/aria-deprecated-role">Deprecated ARIA roles were not used</a></td>
+<td>Accessibility roles use current, supported values.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Document has a &lt;title&gt; element"><a href="https://standards.scangov.org/document-title">Document has a &lt;title&gt; element</a></td>
+<td>The page has a descriptive title visible in browser tabs and search results.</td>
+<td data-sort="020402">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled">2.4.2 Page Titled</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Document has a main landmark"><a href="https://standards.scangov.org/landmark-one-main">Document has a main landmark</a></td>
+<td>The page has exactly one main content area so screen readers can navigate to it.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Elements use only permitted ARIA attributes"><a href="https://standards.scangov.org/aria-prohibited-attr">Elements use only permitted ARIA attributes</a></td>
+<td>Accessibility attributes are not used where they are prohibited.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Elements with an ARIA [role] that require children to contain a specific [role] have all required children"><a href="https://standards.scangov.org/aria-required-children">Elements with an ARIA [role] that require children to contain a specific [role] have all required children</a></td>
+<td>Interactive groups contain all the child elements they need to work correctly.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Elements with role=&quot;dialog&quot; or role=&quot;alertdialog&quot; have accessible names"><a href="https://standards.scangov.org/aria-dialog-name">Elements with role=&quot;dialog&quot; or role=&quot;alertdialog&quot; have accessible names</a></td>
+<td>Dialog boxes have labels so screen readers can describe their purpose.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Elements with the role=text attribute do not have focusable descendents"><a href="https://standards.scangov.org/aria-text">Elements with the role=text attribute do not have focusable descendents</a></td>
+<td>Text groupings do not hide interactive elements from screen readers.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Elements with visible text labels have matching accessible names"><a href="https://standards.scangov.org/label-content-name-mismatch">Elements with visible text labels have matching accessible names</a></td>
+<td>A button or link&#39;s visible label matches what screen readers announce.</td>
+<td data-sort="020503">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name">2.5.3 Label in Name</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Form elements have associated labels"><a href="https://standards.scangov.org/label">Form elements have associated labels</a></td>
+<td>Form fields have labels so screen readers can identify them.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Heading elements appear in a sequentially-descending order"><a href="https://standards.scangov.org/heading-order">Heading elements appear in a sequentially-descending order</a></td>
+<td>Page headings follow a logical order without skipping levels.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Identical links have the same purpose"><a href="https://standards.scangov.org/identical-links-same-purpose">Identical links have the same purpose</a></td>
+<td>Links to the same destination have consistent text across the page.</td>
+<td data-sort="020409">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only">2.4.9 Link Purpose (Link Only)</a>, Level AAA</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Image aspect ratio"><a href="https://standards.scangov.org/image-aspect-ratio">Image aspect ratio</a></td>
+<td>Images display at their intended proportions.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Image elements do not have [alt] attributes that are redundant text"><a href="https://standards.scangov.org/image-redundant-alt">Image elements do not have [alt] attributes that are redundant text</a></td>
+<td>Image alt text does not duplicate the surrounding visible text.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Image elements have [alt] attributes"><a href="https://standards.scangov.org/image-alt">Image elements have [alt] attributes</a></td>
+<td>Images have descriptive alt text or are marked as decorative.</td>
+<td data-sort="010101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Input buttons have discernible text"><a href="https://standards.scangov.org/input-button-name">Input buttons have discernible text</a></td>
+<td>Input buttons have labels so screen readers can describe their action.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Links are distinguishable without relying on color"><a href="https://standards.scangov.org/link-in-text-block">Links are distinguishable without relying on color</a></td>
+<td>Links in body text are visually distinct from surrounding text, not by color alone.</td>
+<td data-sort="010401">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color">1.4.1 Use of Color</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Links have a discernible name"><a href="https://standards.scangov.org/link-name">Links have a discernible name</a></td>
+<td>Links have unique, descriptive text so users know where they go.</td>
+<td data-sort="020404">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context">2.4.4 Link Purpose (In Context)</a>, Level A</div><div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="List items (&lt;li&gt;) are contained within &lt;ul&gt;, &lt;ol&gt; or &lt;menu&gt; parent elements"><a href="https://standards.scangov.org/listitem">List items (&lt;li&gt;) are contained within &lt;ul&gt;, &lt;ol&gt; or &lt;menu&gt; parent elements</a></td>
+<td>List items are nested inside a valid parent list element.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Lists contain only &lt;li&gt; elements and script supporting elements (&lt;script&gt; and &lt;template&gt;)"><a href="https://standards.scangov.org/list">Lists contain only &lt;li&gt; elements and script supporting elements (&lt;script&gt; and &lt;template&gt;)</a></td>
+<td>Lists use correct markup so screen readers can announce them properly.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="No element has a [tabindex] value greater than 0"><a href="https://standards.scangov.org/tabindex">No element has a [tabindex] value greater than 0</a></td>
+<td>The page uses natural keyboard tab order without manual overrides.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="No form fields have multiple labels"><a href="https://standards.scangov.org/form-field-multiple-labels">No form fields have multiple labels</a></td>
+<td>Each form field has only one label so screen readers announce it correctly.</td>
+<td data-sort="030302">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions">3.3.2 Labels or Instructions</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Select elements have associated label elements"><a href="https://standards.scangov.org/select-name">Select elements have associated label elements</a></td>
+<td>Dropdown menus have labels so screen readers can identify them.</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Skip links are focusable"><a href="https://standards.scangov.org/skip-link">Skip links are focusable</a></td>
+<td>Skip links are visible and reachable by keyboard so users can bypass navigation.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Tables have different content in the summary attribute and &lt;caption&gt;"><a href="https://standards.scangov.org/table-duplicate-name">Tables have different content in the summary attribute and &lt;caption&gt;</a></td>
+<td>Table captions and summaries have different content.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Tables use &lt;caption&gt; instead of cells with the [colspan] attribute to indicate a caption"><a href="https://standards.scangov.org/table-fake-caption">Tables use &lt;caption&gt; instead of cells with the [colspan] attribute to indicate a caption</a></td>
+<td>Tables use the caption element to label their content.</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="The document does not use &lt;meta http-equiv=&quot;refresh&quot;&gt;"><a href="https://standards.scangov.org/meta-refresh">The document does not use &lt;meta http-equiv=&quot;refresh&quot;&gt;</a></td>
+<td>The page does not use automatic refresh or redirect tags.</td>
+<td data-sort="020201">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable">2.2.1 Timing Adjustable</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="The page contains a heading, skip link, or landmark region"><a href="https://standards.scangov.org/bypass">The page contains a heading, skip link, or landmark region</a></td>
+<td>The page has a skip link so keyboard users can bypass repeated navigation.</td>
+<td data-sort="020401">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks">2.4.1 Bypass Blocks</a>, Level A</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Touch targets have sufficient size and spacing"><a href="https://standards.scangov.org/target-size">Touch targets have sufficient size and spacing</a></td>
+<td>Buttons and interactive elements are large enough to tap easily on touch screens.</td>
+<td data-sort="020508">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">2.5.8 Target Size (Minimum)</a>, Level AA</div>
+</td>
+</tr>
+<tr>
+<td data-sort="Uses ARIA roles only on compatible elements"><a href="https://standards.scangov.org/aria-allowed-role">Uses ARIA roles only on compatible elements</a></td>
+<td>Accessibility roles are only applied to elements that support them.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+<tr>
+<td data-sort="Valid doctype"><a href="https://standards.scangov.org/doctype">Valid doctype</a></td>
+<td>The page has a doctype declaration so browsers render it correctly.</td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>Policy and guidance that supports web accessibility for people with disabilities. Guidance:
-<a href="https://standards.scangov.org/wcag">Web Content Accessibility Guidelines (WCAG)</a>.</p>
+<a href="https://standards.scangov.org/wcag">Web Content Accessibility Guidelines (WCAG)</a>, <a href="https://standards.scangov.org/section-508">Section 508</a>, <a href="https://standards.scangov.org/28-cfr-part-35">28 CFR Part 35</a>, <a href="https://standards.scangov.org/wai-aria">WAI-ARIA</a>.</p>
 </section>
 <section aria-labelledby="how-sites-score" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
 <h2 id="how-sites-score">How sites score</h2>

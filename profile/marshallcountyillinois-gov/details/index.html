@@ -522,7 +522,7 @@ Email
 <div id="specific-accessibility">
 <h2 class="my-3" id="grade-score">Grade / score</h2>
 <div class="row g-3 pb-3 mb-3 border-bottom">
-<div class="col-12 col-sm-12 col-md-6 d-flex align-items-stretch">
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 <div class="card card-grade text-bg-success" id="grade-card-accessibility">
 <div class="card-header">
 Grade
@@ -537,7 +537,7 @@ A
 </div>
 </div>
 </div>
-<div class="col-12 col-sm-12 col-md-6 d-flex align-items-stretch">
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 <div class="card" id="score-accessibility">
 <div class="card-header">
 Score
@@ -557,6 +557,22 @@ Score
 </div>
 </div>
 </div>
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
+<div class="card" id="wcag-card">
+<div class="card-header">
+WCAG 2.2 AA issues
+<a href="https://docs.scangov.org/wcag/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about WCAG 2.2 AA issues" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="How ScanGov checks sites against WCAG. <a href=&quot;https://docs.scangov.org/wcag/&quot;>Learn more</a>">
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
+</a>
+</div>
+<div class="card-body text-center">
+<p class="display-1">3</p>
+</div>
+<div class="card-footer">
+Out of 27 automated Web Content Accessibility Guidelines (WCAG) Level A and AA checks on the homepage. Automated checks can't find every issue.
+</div>
+</div>
+</div>
 </div>
 <div class="row">
 <div class="col-12">
@@ -566,8 +582,12 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">WCAG <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-accessibility">
@@ -586,6 +606,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">Accessibility attributes are only used where they are supported.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -601,6 +624,9 @@ ARIA attributes are used as specified for the element&#39;s role
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Accessibility attributes are only used when the element&#39;s role allows them.</small>
+</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -618,6 +644,9 @@ Deprecated ARIA roles were not used
 <br>
 <small class="text-body-secondary font-monospace">Accessibility roles use current, supported values.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -633,6 +662,9 @@ Active
 </a>
 <br>
 <small class="text-body-secondary font-monospace">The page body is not hidden from screen readers.</small>
+</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div><div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -650,6 +682,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">Interactive elements are not hidden from screen reader users.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -665,6 +700,9 @@ Elements use only permitted ARIA attributes
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Accessibility attributes are not used where they are prohibited.</small>
+</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -682,6 +720,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">Accessibility roles include all required attributes so screen readers can describe the element.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="0">
@@ -697,6 +738,9 @@ Elements with an ARIA [role] that require children to contain a specific [role] 
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Interactive groups contain all the child elements they need to work correctly.</small>
+</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -714,6 +758,9 @@ Missing
 <br>
 <small class="text-body-secondary font-monospace">Interactive elements are nested inside the correct parent container.</small>
 </td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -729,6 +776,9 @@ Active
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Accessibility roles use valid, recognized values.</small>
+</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -746,6 +796,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">Accessibility attributes use valid values so screen readers can interpret them.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -761,6 +814,9 @@ Active
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Accessibility attributes use valid, recognized names.</small>
+</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -778,6 +834,9 @@ Buttons have an accessible name
 <br>
 <small class="text-body-secondary font-monospace">Buttons have labels so screen readers can describe their action.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -793,6 +852,9 @@ Background and foreground colors have a sufficient contrast ratio
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Text and background colors meet minimum contrast ratios.</small>
+</td>
+<td data-sort="010403">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">1.4.3 Contrast (Minimum)</a>, Level AA</div>
 </td>
 </tr>
 <tr>
@@ -810,6 +872,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">Definition lists use correct markup so screen readers can announce them properly.</small>
 </td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -825,6 +890,9 @@ Definition list items are wrapped in &lt;dl&gt; elements
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Definition list items are nested inside the correct parent element.</small>
+</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -842,6 +910,9 @@ Document has a &lt;title&gt; element
 <br>
 <small class="text-body-secondary font-monospace">The page has a descriptive title visible in browser tabs and search results.</small>
 </td>
+<td data-sort="020402">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled">2.4.2 Page Titled</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -857,6 +928,9 @@ Active
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Embedded frames have titles so screen readers can describe their content.</small>
+</td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -874,6 +948,7 @@ Heading elements appear in a sequentially-descending order
 <br>
 <small class="text-body-secondary font-monospace">Page headings follow a logical order without skipping levels.</small>
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -889,6 +964,9 @@ Active
 </a>
 <br>
 <small class="text-body-secondary font-monospace">The page declares its language so screen readers use the correct voice.</small>
+</td>
+<td data-sort="030101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page">3.1.1 Language of Page</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -906,6 +984,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">The page has a valid language code so screen readers pronounce content correctly.</small>
 </td>
+<td data-sort="030101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-page">3.1.1 Language of Page</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -921,6 +1002,9 @@ Image elements have [alt] attributes
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Images have descriptive alt text or are marked as decorative.</small>
+</td>
+<td data-sort="010101">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content">1.1.1 Non-text Content</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -938,6 +1022,9 @@ Form elements have associated labels
 <br>
 <small class="text-body-secondary font-monospace">Form fields have labels so screen readers can identify them.</small>
 </td>
+<td data-sort="040102">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="0">
@@ -953,6 +1040,9 @@ Links have a discernible name
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Links have unique, descriptive text so users know where they go.</small>
+</td>
+<td data-sort="020404">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context">2.4.4 Link Purpose (In Context)</a>, Level A</div><div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value">4.1.2 Name, Role, Value</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -970,6 +1060,9 @@ Lists contain only &lt;li&gt; elements and script supporting elements (&lt;scrip
 <br>
 <small class="text-body-secondary font-monospace">Lists use correct markup so screen readers can announce them properly.</small>
 </td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -985,6 +1078,9 @@ List items (&lt;li&gt;) are contained within &lt;ul&gt;, &lt;ol&gt; or &lt;menu&
 </a>
 <br>
 <small class="text-body-secondary font-monospace">List items are nested inside a valid parent list element.</small>
+</td>
+<td data-sort="010301">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships">1.3.1 Info and Relationships</a>, Level A</div>
 </td>
 </tr>
 <tr>
@@ -1002,6 +1098,9 @@ Active
 <br>
 <small class="text-body-secondary font-monospace">The page allows users to zoom in on mobile devices.</small>
 </td>
+<td data-sort="010404">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text">1.4.4 Resize Text</a>, Level AA</div>
+</td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1018,6 +1117,7 @@ Skip links are focusable
 <br>
 <small class="text-body-secondary font-monospace">Skip links are visible and reachable by keyboard so users can bypass navigation.</small>
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1033,6 +1133,9 @@ Touch targets have sufficient size and spacing
 </a>
 <br>
 <small class="text-body-secondary font-monospace">Buttons and interactive elements are large enough to tap easily on touch screens.</small>
+</td>
+<td data-sort="020508">
+<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">2.5.8 Target Size (Minimum)</a>, Level AA</div>
 </td>
 </tr>
 <tr>
@@ -1050,6 +1153,7 @@ Document has a main landmark
 <br>
 <small class="text-body-secondary font-monospace">The page has exactly one main content area so screen readers can navigate to it.</small>
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1061,6 +1165,7 @@ Active
 <td data-sort="autocomplete-valid">
 autocomplete-valid
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1072,6 +1177,7 @@ Active
 <td data-sort="presentation-role-conflict">
 presentation-role-conflict
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1088,6 +1194,7 @@ Image aspect ratio
 <br>
 <small class="text-body-secondary font-monospace">Images display at their intended proportions.</small>
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1104,6 +1211,7 @@ Valid doctype
 <br>
 <small class="text-body-secondary font-monospace">The page has a doctype declaration so browsers render it correctly.</small>
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 <tr>
 <td data-sort="1">
@@ -1120,6 +1228,7 @@ Character encoding
 <br>
 <small class="text-body-secondary font-monospace">The page declares its character encoding so text displays correctly.</small>
 </td>
+<td data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
 </tr>
 </tbody>
 </table>
@@ -1151,6 +1260,9 @@ Status
 <p>What we use to grade accessibility:</p>
 <ul>
 <li><a href="https://standards.scangov.org/wcag">Web Content Accessibility Guidelines (WCAG)</a></li>
+<li><a href="https://standards.scangov.org/section-508">Section 508</a></li>
+<li><a href="https://standards.scangov.org/28-cfr-part-35">28 CFR Part 35</a></li>
+<li><a href="https://standards.scangov.org/wai-aria">WAI-ARIA</a></li>
 </ul>
 <h3 id="grades-scores">Grades/scores</h3>
 <ul>
@@ -1211,8 +1323,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-botability">
@@ -1486,8 +1600,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-security">
@@ -1714,8 +1830,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-usability">
@@ -2069,8 +2187,10 @@ Score
 <caption class="visually-hidden">Compliance status by standard</caption>
 <thead>
 <tr>
-<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
-<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="text-nowrap" data-sort-default="">Status <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
+<th scope="col" class="text-nowrap">Standards <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg>
+</th>
 </tr>
 </thead>
 <tbody id="table-compliance-readability">
@@ -2083,11 +2203,11 @@ Active
 </td>
 <td data-sort="Reading level">
 Reading level
-<a href="https://standards.scangov.org/reading-level" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Reading level" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Page text reads at or below a 7th grade level so most users can understand it. <a href=&quot;https://standards.scangov.org/reading-level&quot;>Learn more</a>">
+<a href="https://standards.scangov.org/reading-level" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Reading level" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Page text reads at or below an 8th grade level so most users can understand it. <a href=&quot;https://standards.scangov.org/reading-level&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
-<small class="text-body-secondary font-monospace">Page text reads at or below a 7th grade level so most users can understand it.</small>
+<small class="text-body-secondary font-monospace">Page text reads at or below an 8th grade level so most users can understand it.</small>
 </td>
 </tr>
 </tbody>
