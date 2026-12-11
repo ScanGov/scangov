@@ -2378,6 +2378,10 @@ td a:hover .fa-circle-info {
     color: #a1d3ff;
 }
 
+.fa-gavel {
+    color: #f0c9a0;
+}
+
 .fa-gear,
 .fa-gears {
     color: #a1d3ff;
@@ -3546,14 +3550,14 @@ blockquote .lead {
   display: flex;
   align-items: center;
   gap: .5rem;
-  min-height: 1.5rem;
+  min-height: 2rem;
   border-left: 1px solid var(--sg-chart-grid);
   padding-left: 1px;
 }
 .sg-fill {
   display: block;
   flex: none;
-  height: clamp(12px, 1rem, 24px);
+  height: clamp(20px, 1.5rem, 36px);
   width: calc((100% - var(--sg-value-room, 5ch)) * var(--r, 0));
   border-radius: 0 4px 4px 0;
   transform-origin: left center;
@@ -3584,7 +3588,7 @@ blockquote .lead {
 .sg-seg {
   flex: var(--r, 0) 1 0%;
   min-width: 0;
-  height: clamp(12px, 1rem, 24px);
+  height: clamp(20px, 1.5rem, 36px);
   display: flex;
   align-items: center;
   justify-content: center;
