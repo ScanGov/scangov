@@ -1502,6 +1502,13 @@ a.card {
     --bs-card-cap-bg: rgba(255, 255, 255, 0.15);
 }
 
+/* WCAG 2.2 AA: the white tint above drops white text on red to 3.96:1, so red
+   headers get a dark tint instead. */
+.text-bg-danger .card-header {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+    --bs-card-cap-bg: rgba(0, 0, 0, 0.12);
+}
+
 .text-bg-success .card-body,
 .text-bg-warning .card-body,
 .text-bg-danger .card-body {
