@@ -443,6 +443,13 @@ body.default h6 {
     margin-bottom: 0.75rem;
 }
 
+/* Code in an alert (a domain or an email in a message) takes the alert's text
+   color: Bootstrap's pink fails contrast on the light alert backgrounds. */
+
+.alert code {
+    color: inherit;
+}
+
 /* Lead */
 
 .lead {
