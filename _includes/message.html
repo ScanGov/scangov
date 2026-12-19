@@ -1,0 +1,32 @@
+{#
+  A message from the catalog (_data/messages.json): a page, state, empty,
+  progress or summary alert. See the messages skill in ScanGov/skills. Toasts,
+  instant checks and field errors are shown by JS (sgActions, sgFieldErrors).
+
+  Set these before including:
+    msgKey     catalog key, such as "search.results.empty" (required)
+    msgVars    placeholder values, such as { term: q }. With count 1, the
+               entry's "one" words are used.
+    msgClass   extra classes, such as "mt-3"
+    msgId      id for the alert
+    msgLive    true when an empty message appears after a search or a filter
+    msgAction  { label, href } to use in place of the entry's action
+
+  Clear them after, so the next include on the page starts fresh.
+#}
+{%- from "message-words.html" import words -%}
+{%- set msgEntry = messages.entries[msgKey] if (msgKey and messages.entries[msgKey]) else messages.entries["general.action.failed"] -%}
+{%- set msgV = msgVars or {} -%}
+{%- set msgOne = msgEntry.one if (msgV.count == 1 and msgEntry.one) else {} -%}
+{%- set msgSeverity = messages.severities[msgEntry.severity] or messages.severities.info -%}
+{%- set msgType = msgEntry.type -%}
+{%- if msgType == "state" -%}{%- set msgRole = "" -%}
+{%- elif msgType == "empty" -%}{%- set msgRole = "status" if msgLive else "" -%}
+{%- elif msgType == "summary" -%}{%- set msgRole = "alert" -%}
+{%- elif msgType == "page" and msgEntry.severity == "danger" -%}{%- set msgRole = "alert" -%}
+{%- else -%}{%- set msgRole = "status" -%}{%- endif -%}
+{%- set msgFocus = msgType == "summary" or (msgType == "page" and msgEntry.severity == "danger") -%}
+{%- set msgLink = msgAction or msgOne.action or msgEntry.action -%}
+<div class="alert {{ msgSeverity.alert }}{% if msgClass %} {{ msgClass }}{% endif %}"{% if msgId %} id="{{ msgId }}"{% endif %}{% if msgRole %} role="{{ msgRole }}"{% endif %}{% if msgFocus %} tabindex="-1"{% endif %}{% if msgType == "progress" %} aria-busy="true"{% endif %} data-message="{{ msgKey }}">
+  {% if msgType == "progress" %}<i class="fa-solid fa-compact-disc fa-spin" aria-hidden="true"></i>{% else %}<i class="fa-solid {{ msgSeverity.icon }}" aria-hidden="true"></i>{% endif %} {{ words(msgOne.text or msgEntry.text, msgV) }}{% if msgLink and msgLink.href %} <a href="{{ words(msgLink.href, msgV) }}" class="alert-link">{{ msgLink.label }}</a>.{% endif %}
+</div>
