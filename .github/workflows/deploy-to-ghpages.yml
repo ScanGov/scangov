@@ -18,7 +18,13 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The shared message check (see the messages skill in ScanGov/skills). The
+  # deploy waits for it, so a new message problem blocks the deploy.
+  message-lint:
+    uses: ScanGov/components/.github/workflows/message-lint.yml@message-lint-v1
+
   prepare:
+    needs: message-lint
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
