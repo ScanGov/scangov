@@ -1,0 +1,832 @@
+{
+  "about": "Every message shown on a ScanGov site. See the messages skill in ScanGov/skills. Edit here, then copy to each site: _data/messages.json on Eleventy sites, src/shared/messages.json on my.scangov.com. After an edit, run node scripts/build-messages.js to rebuild public/js/messages.js.",
+  "severities": {
+    "success": { "alert": "alert-success", "toast": "text-bg-success", "icon": "fa-circle-check" },
+    "info": { "alert": "alert-info", "toast": "text-bg-info", "icon": "fa-circle-info" },
+    "warning": { "alert": "alert-warning", "toast": "text-bg-warning", "icon": "fa-triangle-exclamation" },
+    "danger": { "alert": "alert-danger", "toast": "text-bg-danger", "icon": "fa-circle-xmark" }
+  },
+  "types": ["instant", "toast", "field", "summary", "page", "progress", "state", "empty", "confirm"],
+  "outcomes": ["done", "failed", "invalid", "empty", "busy", "confirm", "notice"],
+  "placeholders": ["domain", "email", "count", "file", "format", "list", "term", "topic", "section", "slug", "total", "filter"],
+  "entries": {
+    "general.action.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't finish that. Try again.",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Fallback when code asks for a key that is not in the catalog. The helper also logs the missing key."
+    },
+    "copy.link.done": {
+      "type": "instant",
+      "severity": "success",
+      "text": "Link copied",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Copy link button: the page address is on the clipboard."
+    },
+    "copy.link.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't copy the link. Copy it from the address bar.",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Copy link button: the browser blocked the clipboard."
+    },
+    "copy.text.done": {
+      "type": "instant",
+      "severity": "success",
+      "text": "Copied",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "A copy button for a block of text or the whole page worked."
+    },
+    "copy.text.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't copy the text. Select it and copy it yourself.",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "A copy button for a block of text: the browser blocked the clipboard or there was no text."
+    },
+    "copy.format.done": {
+      "type": "instant",
+      "severity": "success",
+      "text": "{format} copied",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Copy menu: the document is on the clipboard in the chosen format (Text, Markdown)."
+    },
+    "copy.format.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't copy the {format}. Select it and copy it yourself.",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Copy menu: the browser blocked the clipboard."
+    },
+    "download.file.done": {
+      "type": "instant",
+      "severity": "success",
+      "text": "Downloaded {file}",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Download button or menu: the file was handed to the browser."
+    },
+    "download.file.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't download the file. Try again.",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Download button or menu: building or saving the file did not work."
+    },
+    "scan.rescan.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "Scan started.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Rescan site button: the scanner took the request."
+    },
+    "scan.rescan.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't start the scan. Try again in a few minutes.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Rescan site button: the scanner did not take the request."
+    },
+    "scan.start.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Starting your scan...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the first scan has been asked for and has not answered yet."
+    },
+    "scan.site.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Scanning your site...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Scans page: a site scan is running."
+    },
+    "scan.page.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Scanning this page...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page view: a scan of one page is running."
+    },
+    "scan.newSite.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Scan done. Taking you to your dashboard...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the first scan finished and the page is about to go to the dashboard."
+    },
+    "scan.page.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Scan done. Reload the page to see new results.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page view: a scan of one page finished while the person stayed on the page."
+    },
+    "scan.stop.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Scan stopped.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Scans page: the Stop button ended a running scan."
+    },
+    "scan.reach.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't reach {domain}. The site may be down, or the address may have a typo.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the scanner got no answer from the site, and there is no scan status that explains more."
+    },
+    "scan.pages.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "{count} of {total} pages scanned.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: the line under \"Scanning your site...\" while a site scan runs and we know how many pages it has."
+    },
+    "scan.find.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Finding pages to scan...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: the line under \"Scanning your site...\" while the scan looks for the site's pages and has none to count yet."
+    },
+    "scan.site.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "Scan done. Reload the page to see new results.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: a site scan finished while the person stayed on the page."
+    },
+    "scan.site.failed": {
+      "type": "state",
+      "severity": "danger",
+      "text": "We couldn't scan {domain}.",
+      "action": { "label": "Learn how to fix this", "href": "/profile/{slug}/status" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site pages: the scan failed and there is no scan status that says why."
+    },
+    "scan.stop.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't stop the scan. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Stop scan button: the scanner did not take the request."
+    },
+    "scan.newSite.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't scan {domain}. Taking you to its status page...",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the site was added but could not be scanned, and the page is about to go to its Status page."
+    },
+    "scan.redirect.notice": {
+      "type": "page",
+      "severity": "warning",
+      "text": "{domain} sends people to another address. We grade the address people land on, so scan that one instead.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the address sends people to another site. A button below offers to scan that site."
+    },
+    "scan.discovery.notice": {
+      "type": "state",
+      "severity": "warning",
+      "text": "We only found the home page of {domain}. It has no sitemap and no links to its other pages.",
+      "action": { "label": "Add pages to scan", "href": "/profile/{slug}/urlset" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Scans page and site pages: the last scan found no sitemap and no links, so only the home page was scanned."
+    },
+    "scanner.reach.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't reach our scanner. Try again in a minute.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "A free tool (readability, good bot scan): the request to our scanner did not get an answer."
+    },
+    "goodBot.check.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't finish the check. Try again in a minute.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the scanner answered, but the check stopped before it had a result."
+    },
+    "goodBot.check.busy": {
+      "type": "progress",
+      "severity": "info",
+      "text": "Checking whether {domain} lets ScanGovBot in. This can take up to a minute.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the check started and the steps table is filling in."
+    },
+    "goodBot.check.notice": {
+      "type": "page",
+      "severity": "warning",
+      "text": "Checking {domain} is taking too long. That doesn't mean it blocks us. Try again in a minute.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the check is still running after 90 seconds, so the page stops waiting."
+    },
+    "goodBot.scan.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "We can scan {domain}. Every request we made got the page, and robots.txt lets ScanGovBot in.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: every request got the page and robots.txt allows ScanGovBot."
+    },
+    "goodBot.refusals.notice": {
+      "type": "page",
+      "severity": "warning",
+      "text": "We can scan {domain} today, but it turns away some of our requests. Scans of sites like this can break at times.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the scan browser got the page, but the site refused another request (basic request, headless browser or robots.txt)."
+    },
+    "goodBot.load.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't finish checking {domain}. Its page didn't load, but it doesn't look like a bot block.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: the page did not load in the scan browser for a reason other than a block, such as a timeout."
+    },
+    "goodBot.scan.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We can't scan {domain}. The site keeps our scanner out.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Good bot scan: robots.txt, a challenge page or a refusal stops the scan browser, so a ScanGov scan would fail."
+    },
+    "readability.page.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't read this page. The site may block tools like ours. Try a different page.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Readability scan: the scanner answered, but it could not get or score the page's text."
+    },
+    "readability.address.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter a public web address. We can't scan sites that only run on your computer.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Readability scan form: the address is localhost or another address only the person's computer can open."
+    },
+    "settings.save.done": {
+      "type": "instant",
+      "severity": "success",
+      "text": "Settings saved",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "A Save button on a settings page: the change was stored."
+    },
+    "settings.readingLevel.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't save the reading level. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site settings, reading level: the save did not work."
+    },
+    "settings.wcagTarget.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't save the accessibility target. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site settings, accessibility target: the save did not work."
+    },
+    "settings.siteType.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't save the site type. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site settings, type: the save did not work."
+    },
+    "signIn.settings.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Sign-in settings saved.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Single sign-on settings form: the settings were stored."
+    },
+    "signIn.password.invalid": {
+      "type": "page",
+      "severity": "danger",
+      "text": "Your email or password doesn't match. Try again.",
+      "action": { "label": "Reset your password", "href": "/reset-password-request" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-in form: no account has this email and password."
+    },
+    "signIn.access.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "Your account doesn't have ScanGov access yet. Ask your ScanGov admin to add you.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-in: the person signed in, but their account is not part of an organization."
+    },
+    "signIn.sso.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't sign you in. Try again, or ask your ScanGov admin for help.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-in with an organization account: the organization's sign-in service turned the person away."
+    },
+    "signIn.ssoSetup.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't sign you in with your organization. Ask your ScanGov admin for help.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-in with an organization account: the organization's sign-in settings in ScanGov are broken or missing a value."
+    },
+    "signIn.sso.notice": {
+      "type": "page",
+      "severity": "info",
+      "text": "Your organization doesn't sign in this way. Use your email and password.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-in with an organization account: no organization uses single sign-on for this email's domain."
+    },
+    "password.resetLink.invalid": {
+      "type": "page",
+      "severity": "danger",
+      "text": "This reset link doesn't work anymore.",
+      "action": { "label": "Get a new link", "href": "/reset-password-request" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Reset password page: the link has expired, was already used, or was changed."
+    },
+    "account.verify.notice": {
+      "type": "page",
+      "severity": "info",
+      "text": "Check your email ({email}) for a link from us. Open it to finish signing up. No email? Look in your spam folder.",
+      "action": { "label": "Send the email again", "href": "/resend-verification" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "A page that needs a verified email, seen before the person opened the verify link."
+    },
+    "invite.email.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter an email address, like name@agency.gov.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Invite form: the email box is empty or is not an email address."
+    },
+    "invite.send.failed": {
+      "type": "page",
+      "severity": "warning",
+      "text": "We couldn't send the invite to {email}. Share the link below with them, or try again.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Invite form: the invite was made, but the email did not send."
+    },
+    "invite.link.invalid": {
+      "type": "page",
+      "severity": "danger",
+      "text": "This sign-up link doesn't work anymore. Ask the person who invited you for a new one.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sign-up page: the invite or verify link was changed, or no account matches it."
+    },
+    "support.send.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "We got your message. We'll reply by email soon.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Support form: the message was sent to the team."
+    },
+    "support.send.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't send your message. Try again.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Support form: the message did not send."
+    },
+    "feedback.send.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Thanks for your feedback.",
+      "action": { "label": "Send more", "href": "/feedback" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Feedback form: the feedback was sent to the team."
+    },
+    "feedback.send.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't send your feedback. Try again.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Feedback form: the feedback did not send."
+    },
+    "site.remove.confirm": {
+      "type": "confirm",
+      "severity": "danger",
+      "title": "Remove {domain}?",
+      "text": "It will no longer show on your dashboard or in filters.",
+      "action": { "label": "Remove site" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Site settings: the Remove site button, before the site is removed."
+    },
+    "site.remove.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "{domain} removed from your sites.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Sites page, right after a site was removed."
+    },
+    "urls.remove.confirm": {
+      "type": "confirm",
+      "severity": "danger",
+      "title": "Remove {count} pages from your list?",
+      "text": "We'll stop scanning them.",
+      "action": { "label": "Remove pages" },
+      "one": { "title": "Remove 1 page from your list?", "text": "We'll stop scanning it.", "action": { "label": "Remove page" } },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: the Remove button, with one or more pages picked."
+    },
+    "urls.sync.confirm": {
+      "type": "confirm",
+      "severity": "warning",
+      "title": "Match your page list to your sitemap?",
+      "text": "We'll scan pages in your sitemap, stop scanning pages that aren't, and add new ones.",
+      "action": { "label": "Update page list" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: the button that syncs the list with the sitemap."
+    },
+    "urls.sync.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Page list updated. Your sitemap lists {count} pages.",
+      "one": { "text": "Page list updated. Your sitemap lists 1 page." },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list, after the page reloads: the list was matched to the sitemap."
+    },
+    "urls.entry.empty": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter at least one page address.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add pages form: the box is empty."
+    },
+    "urls.entry.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "These addresses don't work: {list}. Check them for typos.",
+      "one": { "text": "This address doesn't work: {list}. Check it for typos." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add pages form: one or more lines are not web addresses on this site."
+    },
+    "urls.entry.notice": {
+      "type": "field",
+      "severity": "warning",
+      "text": "These pages are already on your list: {list}.",
+      "one": { "text": "This page is already on your list: {list}." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add pages form: one or more lines are pages already on the list."
+    },
+    "urls.pick.empty": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Pick at least one page to add.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "New pages from the sitemap: Add was pressed with no page picked."
+    },
+    "urls.add.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "We added {count} pages to your list.",
+      "one": { "text": "We added 1 page to your list." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: pages from the Add form or the sitemap were saved, and we could load every one."
+    },
+    "urls.add.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't load {count} pages, so they're not on your list: {list}. Check the addresses and try again.",
+      "one": { "text": "We couldn't load 1 page, so it's not on your list: {list}. Check the address and try again." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list, after a save: the scanner could not load one or more pages, so they were left off the list."
+    },
+    "urls.remove.done": {
+      "type": "toast",
+      "severity": "success",
+      "text": "We removed {count} pages from your list.",
+      "one": { "text": "We removed 1 page from your list." },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: the picked pages were removed and the list was saved."
+    },
+    "urls.unscanned.notice": {
+      "type": "state",
+      "severity": "warning",
+      "text": "This list has {count} pages that aren't scanned yet. Adding or removing any page tries them again.",
+      "one": { "text": "This list has 1 page that isn't scanned yet. Adding or removing any page tries it again." },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list, on load: some saved pages were never accepted by the scanner (marked Not scanned)."
+    },
+    "urls.update.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't update your page list. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Page list: adding, removing, or syncing pages did not work."
+    },
+    "links.dismiss.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't dismiss this link. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: the Dismiss button did not work."
+    },
+    "links.restore.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't restore this link. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, Dismissed tab: the button that brings a link back did not work."
+    },
+    "links.list.empty": {
+      "type": "empty",
+      "severity": "success",
+      "text": "No {topic} links found.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: the tab that is open has no links."
+    },
+    "links.dismissOwn.invalid": {
+      "type": "field",
+      "severity": "warning",
+      "text": "You can't dismiss links to your own site.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, dismissal rules: the domain entered is the site's own domain."
+    },
+    "links.dismiss.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Dismissed. You'll find it on the Dismissed tab.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, after the page reloads: a link, a page's link, or a domain was dismissed."
+    },
+    "links.dismiss.notice": {
+      "type": "field",
+      "severity": "warning",
+      "text": "That link or domain is already dismissed.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, dismissal rules: the link or domain entered already has a rule."
+    },
+    "links.entry.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter a domain, like example.com, or a full web address.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, dismissal rules: the box is empty, or what was entered is not a domain or web address."
+    },
+    "links.restore.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Link restored. It shows again if it's still broken.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, after the page reloads: a dismissed link or a dismissal rule was removed."
+    },
+    "links.suggested.done": {
+      "type": "page",
+      "severity": "success",
+      "text": "Suggested domains restored.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, after the page reloads: the Restore suggested button worked."
+    },
+    "links.suggested.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't restore the suggested domains. Try again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links, Dismissed tab: the Restore suggested button did not work."
+    },
+    "links.recheck.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't rescan this link. Try again in a few minutes.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: the Rescan this link button did not start, or the rescan could not load the page."
+    },
+    "links.recheck.notice": {
+      "type": "toast",
+      "severity": "info",
+      "text": "The rescan is taking a while. Reload the page in a minute to see the result.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Broken links: a link rescan has not finished after three minutes."
+    },
+    "issues.list.empty": {
+      "type": "empty",
+      "severity": "success",
+      "text": "No {topic} issues found.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Issue lists and tasklist: the scan found no issues for this topic or target."
+    },
+    "issues.all.empty": {
+      "type": "empty",
+      "severity": "success",
+      "text": "No issues found.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Issue lists and tasklist: the All tab is open and the scan found no issues."
+    },
+    "sitewide.check.done": {
+      "type": "state",
+      "severity": "success",
+      "text": "Your site passes the {topic} check.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "All pages: a check that covers the whole site, such as security.txt, is picked and the site passes it."
+    },
+    "sitewide.check.failed": {
+      "type": "state",
+      "severity": "danger",
+      "text": "Your site doesn't pass the {topic} check.",
+      "action": { "label": "Learn how to fix this", "href": "/docs/standards/{slug}" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "All pages: a check that covers the whole site, such as security.txt, is picked and the site does not pass it."
+    },
+    "filter.pages.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No pages on {domain} match the {filter} filter.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "All pages and tasklist: the active filter matches none of the site's pages."
+    },
+    "filters.list.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "You don't have any filters yet.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "My filters: no filters are set for this person, or they are not in an organization."
+    },
+    "filters.org.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "Your organization doesn't have any filters yet.",
+      "action": { "label": "Add a filter", "href": "/filters" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "My filters, for an admin: the organization has no filters."
+    },
+    "pulse.trends.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No trends yet. They show up after your next few scans.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Pulse page: scores have not changed across scans yet."
+    },
+    "scan.data.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No {section} yet.",
+      "action": { "label": "Scan your site again", "href": "/profile/{slug}/scans" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Pulse or changelog section: the site has no scans with this data yet."
+    },
+    "usage.load.failed": {
+      "type": "state",
+      "severity": "info",
+      "text": "We can't show usage right now. Try again in a few minutes.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Usage page or usage summary: the page scan counts did not load."
+    },
+    "checkout.purchase.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "We couldn't find your purchase.",
+      "action": { "label": "Contact us", "href": "mailto:support@scangov.com" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Checkout return page: no purchase matches the payment session."
+    },
+    "checkout.payment.failed": {
+      "type": "page",
+      "severity": "danger",
+      "text": "Your payment didn't go through. Try again.",
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Checkout return page: the payment was not completed."
+    },
+    "changelog.reset.notice": {
+      "type": "state",
+      "severity": "info",
+      "text": "We reset the changelog. It fills in again after the next scan.",
+      "client": false,
+      "sites": ["scangov"],
+      "trigger": "Changelog: the history was cleared and no scan has run since."
+    },
+    "page.find.failed": {
+      "type": "state",
+      "severity": "info",
+      "text": "We can't find that page.",
+      "client": false,
+      "sites": ["all"],
+      "trigger": "404 page. Each site adds its own links after the message."
+    },
+    "search.results.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No pages match \"{term}\". Try other words.",
+      "action": { "label": "Browse the site index", "href": "/site-index" },
+      "client": true,
+      "sites": ["scangov-com", "docs", "standards"],
+      "trigger": "Site search: the search term matched no pages."
+    },
+    "search.term.empty": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Enter a search term.",
+      "client": false,
+      "sites": ["scangov-com", "docs", "standards"],
+      "trigger": "Site search: Go was pressed with the search box empty."
+    },
+    "form.fields.invalid": {
+      "type": "summary",
+      "severity": "danger",
+      "text": "Fix {count} problems to continue.",
+      "one": { "text": "Fix 1 problem to continue." },
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Any form: two or more fields have errors. The summary lists each one and links to its field."
+    },
+    "form.field.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "Check this field.",
+      "client": true,
+      "sites": ["all"],
+      "trigger": "Fallback for a field error whose key is not in the catalog. The helper also logs the missing key."
+    }
+  }
+}

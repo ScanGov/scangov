@@ -3,20 +3,8 @@
   "problems": [
     {
       "rule": "callout-role",
-      "file": "_includes/404.html",
-      "text": "<div class=\"alert alert-primary\" role=\"alert\">",
-      "count": 1
-    },
-    {
-      "rule": "callout-role",
       "file": "_includes/changelog_list.html",
       "text": "<div class=\"alert alert-info\" role=\"alert\">",
-      "count": 1
-    },
-    {
-      "rule": "callout-role",
-      "file": "_includes/connect.html",
-      "text": "<div class=\"alert alert-info small mt-5\" role=\"alert\">",
       "count": 1
     },
     {
