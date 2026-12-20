@@ -6,6 +6,24 @@
     "warning": { "alert": "alert-warning", "toast": "text-bg-warning", "icon": "fa-triangle-exclamation" },
     "danger": { "alert": "alert-danger", "toast": "text-bg-danger", "icon": "fa-circle-xmark" }
   },
+  "scanStates": {
+    "about": "The box and icon for a scan state message, whose words come from status.json. Keyed by a status.json type or a my.scangov.com scan state kind. A state is page content: no live role. Helpers: _includes/scan-state.html, sgMessages.scanState, and scripts/scan-state-alert.mjs (src/shared/scanstatealert.mjs on my.scangov.com).",
+    "tones": { "success": "alert-success", "info": "alert-info", "warning": "alert-warning", "danger": "alert-danger", "secondary": "alert-secondary" },
+    "kinds": {
+      "active": { "tone": "success", "icon": "fa-circle-check" },
+      "scanned": { "tone": "success", "icon": "fa-circle-check" },
+      "redirect": { "tone": "warning", "icon": "fa-diamond-turn-right" },
+      "redirected": { "tone": "warning", "icon": "fa-diamond-turn-right" },
+      "inaccessible": { "tone": "danger", "icon": "fa-circle-xmark" },
+      "failed": { "tone": "danger", "icon": "fa-circle-xmark" },
+      "warning": { "tone": "warning", "icon": "fa-triangle-exclamation" },
+      "partial": { "tone": "danger", "icon": "fa-triangle-exclamation" },
+      "scanning": { "tone": "info", "icon": "fa-compact-disc fa-spin" },
+      "pending": { "tone": "secondary", "icon": "fa-clock" },
+      "none": { "tone": "secondary", "icon": "fa-circle-question" },
+      "unknown": { "tone": "secondary", "icon": "fa-circle-question" }
+    }
+  },
   "types": ["instant", "toast", "field", "summary", "page", "progress", "state", "empty", "confirm"],
   "outcomes": ["done", "failed", "invalid", "empty", "busy", "confirm", "notice"],
   "placeholders": ["domain", "email", "count", "file", "format", "list", "term", "topic", "section", "slug", "total", "filter"],
@@ -683,7 +701,7 @@
       "severity": "success",
       "text": "No {topic} issues found.",
       "client": true,
-      "sites": ["my.scangov.com"],
+      "sites": ["my.scangov.com", "scangov"],
       "trigger": "Issue lists and tasklist: the scan found no issues for this topic or target."
     },
     "issues.all.empty": {
@@ -827,6 +845,31 @@
       "client": true,
       "sites": ["all"],
       "trigger": "Fallback for a field error whose key is not in the catalog. The helper also logs the missing key."
+    },
+    "rankings.scores.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No scores yet. We couldn't scan any of the {count} sites on this list.",
+      "one": { "text": "No scores yet. We couldn't scan the one site on this list." },
+      "client": false,
+      "sites": ["scangov"],
+      "trigger": "County state and education group ranking pages: none of the sites on the list could be scanned."
+    },
+    "search.sites.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No sites match your search. Try part of the name or web address.",
+      "client": false,
+      "sites": ["scangov"],
+      "trigger": "Domain search: nothing on our list matches what the person typed."
+    },
+    "status.sites.empty": {
+      "type": "empty",
+      "severity": "info",
+      "text": "No sites have this status right now.",
+      "client": false,
+      "sites": ["scangov"],
+      "trigger": "Status code page: no site on our list has this status."
     }
   }
 }

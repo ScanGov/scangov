@@ -66,9 +66,7 @@ eleventyComputed:
   </table>
 </div>
 {% else %}
-<div class="alert alert-info" role="alert">
-  No sites with this status.
-</div>
+{% set msgKey = "status.sites.empty" %}{% include "message.html" %}{% set msgKey = "" %}
 {% endif %}
 
 {% if statusPage.totalPages > 1 %}

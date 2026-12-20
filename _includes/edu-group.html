@@ -23,9 +23,9 @@
     <p>{{ grp.intro }}</p>
 
     {% if grp.scoredCount == 0 %}
-    <div class="alert alert-info mt-4" role="status">
-      We weren't able to scan any of the {{ grp.headlineCount }} {{ grp.headlineNoun }} on our list, so there are no scores to show yet.
-    </div>
+    {% set msgKey = "rankings.scores.empty" %}{% set msgVars = { count: grp.headlineCount } %}{% set msgClass = "mt-4" %}
+    {% include "message.html" %}
+    {% set msgKey = "" %}{% set msgVars = {} %}{% set msgClass = "" %}
     {% else %}
 
     <div class="row g-3 mb-2 mt-3">

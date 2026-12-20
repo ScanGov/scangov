@@ -1,9 +1,8 @@
 {#- Generated summary for a profile overview page. `summary` is computed in
     content/profile/profile.11tydata.js; absent when the homepage could not be scanned. -#}
 {% if summary %}
-{# The grade picks the alert: A is success, B info, C warning, and D or F danger. #}
-{% set summaryAlert = "success" if summary.score >= 90 else ("info" if summary.score >= 80 else ("warning" if summary.score >= 70 else "danger")) %}
-<div class="alert alert-{{ summaryAlert }} mt-3 mb-4" role="note" id="profile-summary">
+{# A data summary, not a message: a callout (messages skill), so it uses the info color with role="note". #}
+<div class="alert alert-info mt-3 mb-4" role="note" id="profile-summary">
   <i class="fa-solid fa-note-sticky" aria-hidden="true"></i> <strong>{{ domain.urlkey }}</strong> scores {{ summary.grade }} ({{ summary.score }}%) overall,
   {%- if summary.categoryMedian !== null %} {{ summary.categoryCompare }} the {{ summary.categoryLabel }} median of {{ summary.categoryMedian }}%{% if summary.nationalMedian !== null %} and {{ summary.nationalCompare }} the national median of {{ summary.nationalMedian }}%{% endif %},{% elif summary.nationalMedian !== null %} {{ summary.nationalCompare }} the national median of {{ summary.nationalMedian }}%,{% endif %}
   passing {{ summary.passed }} of {{ summary.total }} standards on its homepage{% if summary.date %} as of {{ summary.date }}{% endif %}.

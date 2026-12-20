@@ -23,11 +23,9 @@ search: true
         </table>
     </div>
 </div>
-<div class="col-12 d-none" id="no-results-alert">
-    <div class="alert alert-info mt-3" role="alert">
-        <i class="fa-solid fa-not-equal"></i> We're not currently scanning that domain.
-    </div>
-</div>
+{# One live region, always on the page, so the "no results" message is announced when it is filled. #}
+<div class="col-12" id="no-results-alert" role="status"></div>
+<template id="no-results-message">{% set msgKey = "search.sites.empty" %}{% set msgClass = "mt-3" %}{% include "message.html" %}{% set msgKey = "" %}{% set msgClass = "" %}</template>
 <script>
     (function () {
         const CSV_URL = '/data/search.csv';
@@ -133,7 +131,8 @@ search: true
             resultsCount.textContent = matches.length + (matches.length === 1 ? ' result for ' : ' results for ')
                 + '"' + query + '"';
             resultsSection.classList.toggle('d-none', matches.length === 0);
-            noResults.classList.toggle('d-none', matches.length > 0);
+            if (matches.length) noResults.replaceChildren();
+            else noResults.replaceChildren(document.getElementById('no-results-message').content.cloneNode(true));
         }
 
         function renderDropdown(matches) {
