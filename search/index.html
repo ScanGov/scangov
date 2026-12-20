@@ -176,11 +176,11 @@ Search
 </table>
 </div>
 </div>
-<div class="col-12 d-none" id="no-results-alert">
-<div class="alert alert-info mt-3" role="alert">
-<svg class="fa-solid fa-not-equal" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-not-equal" xlink:href="/assets/fa-sprite.svg#fas-fa-not-equal"></use></svg> We're not currently scanning that domain.
+<div class="col-12" id="no-results-alert" role="status"></div>
+<template id="no-results-message"><div class="alert alert-info mt-3" data-message="search.sites.empty">
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg> No sites match your search. Try part of the name or web address.
 </div>
-</div>
+</template>
 <script>
     (function () {
         const CSV_URL = '/data/search.csv';
@@ -286,7 +286,8 @@ Search
             resultsCount.textContent = matches.length + (matches.length === 1 ? ' result for ' : ' results for ')
                 + '"' + query + '"';
             resultsSection.classList.toggle('d-none', matches.length === 0);
-            noResults.classList.toggle('d-none', matches.length > 0);
+            if (matches.length) noResults.replaceChildren();
+            else noResults.replaceChildren(document.getElementById('no-results-message').content.cloneNode(true));
         }
 
         function renderDropdown(matches) {

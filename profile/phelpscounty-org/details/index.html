@@ -342,26 +342,26 @@ Email
 </h1>
 </div>
 <div class="d-none" id="details-status">
-<div class="alert alert-danger" role="alert">
-<h2 id="scan-skipped">Scan skipped <svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg></h2>
+<div class="alert alert-danger" data-kind="inaccessible">
+<h2 id="scan-skipped"><svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg> Scan skipped</h2>
 <p>We didn&#39;t scan your site because its robots.txt asks crawlers to wait longer than we can.</p>
 <h3 id="description">Description</h3>
 <p>A non-standard code ScanGov uses when a site&#39;s robots.txt asks crawlers to wait longer between requests than ScanGov will (30 seconds). The site itself loaded normally.</p>
 <h3 id="problem">Problem</h3>
 <p>Your robots.txt sets a Crawl-delay above 30 seconds. ScanGov honours crawl-delay, and at that pace a scan can't finish, so the site is skipped and its content can't be verified here.</p>
 <h3 id="recommendation">Recommendation</h3>
-<p>Ask whoever manages your robots.txt to lower the crawl-delay for good bots, or to leave it out for ScanGovBot. <a href="https://scangov.com/bot">Learn more</a> about what to allow.</p>
+<p>Ask whoever manages your robots.txt to lower the crawl-delay for good bots, or to leave it out for ScanGovBot. <a class="alert-link" href="https://scangov.com/bot">Learn more</a> about what to allow.</p>
 <h3 id="technical-recommendation">Technical recommendation</h3>
 <p>Set "Crawl-delay: 30" or lower in the robots.txt group that applies to ScanGovBot, or add a "User-agent: ScanGovBot" group with no Crawl-delay directive. Rules in a specific ScanGovBot group take precedence over "User-agent: *".</p>
 <h3 id="details">Details</h3>
 <ul class="list-unstyled font-monospace">
-<li>Site: <a href="https://phelpscounty.org" target="_blank" rel="noopener noreferrer">phelpscounty.org</a></li>
+<li>Site: <a class="alert-link" href="https://phelpscounty.org" target="_blank" rel="noopener noreferrer">phelpscounty.org</a></li>
 <li>Label: Crawl-delay too long</li>
 <li>Type: inaccessible</li>
 <li>Code: 997</li>
 </ul>
 <h3 id="scangovbot">ScanGovBot</h3>
-<p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="font-monospace">https://scangov.com/bot</a></p>
+<p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="alert-link font-monospace">https://scangov.com/bot</a></p>
 </div>
 </div>
 <div class="d-none" id="details-pages">
@@ -597,7 +597,7 @@ WCAG 2.2 AA issues
 </tbody>
 </table>
 </div>
-<div class="alert alert-info small mt-2" role="alert">
+<div class="alert alert-info small mt-2" role="note">
 Standards
 <a href="https://docs.scangov.org/standards/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Standards" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The standards ScanGov checks against for this indicator. <a href=&quot;https://docs.scangov.org/standards/&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
@@ -610,7 +610,7 @@ Status
 </div>
 </div>
 </div>
-<div class="alert alert-info mt-4" role="alert">
+<div class="alert alert-info mt-4" role="note">
 <svg class="fa-solid fa-universal-access fa-2x d-block mb-3" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-universal-access" xlink:href="/assets/fa-sprite.svg#fas-fa-universal-access"></use></svg>
 <h2 id="about-accessibility">About accessibility</h2>
 <p class="pb-3 mb-3 border-bottom">Meet WCAG standards so every type of user can use your website.</p>
@@ -697,7 +697,7 @@ Score
 </tbody>
 </table>
 </div>
-<div class="alert alert-info small mt-2" role="alert">
+<div class="alert alert-info small mt-2" role="note">
 Standards
 <a href="https://docs.scangov.org/standards/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Standards" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The standards ScanGov checks against for this indicator. <a href=&quot;https://docs.scangov.org/standards/&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
@@ -710,7 +710,7 @@ Status
 </div>
 </div>
 </div>
-<div class="alert alert-info mt-4" role="alert">
+<div class="alert alert-info mt-4" role="note">
 <svg class="fa-solid fa-robot fa-2x d-block mb-3" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-robot" xlink:href="/assets/fa-sprite.svg#fas-fa-robot"></use></svg>
 <h2 id="about-botability">About botability</h2>
 <p class="pb-3 mb-3 border-bottom">Help AI and search engines discover, crawl, and index your website.</p>
@@ -798,7 +798,7 @@ Score
 </tbody>
 </table>
 </div>
-<div class="alert alert-info small mt-2" role="alert">
+<div class="alert alert-info small mt-2" role="note">
 Standards
 <a href="https://docs.scangov.org/standards/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Standards" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The standards ScanGov checks against for this indicator. <a href=&quot;https://docs.scangov.org/standards/&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
@@ -811,7 +811,7 @@ Status
 </div>
 </div>
 </div>
-<div class="alert alert-info mt-4" role="alert">
+<div class="alert alert-info mt-4" role="note">
 <svg class="fa-solid fa-shield-halved fa-2x d-block mb-3" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-shield-halved" xlink:href="/assets/fa-sprite.svg#fas-fa-shield-halved"></use></svg>
 <h2 id="about-security">About security</h2>
 <p class="pb-3 mb-3 border-bottom">Secure your site and protect users with proper security practices.</p>
@@ -900,7 +900,7 @@ Score
 </tbody>
 </table>
 </div>
-<div class="alert alert-info small mt-2" role="alert">
+<div class="alert alert-info small mt-2" role="note">
 Standards
 <a href="https://docs.scangov.org/standards/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Standards" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The standards ScanGov checks against for this indicator. <a href=&quot;https://docs.scangov.org/standards/&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
@@ -913,7 +913,7 @@ Status
 </div>
 </div>
 </div>
-<div class="alert alert-info mt-4" role="alert">
+<div class="alert alert-info mt-4" role="note">
 <svg class="fa-solid fa-hand-pointer fa-2x d-block mb-3" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-hand-pointer" xlink:href="/assets/fa-sprite.svg#fas-fa-hand-pointer"></use></svg>
 <h2 id="about-usability">About usability</h2>
 <p class="pb-3 mb-3 border-bottom">Optimize content structure so users quickly find what they need.</p>
@@ -1001,7 +1001,7 @@ Score
 </tbody>
 </table>
 </div>
-<div class="alert alert-info small mt-2" role="alert">
+<div class="alert alert-info small mt-2" role="note">
 Standards
 <a href="https://docs.scangov.org/standards/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Standards" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The standards ScanGov checks against for this indicator. <a href=&quot;https://docs.scangov.org/standards/&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
@@ -1014,7 +1014,7 @@ Status
 </div>
 </div>
 </div>
-<div class="alert alert-info mt-4" role="alert">
+<div class="alert alert-info mt-4" role="note">
 <svg class="fa-solid fa-book-open fa-2x d-block mb-3" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-book-open" xlink:href="/assets/fa-sprite.svg#fas-fa-book-open"></use></svg>
 <h2 id="about-readability">About readability</h2>
 <p class="pb-3 mb-3 border-bottom">Write content at a reading level most users can understand.</p>

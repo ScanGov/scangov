@@ -229,8 +229,8 @@ Email
 <div class="container">
 <div class="row">
 <div class="col-12">
-<div class="alert alert-danger" role="alert">
-<h2 id="scan-failed">Scan failed <svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg></h2>
+<div class="alert alert-danger" data-kind="inaccessible">
+<h2 id="scan-failed"><svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg> Scan failed</h2>
 <p>We weren&#39;t able to scan your site.</p>
 <h3 id="description">Description</h3>
 <p>The server encountered an unexpected error and could not complete the request.</p>
@@ -247,12 +247,12 @@ Email
 <li>Code: 500</li>
 </ul>
 <h3 id="scangovbot">ScanGovBot</h3>
-<p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="font-monospace">https://scangov.com/bot</a></p>
+<p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="alert-link font-monospace">https://scangov.com/bot</a></p>
 </div>
 <h2 id="sites">Sites with this status</h2>
 <p>Download this list: <a href="/data/status/500.csv" download="">.csv</a> or <a href="/data/status/500.json" download="">.json</a>.</p>
-<div class="alert alert-info" role="alert">
-No sites with this status.
+<div class="alert alert-info" data-message="status.sites.empty">
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg> No sites have this status right now.
 </div>
 <section aria-labelledby="related-statuses" class="border-top pt-4 mt-5">
 <h2 id="related-statuses">Related statuses</h2>

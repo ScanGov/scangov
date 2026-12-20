@@ -229,15 +229,15 @@ Email
 <div class="container">
 <div class="row">
 <div class="col-12">
-<div class="alert alert-danger" role="alert">
-<h2 id="scan-skipped">Scan skipped <svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg></h2>
+<div class="alert alert-danger" data-kind="inaccessible">
+<h2 id="scan-skipped"><svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg> Scan skipped</h2>
 <p>We didn&#39;t scan your site because its robots.txt asked us not to.</p>
 <h3 id="description">Description</h3>
 <p>A non-standard code ScanGov uses when a site&#39;s robots.txt asks ScanGovBot not to crawl it. The site itself loaded normally.</p>
 <h3 id="problem">Problem</h3>
 <p>Your robots.txt disallows ScanGovBot (or all crawlers). ScanGov honours that request and does not scan the site, so its content can't be verified or shown here until the file allows the bot.</p>
 <h3 id="recommendation">Recommendation</h3>
-<p>If you want ScanGov to scan your site, ask whoever manages your robots.txt to allow good bots. <a href="https://scangov.com/bot">Learn more</a> about what to allow.</p>
+<p>If you want ScanGov to scan your site, ask whoever manages your robots.txt to allow good bots. <a class="alert-link" href="https://scangov.com/bot">Learn more</a> about what to allow.</p>
 <h3 id="technical-recommendation">Technical recommendation</h3>
 <p>Add a group to /robots.txt that allows ScanGovBot: "User-agent: ScanGovBot" followed by "Allow: /". A blanket "User-agent: *" / "Disallow: /" rule blocks ScanGovBot unless a more specific ScanGovBot group allows it.</p>
 <h3 id="details">Details</h3>
@@ -247,7 +247,7 @@ Email
 <li>Code: 998</li>
 </ul>
 <h3 id="scangovbot">ScanGovBot</h3>
-<p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="font-monospace">https://scangov.com/bot</a></p>
+<p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="alert-link font-monospace">https://scangov.com/bot</a></p>
 </div>
 <h2 id="allow-scangovbot-in-robots-txt">Allow ScanGovBot in robots.txt</h2>
 <div class="position-relative mb-3">
