@@ -38,7 +38,7 @@ eleventyComputed:
     <p>Average scores across all domains for each indicator.</p>
     {% set scoresChart = org.domains | orgScores(topics.keys, topics.names, org.name | slugify, 3) %}
     {% if scoresChart %}{% chart scoresChart %}{% endif %}
-    <div class="alert alert-info small mt-2" role="alert">
+    <div class="alert alert-info small mt-2" role="note">
       Grades
       {% set infoHref = "https://docs.scangov.org/grades/" %}
       {% set infoLabel = "Grades" %}
@@ -65,10 +65,10 @@ eleventyComputed:
           {% if failChart %}
           {% chart failChart %}
           {% else %}
-          <div class="alert alert-success" role="status"><i class="fa-solid fa-hands-clapping" aria-hidden="true"></i> No {{ lower }} issues!</div>
+          {% set msgKey = "issues.list.empty" %}{% set msgVars = { topic: lower } %}{% include "message.html" %}{% set msgKey = "" %}{% set msgVars = {} %}
           {% endif %}
           {% if catInfo %}
-          <div class="alert alert-info small mt-2" role="alert">
+          <div class="alert alert-info small mt-2" role="note">
             <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
             {{ catInfo.displayName }}:
             <a href="/{{ lower }}/">About {{ catInfo.displayName | lower }}</a>
