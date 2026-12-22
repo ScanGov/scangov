@@ -1413,6 +1413,17 @@ a.card {
     transition: border-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
 }
 
+/* WCAG 2.2 AA: fading a colored card blends its text with the page and drops
+   white text below 4.5:1 (red footer to 3.98:1), so colored cards stay opaque. */
+.card.text-bg-success:has(.stretched-link),
+.card.text-bg-warning:has(.stretched-link),
+.card.text-bg-danger:has(.stretched-link),
+.card.text-bg-info:has(.stretched-link),
+.card.text-bg-inaccessible:has(.stretched-link),
+.card.text-bg-primary:has(.stretched-link) {
+    opacity: 1;
+}
+
 .card:has(.stretched-link):not(.text-bg-success):not(.text-bg-warning):not(.text-bg-danger):hover {
     border-color: var(--bs-border-color) !important;
     box-shadow: var(--bs-box-shadow-hover);
@@ -1509,11 +1520,23 @@ a.card {
     --bs-card-cap-bg: rgba(255, 255, 255, 0.15);
 }
 
-/* WCAG 2.2 AA: the white tint above drops white text on red to 3.96:1, so red
-   headers get a dark tint instead. */
-.text-bg-danger .card-header {
+/* WCAG 2.2 AA: a white tint drops white text below 4.5:1 on red (3.96:1), on blue
+   info in dark mode (3.59:1), on gray (4.42:1) and on blue primary in light mode
+   (4.46:1). Those headers get a dark tint instead, and their footers drop
+   Bootstrap's light cap tint so they match the card body. */
+.text-bg-danger .card-header,
+[data-bs-theme=dark] .text-bg-info .card-header,
+.text-bg-inaccessible .card-header,
+[data-bs-theme=light] .text-bg-primary .card-header {
     background-color: rgba(0, 0, 0, 0.12) !important;
     --bs-card-cap-bg: rgba(0, 0, 0, 0.12);
+}
+
+.text-bg-danger .card-footer,
+[data-bs-theme=dark] .text-bg-info .card-footer,
+.text-bg-inaccessible .card-footer,
+[data-bs-theme=light] .text-bg-primary .card-footer {
+    background-color: transparent;
 }
 
 .text-bg-success .card-body,
@@ -1543,6 +1566,16 @@ a.card {
 [data-bs-theme=light] .card-grade:hover,
 [data-bs-theme=light] .card-grade-sm:hover {
     filter: brightness(0.97);
+}
+
+/* WCAG 2.2 AA: a brightness filter on hover drops white text below 4.5:1 (gray to
+   2.94:1, red to 3.36:1), so cards with white text keep their colors and show
+   hover with the shadow alone. */
+.text-bg-danger.card:hover,
+.text-bg-inaccessible.card:hover,
+[data-bs-theme=dark] .text-bg-info.card:hover,
+[data-bs-theme=light] .text-bg-primary.card:hover {
+    filter: none !important;
 }
 
 .card-grade .card-body {
