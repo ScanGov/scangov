@@ -346,11 +346,11 @@ Email
 <h2 id="scan-failed"><svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg> Scan failed</h2>
 <p>We couldn&#39;t scan your site because the page never finished loading in our browser.</p>
 <h3 id="description">Description</h3>
-<p>A non-standard code ScanGov uses when the server accepted the request but the page never finished loading or never displayed any content.</p>
+<p>Our own code for when the site answered, but the page never finished loading or never showed anything.</p>
 <h3 id="problem">Problem</h3>
-<p>The server accepted the connection, but the page didn't display any content within the time allowed, or it stopped responding partway through. That can be a page that depends on a script or resource that never arrives, a server that stalls under load, or protection that quietly withholds the page from automated tools, including <a class="alert-link" href="https://scangov.com/bot">ScanGovBot</a>. Users on slow connections or older devices are likely to hit the same wall.</p>
+<p>The site answered, but the page showed nothing in time, or it stopped partway. The page may wait on a file that never comes. The site may stall when it gets busy. Or a security tool may hide the page from bots like ScanGovBot. People on slow connections or older devices may hit the same wall.</p>
 <h3 id="recommendation">Recommendation</h3>
-<p>Your home page didn't load in our browser. Ask your web team to open it in a fresh browser session and watch for a blank screen, a spinner that never stops, or errors in the browser console.</p>
+<p>Your home page didn't load in our browser. Ask your web team to open it in a fresh browser window. Have them look for a blank screen, a spinner that never stops, or error messages.</p>
 <h3 id="technical-recommendation">Technical recommendation</h3>
 <p>Load the page in a clean browser profile and in a headless browser from outside your network. Check for render-blocking scripts or stylesheets that time out, oversized images that delay first paint, and firewall or CDN rules that stall non-browser clients. ScanGov scans from 44.236.34.143 and announces itself as ScanGovBot.</p>
 <h3 id="details">Details</h3>

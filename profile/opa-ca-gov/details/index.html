@@ -344,13 +344,13 @@ Email
 <div class="d-none" id="details-status">
 <div class="alert alert-danger" data-kind="inaccessible">
 <h2 id="scan-failed"><svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg> Scan failed</h2>
-<p>We couldn&#39;t scan your site because its security certificate didn&#39;t pass validation.</p>
+<p>We couldn&#39;t scan your site because its security certificate didn&#39;t pass our check.</p>
 <h3 id="description">Description</h3>
-<p>A non-standard code ScanGov uses when a site&#39;s security certificate fails validation, so no page can be loaded over HTTPS.</p>
+<p>Our own code for when a site&#39;s security certificate doesn&#39;t pass our check. Without it, the page can&#39;t load safely.</p>
 <h3 id="problem">Problem</h3>
-<p>The site's HTTPS certificate is expired, issued for a different host name, or signed by an authority browsers don't trust. Browsers show a full-page security warning instead of the site, and automated tools, including <a class="alert-link" href="https://scangov.com/bot">ScanGovBot</a>, refuse the connection. Until the certificate is fixed, most users can't reach the site at all.</p>
+<p>The site's security certificate has run out, is for a different address, or comes from a source browsers don't trust. Browsers show a warning instead of the site. Bots like ScanGovBot won't connect. Until it's fixed, most people can't reach the site.</p>
 <h3 id="recommendation">Recommendation</h3>
-<p>Your site's security certificate isn't valid. Ask whoever manages your hosting to renew or reissue it, and check that it covers every host name people use to reach your site, with and without www.</p>
+<p>Your site's security certificate doesn't work. Ask whoever manages your hosting to renew or replace it. Check that it covers every address people use, with and without www.</p>
 <h3 id="technical-recommendation">Technical recommendation</h3>
 <p>Check the certificate chain with a tool such as the SSL Labs server test. Common causes are an expired certificate, a missing intermediate certificate, or a certificate whose subject alternative names don't include the requested host. Renew or reissue it, confirm the full chain is served, and redirect every host name to the one the certificate covers.</p>
 <h3 id="details">Details</h3>

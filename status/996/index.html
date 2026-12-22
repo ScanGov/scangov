@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="A non-standard code ScanGov uses when a site answers with a captcha or &quot;checking your browser&quot; page instead of the page that was asked for. A person with a browser usually gets through; an identified bot does not. 219 websites return this status. See what it means and how to fix it.">
+<meta name="description" content="Our own code for when a site shows a puzzle or a &quot;checking your browser&quot; page, not the real page. People usually get through. Bots that say who they are don&#39;t. 219 websites return this status. See what it means and how to fix it.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="google-site-verification" content="_ERDDvxXZ9zhBphib_yClmS6_LCOWVkARR7Ur2bXtBE">
 <meta property="og:locale" content="en_US">
@@ -18,14 +18,14 @@
 <meta property="og:site_name" content="Project ScanGov">
 <meta property="og:type" content="website">
 <meta property="og:title" content="996 Challenge page status: how to fix it">
-<meta property="og:description" content="A non-standard code ScanGov uses when a site answers with a captcha or &quot;checking your browser&quot; page instead of the page that was asked for. A person with a browser usually gets through; an identified bot does not. 219 websites return this status. See what it means and how to fix it.">
+<meta property="og:description" content="Our own code for when a site shows a puzzle or a &quot;checking your browser&quot; page, not the real page. People usually get through. Bots that say who they are don&#39;t. 219 websites return this status. See what it means and how to fix it.">
 <meta property="og:url" content="https://scangov.org/status/996/">
 <meta property="og:image" content="https://scangov.com/assets/img/avatar-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ScanGov logo">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"996 Challenge page","url":"https://scangov.org/status/996/","description":"A non-standard code ScanGov uses when a site answers with a captcha or \"checking your browser\" page instead of the page that was asked for. A person with a browser usually gets through; an identified bot does not.","dateModified":"2026-11-08T16:12:05.153Z","isPartOf":{"@type":"WebSite","name":"Project ScanGov","url":"https://scangov.org/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Scan status","item":"https://scangov.org/status/"},{"@type":"ListItem","position":3,"name":"996 Challenge page","item":"https://scangov.org/status/996/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"996 Challenge page","url":"https://scangov.org/status/996/","description":"Our own code for when a site shows a puzzle or a \"checking your browser\" page, not the real page. People usually get through. Bots that say who they are don't.","dateModified":"2026-11-08T16:12:05.153Z","isPartOf":{"@type":"WebSite","name":"Project ScanGov","url":"https://scangov.org/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Scan status","item":"https://scangov.org/status/"},{"@type":"ListItem","position":3,"name":"996 Challenge page","item":"https://scangov.org/status/996/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -220,7 +220,7 @@ Email
 <div class="row">
 <div class="col-12">
 <h1 class="display-6" id="996-challenge-page">996 Challenge page</h1>
-<p>A non-standard code ScanGov uses when a site answers with a captcha or &quot;checking your browser&quot; page instead of the page that was asked for. A person with a browser usually gets through; an identified bot does not. 219 websites return this status. See what it means and how to fix it.</p>
+<p>Our own code for when a site shows a puzzle or a &quot;checking your browser&quot; page, not the real page. People usually get through. Bots that say who they are don&#39;t. 219 websites return this status. See what it means and how to fix it.</p>
 </div>
 </div>
 </div>
@@ -231,13 +231,13 @@ Email
 <div class="col-12">
 <div class="alert alert-danger" data-kind="inaccessible">
 <h2 id="scan-blocked"><svg class="fa-solid fa-circle-xmark" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-xmark" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-xmark"></use></svg> Scan blocked</h2>
-<p>We couldn&#39;t scan your site because it showed our bot a captcha or browser check instead of the page.</p>
+<p>We couldn&#39;t scan your site because it showed our bot a puzzle or a browser check, not the page.</p>
 <h3 id="description">Description</h3>
-<p>A non-standard code ScanGov uses when a site answers with a captcha or &quot;checking your browser&quot; page instead of the page that was asked for. A person with a browser usually gets through; an identified bot does not.</p>
+<p>Our own code for when a site shows a puzzle or a &quot;checking your browser&quot; page, not the real page. People usually get through. Bots that say who they are don&#39;t.</p>
 <h3 id="problem">Problem</h3>
-<p>A bot-protection service in front of your site (a CDN, firewall or hosting feature) is challenging visitors it doesn't recognize. ScanGovBot identifies itself and follows robots.txt but cannot solve challenges, so the site's content can't be verified or shown here, and other good bots are probably being turned away too.</p>
+<p>A security service in front of your site tests visitors it doesn't know. ScanGovBot says who it is and follows your robots.txt, but it can't pass these tests. So we can't check your site, and other good bots are likely turned away too.</p>
 <h3 id="recommendation">Recommendation</h3>
-<p>Ask whoever manages your hosting, CDN or firewall to let good bots through by name instead of challenging every unknown visitor. <a class="alert-link" href="https://scangov.com/bot">Learn more</a> about what to allow.</p>
+<p>Ask whoever manages your hosting or security service to let good bots through by name, not test every new visitor. <a class="alert-link" href="https://scangov.com/bot">Learn more</a> about what to allow.</p>
 <h3 id="technical-recommendation">Technical recommendation</h3>
 <p>Allow-list the ScanGovBot user-agent (or 44.236.34.143) in your bot-management rules so it is not served a challenge (Cloudflare: a WAF custom rule or Bot Fight Mode exception; SiteGround: the anti-bot AI setting; Imperva: a bot policy exception). Prefer rate limiting to challenging for automated traffic that identifies itself.</p>
 <h3 id="details">Details</h3>
