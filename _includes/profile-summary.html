@@ -1,17 +1,35 @@
 {#- Generated summary for a profile overview page. `summary` is computed in
-    content/profile/profile.11tydata.js; absent when the homepage could not be scanned. -#}
+    content/profile/profile.11tydata.js (text from scripts/profile-summary.js);
+    absent when the homepage could not be scanned. The last line is a div so the
+    box needs no margin class to end flush. -#}
 {% if summary %}
 {# A data summary, not a message: a callout (messages skill), so it uses the info color with role="note". #}
 <div class="alert alert-info mt-3 mb-4" role="note" id="profile-summary">
-  <i class="fa-solid fa-note-sticky" aria-hidden="true"></i> <strong>{{ domain.urlkey }}</strong> scores {{ summary.grade }} ({{ summary.score }}%) overall,
-  {%- if summary.categoryMedian !== null %} {{ summary.categoryCompare }} the {{ summary.categoryLabel }} median of {{ summary.categoryMedian }}%{% if summary.nationalMedian !== null %} and {{ summary.nationalCompare }} the national median of {{ summary.nationalMedian }}%{% endif %},{% elif summary.nationalMedian !== null %} {{ summary.nationalCompare }} the national median of {{ summary.nationalMedian }}%,{% endif %}
-  passing {{ summary.passed }} of {{ summary.total }} standards on its homepage{% if summary.date %} as of {{ summary.date }}{% endif %}.
+  {%- set lp = summary.leadParts %}
+  <p><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> {{ lp.orgPrefix | escape }}<a href="{{ lp.url }}">{{ lp.key | escape }}</a>{{ lp.rest | escape }}.{% if summary.compare %} {{ summary.compare | escape }}{% endif %}</p>
+  {#- Topics joined as "a, b, and c" (or "a and b"), each linked to its standards page. #}
+  <p>{{ summary.checkedIntro | escape }}
+    {%- for t in summary.topicLinks %}
+    {%- if loop.last and loop.length > 1 %}{% if loop.length > 2 %},{% endif %} and{% elif not loop.first %},{% endif %} <a href="{{ t.url }}">{{ t.name | escape }}</a>
+    {%- endfor %}.</p>
   {%- if summary.failing | length %}
-  Top standards to fix:
-  {%- for f in summary.failing %} <a href="{{ f.url }}">{{ f.name }}</a>{% if not loop.last %},{% endif %}{% endfor %}.
+  <p>Fix these first:</p>
+  <ul>
+    {%- for f in summary.failing %}
+    <li><a href="{{ f.url }}">{{ f.name | escape }}</a>{% if f.description %}: {{ f.description | escape }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p>It passes every standard.</p>
   {%- endif %}
   {%- if siteContext %}
-  {% if siteContext.statePageUrl %}<a href="{{ siteContext.statePageUrl }}">Compare it with the other {{ siteContext.stateSiteCount - 1 if siteContext.stateSiteCount else '' }} {{ siteContext.stateName }} county sites</a>.{% else %}<a href="{{ siteContext.hubUrl }}">Visit the {{ siteContext.categoryLabel }} rankings</a>.{% endif %}
+  <div>
+    {%- if siteContext.statePageUrl %}
+    <a href="{{ siteContext.statePageUrl }}">See how it ranks against {% if siteContext.stateSiteCount > 1 %}the other {{ siteContext.stateSiteCount - 1 }}{% else %}other{% endif %} {{ siteContext.stateName }} county websites</a>.
+    {%- else %}
+    <a href="{{ siteContext.hubUrl }}">See how it ranks against other {{ siteContext.categoryLabel }} websites</a>.
+    {%- endif %}
+  </div>
   {%- endif %}
 </div>
 {% elif domain.status %}
