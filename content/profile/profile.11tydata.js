@@ -21,7 +21,7 @@ export default {
       return `${data.site.url}/profile/${slugify(String(key), { decamelize: false })}/overall/`;
     },
     modified: (data) => (data.domain?.time ? new Date(data.domain.time).toISOString() : data.updatedTime?.iso || undefined),
-    description: (data) => (data.domain ? describeProfile(data.domain, data.profileView, data.audits) : undefined),
+    description: (data) => (data.domain ? describeProfile(data.domain, data.profileView, data.audits, data.stateNames) : undefined),
     // Where this site sits in the rankings (group hub, and the state page for
     // counties), plus the size of that state's county list for the summary.
     siteContext: (data) => {
@@ -37,7 +37,7 @@ export default {
     summary: (data) => {
       if (!data.domain || data.profileView !== 'overview') return undefined;
       const category = categoryOf(data.domain.urlkey);
-      const summary = summarizeProfile(data.domain, data.audits, data.medians, category);
+      const summary = summarizeProfile(data.domain, data.audits, data.medians, category, data.stateNames);
       return summary ? { ...summary, categoryLabel: CATEGORY_LABEL[category] || category } : undefined;
     },
   },
