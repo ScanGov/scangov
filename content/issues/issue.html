@@ -1,6 +1,10 @@
 ---
 layout: layouts/page
 showLastUpdated: true
+noBorder: true
+showActions: true
+toc: true
+hideResultsPublished: true
 pagination:
   data: issuePages
   size: 1
@@ -12,13 +16,18 @@ permalink: "issues/{{ item.issue.slug }}/{{ item.group.key }}/"
   One issue page: every scanned site in a group that fails one check,
   or one feature made of several checks (item.issue.isFeature; item.checks).
   Data: one scripts/issues.js page object (see buildIssuePage). Every number
-  on the page comes from `item`, so the intro, tiles, map, tables and footnote
+  on the page comes from `item`, so the intro, tiles, map, tables, and footnote
   cannot disagree. Populations: scanned (item.count), scanned
   (item.scoredCount), tested (item.testedCount: scanned minus the few
   records that lack the check), failing (item.failCount).
   Group features: item.map (counties, the national county map), item.byState
   (counties and cities, whose record names carry a state code),
   group.hasStatePages (counties, so state names link to a state page).
+
+  Laid out like the report pages (_includes/report-body.html) where an issue fits:
+  the date line, "The big picture" (the share failing, then what the page counts and
+  what the check tests), short stat cards, the map and by-state table, the list of
+  sites, and "About this check" last.
 #}
 {% set issue = item.issue %}
 {% set group = item.group %}
@@ -26,44 +35,54 @@ permalink: "issues/{{ item.issue.slug }}/{{ item.group.key }}/"
 {% set sharePct = (item.share * 100) | round %}
 {% set rankingsLabel = (group.hubLabel + " " + (check.topicLabel | lower) + " rankings") | trim | capitalize %}
 
-<div class="sg-charts-large">
+{% set checkWord = "checks" if issue.isFeature else "check" %}
+{% set checkName = check.label if issue.isFeature else (check.label | humanizeLabel) %}
+{% set summaryNote = { lead: sharePct + "% of " + group.noun + " fail the " + checkName + " " + checkWord + "." } %}
+{% set summaryNoteBody %}
 <p>Of the {{ item.testedCount | numberFormat }} scanned {{ group.noun }} we tested, {{ item.failCount | numberFormat }} ({{ sharePct }}%) {{ issue.failPhrase }}.
 {% if check.lead %}{{ check.lead }}{% endif %}
 {% if item.markCount %}Another {{ item.markCount | numberFormat }} ({{ (item.markCount / item.testedCount * 100) | round }}%) {{ item.mark.phrase }}. No check fails for that, so they count as passing here{% if item.map %}, and the map shows them in their own color{% endif %}.{% endif %}
 {% if item.skippedCount %}Another {{ item.skippedCount | numberFormat }} {{ item.skipped.phrase }}. They get no pass or fail{% if item.map %}, and the map shows them in their own color{% endif %}.{% endif %}
-{% if item.byState and item.highestState and item.lowestState and item.highestState.code != item.lowestState.code %}Among states with at least {{ item.minStateSites }} tested sites, {{ item.highestState.name }} has the highest share ({{ (item.highestState.share * 100) | round }}%). {{ item.lowestState.name }} has the lowest ({{ (item.lowestState.share * 100) | round }}%).{% endif %}
-{% if issue.isFeature %}{{ check.description }} A site fails if it fails any of these checks: {% for c in item.checks %}<a href="{{ c.standardsUrl }}">{{ c.label | humanizeLabel }}</a>{% if loop.length > 2 and not loop.last %}, {% endif %}{% if loop.revindex == 2 %}and {% endif %}{% endfor %}.{% else %}This page uses the <a href="{{ check.standardsUrl }}">{{ check.label | humanizeLabel }}</a> check. It passes when {{ check.description[0] | lower }}{{ check.description.slice(1) }}{% if check.note %} {{ check.note }}{% endif %}{% endif %}</p>
+{% if item.byState and item.highestState and item.lowestState and item.highestState.code != item.lowestState.code %}Among states with at least {{ item.minStateSites }} tested sites, {{ item.highestState.name }} has the highest share ({{ (item.highestState.share * 100) | round }}%). {{ item.lowestState.name }} has the lowest ({{ (item.lowestState.share * 100) | round }}%).{% endif %}</p>
+<p>{% if issue.isFeature %}{{ check.description }} A site fails if it fails any of these checks: {% for c in item.checks %}<a href="{{ c.standardsUrl }}">{{ c.label | humanizeLabel }}</a>{% if loop.length > 2 and not loop.last %}, {% endif %}{% if loop.revindex == 2 %}and {% endif %}{% endfor %}.{% else %}This page uses the <a href="{{ check.standardsUrl }}">{{ check.label | humanizeLabel }}</a> check. It passes when {{ check.description[0] | lower }}{{ check.description.slice(1) }}{% if check.note %} {{ check.note }}{% endif %}{% endif %}</p>
+{% endset %}
+{% set summaryRankings = { href: group.hub + issue.topic + "/", label: "Find out how each " + group.oneSite + " ranks for " + (check.topicLabel | lower) } %}
+{% set datelineWindow = item.scanWindow %}
+{% include "report-dateline.html" %}
+{% include "summary-note.html" %}
+{% set summaryNoteBody = "" %}
 
+<div class="sg-charts-large">
 <div class="row g-3 mb-2">
   {% set statLabel = "Failing" %}
   {% set statValue = item.failCount | numberFormat %}
-  {% set statFooter %}{{ group.noun | capitalize }} that {{ issue.failPhrase }}, of {{ item.testedCount | numberFormat }} tested{% endset %}
+  {% set statFooter %}Of {{ item.testedCount | numberFormat }} tested{% endset %}
   {% set statColor = "" %}
   {% include "stat-card.html" %}
   {% set statLabel = "Share failing" %}
   {% set statValue = sharePct + "%" %}
-  {% set statFooter %}Share of tested {{ group.noun }} that fail {{ "these checks" if issue.isFeature else "this check" }}{% endset %}
+  {% set statFooter %}Of tested {{ group.noun }}{% endset %}
   {% set statColor = "" %}
   {% include "stat-card.html" %}
   {% if item.byState %}
   {% set statLabel = "States affected" %}
   {% set statValue = item.statesAffected %}
-  {% set statFooter %}States with at least one failing {{ group.oneSite }}, of {{ item.states | length }}{% endset %}
+  {% set statFooter %}Of {{ item.states | length }} states{% endset %}
   {% else %}
   {% set statLabel = "Passing" %}
   {% set statValue = item.passCount | numberFormat %}
-  {% set statFooter %}Tested {{ group.noun }} that pass {{ "these checks" if issue.isFeature else "this check" }}{% endset %}
+  {% set statFooter %}Pass {{ "these checks" if issue.isFeature else "this check" }}{% endset %}
   {% endif %}
   {% set statColor = "" %}
   {% include "stat-card.html" %}
   {% if item.byState and item.highestState %}
   {% set statLabel = "Highest state" %}
   {% set statValue = ((item.highestState.share * 100) | round) + "%" %}
-  {% set statFooter %}{% if item.highestState.href %}<a href="{{ item.highestState.href }}">{{ item.highestState.name }}</a>{% else %}{{ item.highestState.name }}{% endif %} has the highest share: {{ item.highestState.failing }} of {{ item.highestState.tested }} tested {{ group.noun }}{% endset %}
+  {% set statFooter %}{% if item.highestState.href %}<a href="{{ item.highestState.href }}">{{ item.highestState.name }}</a>{% else %}{{ item.highestState.name }}{% endif %}{% endset %}
   {% else %}
   {% set statLabel = "Scanned" %}
   {% set statValue = item.scoredCount | numberFormat %}
-  {% set statFooter %}{{ group.noun | capitalize }} scanned, of {{ item.count | numberFormat }}{% endset %}
+  {% set statFooter %}Of {{ item.count | countNoun(group.noun) }}{% endset %}
   {% endif %}
   {% set statColor = "" %}
   {% include "stat-card.html" %}

@@ -1,6 +1,16 @@
 {# A div, not <main>: the layout already provides <main id="main-content">, and nested main landmarks are invalid. #}
 <div id="home">
   <div class="container">
+    {#
+      The table stays first: only the date line and one sentence come before it, with a
+      link to the report on the same sites (rankingReport, scripts/ranking-report.js).
+      No "big picture" note or "On this page" here; the report has those.
+    #}
+    {% if rankingReport %}
+    {% set datelineWindow = rankingReport.scanWindow %}
+    {% include "report-dateline.html" %}
+    {% if rankingReport.sentence %}<p>{{ rankingReport.sentence }} <a href="{{ rankingReport.report.href }}">{{ rankingReport.report.title }}</a> has the charts and the most common failures.</p>{% endif %}
+    {% endif %}
     {# Optional charts/narrative block above the table, set by the calling template (none are set now: rankings pages show filters and the table only). #}
     {% if chartsInclude %}
       {% include chartsInclude %}
@@ -29,7 +39,7 @@
   var fullData = null;
 
   // Full-dataset sort helpers - this page fetches and rebuilds every row from a
-  // separate JSON dataset rather than re-sorting rows already in the DOM, so it
+  // separate JSON dataset rather than re-sorting rows already on the page, so it
   // can't use the shared tablesort library. It still signals state via aria-sort
   // like every other sortable table, so the icon CSS stays the same everywhere.
   function slugify(str) {

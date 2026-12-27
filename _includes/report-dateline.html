@@ -1,11 +1,20 @@
 {#
-  The dates at the top of the report pages (Pulse, the indicator pages), as a list in the
+  The dates at the top of the report pages (Scores, the indicator pages), as a list in the
   same style as the scan details on map pages (details.html): when the page's numbers were
   published, and the dates the sites were scanned. Set datelineWindow ({ from, to } in ms, the
   summary's scanWindow) before including; the updated date is the dataset's refresh time
-  (_data/updatedTime.js).
+  (_data/updatedTime.js). A quarterly edition sets datelineEdition ({ edition, publishedMs })
+  instead: its name and the day it was published, never the live refresh time.
 #}
-{% if updatedTime.ms %}
+{% if datelineEdition %}
+<ul class="small list-unstyled text-body-secondary font-monospace">
+  <li><i class="fa-solid fa-book-open" aria-hidden="true"></i> Edition: {{ datelineEdition.edition }}</li>
+  <li><i class="fa-solid fa-calendar" aria-hidden="true"></i> Published: <time datetime="{{ datelineEdition.publishedMs | isoDay }}">{{ datelineEdition.publishedMs | longDate }}</time></li>
+  {% if datelineWindow and datelineWindow.from and datelineWindow.to %}
+  <li><i class="fa-solid fa-bars-progress" aria-hidden="true"></i> Sites scanned: {{ datelineWindow.from | dateRange(datelineWindow.to) }}</li>
+  {% endif %}
+</ul>
+{% elif updatedTime.ms %}
 <ul class="small list-unstyled text-body-secondary font-monospace">
   <li><i class="fa-solid fa-calendar" aria-hidden="true"></i> Results published: <time datetime="{{ updatedTime.ms | isoDay }}">{{ updatedTime.ms | longDate }}</time></li>
   {% if datelineWindow and datelineWindow.from and datelineWindow.to %}

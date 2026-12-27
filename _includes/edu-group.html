@@ -1,156 +1,136 @@
 {#
   Body of every education group page (/rankings/edu/{state}/, /system/{slug}/,
   /metro/{slug}/, /research/{state}/, /{list}/, /conference/{slug}/) and their
-  topic views. Expects: grp (one scripts/edu-groups.js group), specificAttribute
-  ("" or a topic key), groupContext = true, currentsort = "edu".
+  topic views, on the shared report body (_includes/report-body.html) so it reads
+  like the Scores and indicator pages. This page adds the by-indicator compare under
+  "How sites score" and the section tables (public and private, campuses, and the
+  system office, members) as the full table.
 
-  Every number comes from `grp`, so the intro, tiles, charts, tables and
-  footnote cannot disagree. Headline figures use the group's headline sections
-  (public institutions on a state page, campuses on a system page); other
-  sections carry their own average.
+  Expects: grp (one scripts/edu-groups.js group), specificAttribute ("" or a topic
+  key), groupContext = true, currentsort = "edu".
+
+  Every number comes from `grp`, so the note, cards, charts, tables, and footnote
+  cannot disagree. Headline figures use the group's headline sections (public
+  institutions on a state page, campuses on a system page); other sections carry
+  their own average. Below grp.minAverage scanned sites there is no average or rank.
 #}
 {% set topic = specificAttribute if specificAttribute else "overall" %}
 {% set catInfo = audits[specificAttribute] if specificAttribute else false %}
-{% set topicName = (catInfo.displayName | lower) if catInfo else "overall" %}
+{% set lower = (catInfo.displayName | lower) if catInfo else "" %}
+{% set topicName = lower if catInfo else "overall" %}
 {% set topicPath = (specificAttribute + "/") if specificAttribute else "" %}
-{% set avg = grp.averages[topic] %}
-{% set natAvg = eduGroups.national.averages[topic] %}
-{% set rank = grp.rank[topic] %}
 {% set indicatorKeys = topics.keys %}
-<div id="home" class="col-12">
-  <div class="container">
+{% set noun = grp.headlineNoun %}
+{% set kindPlural = eduGroups.kinds[grp.kind].plural %}
+{% set footnoteSubject = "each college and university site on our higher education list" %}
 
-    <p>{{ grp.intro }}</p>
+{% set aboutHtml %}
+<section aria-labelledby="what-we-scan" class="mt-5">
+  <h2 id="what-we-scan">What we scan</h2>
+  <p>{{ grp.intro }}</p>
+  <p>We scan the homepage of every site in this group. That is {{ grp.count | countNoun("sites") }}. Each scan checks the <a href="https://standards.scangov.org/">ScanGov standards</a> for {{ topics.sentence }}.</p>
+</section>
+{% endset %}
 
-    {% if grp.scoredCount == 0 %}
-    {% set msgKey = "rankings.scores.empty" %}{% set msgVars = { count: grp.headlineCount } %}{% set msgClass = "mt-4" %}
-    {% include "message.html" %}
-    {% set msgKey = "" %}{% set msgVars = {} %}{% set msgClass = "" %}
-    {% else %}
-
-    <div class="row g-3 mb-2 mt-3">
-      {% set statLabel = "Average " + topicName + " score" %}
-      {% if grp.hasAverage %}
-      {% set statValue = avg | gradify %}
-      {% set statFooter %}Average {{ topicName }} score of {{ grp.scoredCount }} scanned {{ grp.headlineNoun }}: {{ avg }}{% endset %}
-      {% set statColor = avg | colorify %}
-      {% else %}
-      {% set statValue = "&ndash;" %}
-      {% set statFooter %}No average: fewer than {{ grp.minAverage }} {{ grp.headlineNoun }} were scanned ({{ grp.scoredCount }}){% endset %}
-      {% set statColor = "" %}
-      {% endif %}
-      {% include "stat-card.html" %}
-      {% set statLabel = "Rank in its kind" %}
-      {% set statValue %}{% if rank %}{{ rank | ordinal }}{% else %}&ndash;{% endif %}{% endset %}
-      {% set statFooter %}{% if rank %}of {{ grp.kindCount }} {{ eduGroups.kinds[grp.kind].plural }}, ranked by average {{ topicName }} score{% else %}Not ranked among {{ eduGroups.kinds[grp.kind].plural }}{% endif %}{% endset %}
-      {% set statColor = "" %}
-      {% include "stat-card.html" %}
-      {% set noResponseCount = grp.headlineCount - grp.respondingCount %}
-      {% set statLabel = "Scanned" %}
-      {% set statValue = grp.scoredCount %}
-      {% set statFooter %}of {{ grp.headlineCount }} {{ grp.headlineNoun }} scanned{% if grp.partialCount or noResponseCount %}. We couldn't scan {{ grp.partialCount + noResponseCount }}, so they're listed without grades{% endif %}{% endset %}
-      {% set statColor = "" %}
-      {% include "stat-card.html" %}
-      {% set statLabel = "All education sites" %}
-      {% set statValue = natAvg | gradify %}
-      {% set statFooter %}Average {{ topicName }} score of all {{ eduGroups.national.scoredCount | numberFormat }} scanned education sites: {{ natAvg }}{% endset %}
-      {% set statColor = natAvg | colorify %}
-      {% include "stat-card.html" %}
-    </div>
-
-    {% chart grp.charts.area[topic] %}
-    <div class="row">
-      <div class="col-12 col-lg-6">{% chart grp.charts.grades[topic] %}</div>
-      {% if not specificAttribute %}<div class="col-12 col-lg-6">{% chart grp.charts.topics %}</div>{% endif %}
-    </div>
-
-    {% if grp.top3[topic].length %}
-    <h2>Top {{ grp.top3[topic].length }} {{ grp.headlineNoun }} by {{ topicName }} score</h2>
-    <div class="row g-3">
-      {% for d in grp.top3[topic] %}
-      <div class="col-12 col-md-4">
-        <div class="card h-100">
-          <div class="sg-shot" aria-hidden="true" data-screenshot-for="{{ d.urlkey }}">
-            <span><strong class="d-block">{{ d.title if d.title else d.name }}</strong><span class="small">{{ d.urlkey }}</span></span>
-          </div>
-          <div class="card-body">
-            <p class="small text-muted mb-1">#{{ d.rankingPosition }} in {{ grp.shortName }}{% if d.nationalRank %} &middot; Education rank {{ d.nationalRank }}{% endif %}</p>
-            <h3><a href="/profile/{{ d.urlkey | slugify }}/overall/">{{ d.name }}</a></h3>
-            <p><span class="badge text-bg-{{ d.score | colorify }}">{{ d.score | gradify }}</span> {{ d.score }} {{ topicName }}</p>
-            <ul class="list-inline small mb-0">
-              {% for t in indicatorKeys %}
-              {% set ts = d.scores[t].score if d.scores and d.scores[t] else null %}
-              <li class="list-inline-item">{{ audits[t].displayName }} <span class="badge text-bg-{{ ts | colorify }}">{{ ts | gradify }}</span></li>
-              {% endfor %}
-            </ul>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-
-    {% if specificAttribute %}
-      <div class="mt-4">{% chart grp.charts.failures[specificAttribute] %}</div>
-      <h3>What each check means</h3>
-      <ul class="sg-failures">
-        {% for f in grp.topFailures[specificAttribute] %}
-        <li><a href="{{ f.standardsUrl }}">{{ f.label | humanizeLabel }}</a>. {{ f.description }} {{ f.risk }}</li>
-        {% endfor %}
-      </ul>
-      {% set issueLinks = [] %}
-      {% for ip in issuePages %}{% if ip.group.key == "edu" and ip.issue.topic == specificAttribute and not ip.unlisted %}{% set issueLinks = (issueLinks.push(ip), issueLinks) %}{% endif %}{% endfor %}
-      {% if issueLinks.length %}
-      <h3>Every education site with one problem</h3>
-      <ul class="sg-failures">
-        {% for ip in issueLinks %}
-        <li><a href="{{ ip.url }}">{{ ip.title }}</a>: {{ ip.failCount | numberFormat }} of {{ ip.testedCount | numberFormat }} scanned education sites ({{ (ip.share * 100) | round }}%), with every site listed.</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
-    {% else %}
-      <h2>Most common failures by indicator</h2>
-      <p>The check {{ grp.headlineNoun }} fail most often in each indicator. Each indicator page lists the top five.</p>
-      <ul class="sg-failures">
-        {% for t in indicatorKeys %}
-        {% set f = grp.topFailures[t][0] if grp.topFailures[t] else null %}
-        {% if f %}
-        <li><strong>{{ (f.share * 100) | round }}% ({{ f.failCount }} of {{ grp.scoredCount }} sites)</strong> fail this {{ audits[t].displayName | lower }} check: <a href="{{ f.standardsUrl }}">{{ f.label | humanizeLabel }}</a>. {{ f.description }} <a href="/rankings/edu/{{ grp.path }}{{ t }}/">More {{ audits[t].displayName | lower }} failures</a>.</li>
-        {% endif %}
-        {% endfor %}
-      </ul>
-    {% endif %}
-
-    {% for section in grp.sections %}
-    <h2 id="section-{{ section.key }}">{{ section.label }} by {{ topicName }} score</h2>
-    {% if not section.inHeadline %}
-    <p class="small text-muted">{{ section.count }} sites, {{ section.scoredCount }} scanned{% if section.hasAverage %}, average {{ topicName }} score {{ section.averages[topic] }} ({{ section.averages[topic] | gradify }}){% endif %}. {{ section.note }}</p>
-    {% elif grp.sections.length > 1 %}
-    <p class="small text-muted">{{ section.count }} sites, {{ section.scoredCount }} scanned{% if section.hasAverage %}, average {{ topicName }} score {{ section.averages[topic] }} ({{ section.averages[topic] | gradify }}){% endif %}. Part of the headline average.</p>
-    {% endif %}
-    {% set member = section.byTopic[topic] %}
-    {% set tableCaption = section.label + " ranked by " + topicName + " score" %}
-    {% set tableId = "table-" + section.key %}
-    {% set paginateRows = 50 %}
-    {% include "ranking-table-block.html" %}
-    {% endfor %}
-    <script src="/js/table-paginate.js" defer></script>
-
-
-    <nav class="d-flex justify-content-between mt-4 small" aria-label="Other {{ eduGroups.kinds[grp.kind].plural }}">
-      <span>{% if grp.prev %}<a href="/rankings/edu/{{ grp.prev.path }}{{ topicPath }}">Previous: {{ grp.prev.name }}</a>{% endif %}</span>
-      <span><a href="/rankings/edu/{{ topicPath }}#more-comparisons">All {{ eduGroups.kinds[grp.kind].plural }}</a></span>
-      <span>{% if grp.next %}<a href="/rankings/edu/{{ grp.next.path }}{{ topicPath }}">Next: {{ grp.next.name }}</a>{% endif %}</span>
-    </nav>
-    {% endif %}
-
-    {% set footnoteSubject = "each college and university site on our higher education list" %}
-    {% set footnoteScope = "" %}
-    {% set footnoteRespondingCount = grp.respondingCount %}
-    {% set footnoteScoredCount = grp.scoredCount %}
-    {% set footnotePartialCount = grp.partialCount %}
-    {% set footnoteNoResponseCount = grp.headlineCount - grp.respondingCount %}
-    {% set footnoteScanWindow = grp.scanWindow %}
-    {% include "data-footnote.html" %}
-  </div>
+{% if grp.scoredCount == 0 %}
+<div class="mt-4">
+{% set msgKey = "rankings.scores.empty" %}{% set msgVars = { count: grp.headlineCount } %}{% set msgClass = "mt-4" %}
+{% include "message.html" %}
+{% set msgKey = "" %}{% set msgVars = {} %}{% set msgClass = "" %}
 </div>
+{{ aboutHtml | safe }}
+{% set footnoteScope = "" %}
+{% set footnoteRespondingCount = grp.respondingCount %}
+{% set footnoteScoredCount = grp.scoredCount %}
+{% set footnotePartialCount = grp.partialCount %}
+{% set footnoteNoResponseCount = grp.headlineCount - grp.respondingCount %}
+{% set footnoteScanWindow = grp.scanWindow %}
+{% include "data-footnote.html" %}
+{% else %}
+
+{% set howHtml %}
+{% if not specificAttribute %}
+{% set topicsChart = grp.charts.topics | withHeading(3) %}
+{% chart topicsChart %}
+{% endif %}
+{% endset %}
+
+{% set firstSection = grp.sections[0].key %}
+{% set tableHtml %}
+{% for section in grp.sections %}
+<section aria-labelledby="section-{{ section.key }}" class="mt-5">
+  <h2 id="section-{{ section.key }}">{{ section.label }} by {{ topicName }} score</h2>
+  {% if not section.inHeadline %}
+  <p class="small text-muted">{{ section.count }} sites, {{ section.scoredCount }} scanned{% if section.hasAverage %}, average {{ topicName }} score {{ section.averages[topic] }} ({{ section.averages[topic] | gradify }}){% endif %}. {{ section.note }}</p>
+  {% elif grp.sections.length > 1 %}
+  <p class="small text-muted">{{ section.count }} sites, {{ section.scoredCount }} scanned{% if section.hasAverage %}, average {{ topicName }} score {{ section.averages[topic] }} ({{ section.averages[topic] | gradify }}){% endif %}. Part of the headline average.</p>
+  {% endif %}
+  {% set member = section.byTopic[topic] %}
+  {% set tableCaption = section.label + " ranked by " + topicName + " score" %}
+  {% set tableId = "table-" + section.key %}
+  {% set paginateRows = 50 %}
+  {% include "ranking-table-block.html" %}
+</section>
+{% endfor %}
+<script src="/js/table-paginate.js" defer></script>
+<nav class="d-flex justify-content-between mt-4 small" aria-label="Other {{ kindPlural }}">
+  <span>{% if grp.prev %}<a href="/rankings/edu/{{ grp.prev.path }}{{ topicPath }}">Previous: {{ grp.prev.name }}</a>{% endif %}</span>
+  <span><a href="/rankings/edu/{{ topicPath }}#more-comparisons">All {{ kindPlural }}</a></span>
+  <span>{% if grp.next %}<a href="/rankings/edu/{{ grp.next.path }}{{ topicPath }}">Next: {{ grp.next.name }}</a>{% endif %}</span>
+</nav>
+{% endset %}
+{% set paginateRows = 0 %}
+{% set tableId = "" %}
+
+{# The headline sections' scanned rows, best first, for "Highest and lowest". #}
+{% set headlineRows = [] %}
+{% for section in grp.sections %}{% if section.inHeadline %}{% for d in section.byTopic[topic] %}{% if d.score or d.score == 0 %}{% set _ = headlineRows.push(d) %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+{% set headlineRows = headlineRows | sort(true, false, "score") %}
+
+{% set rankingsLinks = [] %}
+{% if specificAttribute %}
+{% set _ = rankingsLinks.push({ href: grp.url, text: grp.shortName + " by overall score" }) %}
+{% set _ = rankingsLinks.push({ href: "/rankings/edu/" + specificAttribute + "/", text: "Education sites ranked by " + lower }) %}
+{% set _ = rankingsLinks.push({ href: "/" + specificAttribute + "/edu/", text: catInfo.displayName + " for education sites" }) %}
+{% else %}
+{% for t in indicatorKeys %}
+{% set _ = rankingsLinks.push({ href: grp.url + t + "/", text: grp.shortName + " ranked by " + (audits[t].displayName | lower) }) %}
+{% endfor %}
+{% set _ = rankingsLinks.push({ href: "/rankings/edu/#more-comparisons", text: "Every education group" }) %}
+{% set _ = rankingsLinks.push({ href: "/scores/edu/", text: "Scores for education sites", note: ", every indicator at a glance" }) %}
+{% endif %}
+
+{% set rank = grp.rank[topic] %}
+{% set topicWord = lower if catInfo else "overall" %}
+{% set report = {
+  s: grp,
+  topic: topic,
+  topicName: lower if catInfo else "overall score",
+  noun: noun,
+  cardNoun: "sites",
+  listCount: grp.headlineCount,
+  isAll: false,
+  key: "edu",
+  note: { topic: topic, topicName: lower, population: noun, audits: audits, noAverage: not grp.hasAverage, compare: { average: eduGroups.national.averages[topic], label: "education site average" } },
+  rankingsCta: { href: "#section-" + firstSection, label: "Find out how each site ranks" + (" for " + lower if catInfo else "") },
+  avgLabel: "Average " + topicWord + " score",
+  noAverage: not grp.hasAverage,
+  extraCard: { label: "Rank among " + kindPlural, value: (rank | ordinal) if rank else "–", footer: ("Of " + grp.kindCount + " " + kindPlural) if rank else "Not ranked" },
+  failTopics: [specificAttribute] if specificAttribute else indicatorKeys,
+  failIntro: "" if specificAttribute else "These are the checks " + noun + " fail most often, by indicator.",
+  linksGroup: "edu",
+  linksRankingsBase: grp.url,
+  top: headlineRows.slice(0, 5),
+  bottom: headlineRows.slice(-5),
+  tableTopic: specificAttribute,
+  topCaption: "Five highest " + topicWord + " scores among " + noun,
+  bottomCaption: "Five lowest " + topicWord + " scores among " + noun,
+  rankingsIntro: "More ways to compare " + noun + ".",
+  rankingsLinks: rankingsLinks,
+  issueTopic: specificAttribute,
+  fullTableId: "section-" + firstSection,
+  scope: footnoteSubject,
+  slots: { how: howHtml, table: tableHtml, about: aboutHtml }
+} %}
+{% include "report-body.html" %}
+{% endif %}

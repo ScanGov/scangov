@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scoreSummary, topFailure, topFailures, gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence } from './narrative.js';
+import { scoreSummary, topFailure, topFailures, gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, countNoun, singularNoun, rankingSentence, editionIntro, editionChanges } from './narrative.js';
 
 const audits = {
     accessibility: { displayName: 'Accessibility', attributes: [{}, {}, {}] },
@@ -104,4 +104,94 @@ test('indicatorPatternSentence uses two sentences', () => {
 
 test('topFailureSentence names the check, then the share', () => {
     assert.equal(topFailureSentence(summary(), 'security', 'security'), 'Sites most often fail HSTS. 60% of scanned sites fail it.');
+});
+
+test('scoreSummary leads with the gap to a wider average', () => {
+    const compare = { average: 75.4, label: 'U.S. county average' };
+    const s = summary({ averages: { overall: 73 } });
+    assert.equal(scoreSummary(s, { population: 'Alaska county sites', compare }).lead,
+        'Alaska county sites score 73 on average, 2 points below the U.S. county average of 75.');
+    assert.equal(scoreSummary(summary({ averages: { overall: 76 } }), { population: 'Alaska county sites', compare }).lead,
+        'Alaska county sites score 76 on average, 1 point above the U.S. county average of 75.');
+    assert.equal(scoreSummary(summary({ averages: { overall: 75 } }), { population: 'Alaska county sites', compare }).lead,
+        'Alaska county sites score 75 on average, the same as the U.S. county average of 75.');
+    assert.equal(scoreSummary(summary({ averages: { overall: 70, accessibility: 72 } }), { topic: 'accessibility', topicName: 'accessibility', population: 'Alaska county sites', compare: { average: 80, label: 'U.S. county average' } }).lead,
+        'Alaska county sites score 72 on average for accessibility, 8 points below the U.S. county average of 80.');
+});
+
+test('scoreSummary ignores a comparison with no average', () => {
+    assert.match(scoreSummary(summary(), { compare: { average: undefined, label: 'U.S. county average' } }).lead, /get a C on average/);
+});
+
+test('scoreSummary uses the singular for one scanned site', () => {
+    const one = summary({ scoredCount: 1, averages: { overall: 73 }, gradeDistribution: { overall: { A: 0 } } });
+    const s = scoreSummary(one, { population: 'Alaska county sites', compare: { average: 75, label: 'U.S. county average' } });
+    assert.equal(s.lead, 'The Alaska county site scores 73, 2 points below the U.S. county average of 75.');
+    assert.equal(s.checkedIntro, 'We checked 1 homepage for');
+    assert.equal(s.shareA, 'It does not earn an A.');
+    const plain = scoreSummary(one, { population: 'Alaska county sites' });
+    assert.equal(plain.lead, 'The Alaska county site on Project ScanGov gets a C, with a score of 73 out of 100.');
+    const a = scoreSummary(summary({ scoredCount: 1, averages: { overall: 95 }, gradeDistribution: { overall: { A: 1 } } }), { population: 'Alaska county sites' });
+    assert.equal(a.shareA, 'It earns an A.');
+});
+
+test('countNoun and singularNoun', () => {
+    assert.equal(countNoun(1, 'Alaska county websites'), '1 Alaska county website');
+    assert.equal(countNoun(27, 'Alaska county websites'), '27 Alaska county websites');
+    assert.equal(countNoun(0, 'county sites'), '0 county sites');
+    assert.equal(countNoun(3000, 'county sites'), '3,000 county sites');
+    assert.equal(singularNoun('cities'), 'city');
+    assert.equal(singularNoun('county sites'), 'county site');
+});
+
+test('scoreSummary says when a group is too small to average', () => {
+    const three = summary({ scoredCount: 3, averages: { overall: 80 }, gradeDistribution: { overall: { A: 1 } } });
+    assert.equal(scoreSummary(three, { population: 'Ivy League sites', noAverage: true }).lead, 'We scanned only 3 Ivy League sites, too few for an average.');
+    const one = summary({ scoredCount: 1, averages: { overall: 80 }, gradeDistribution: { overall: { A: 0 } } });
+    assert.equal(scoreSummary(one, { population: 'Ivy League sites', noAverage: true }).lead, 'We scanned only 1 Ivy League site, too few for an average.');
+});
+
+test('rankingSentence gives the average and grade', () => {
+    assert.equal(rankingSentence(summary(), { population: 'county sites' }), 'County sites score 76 on average, a C.');
+    assert.equal(rankingSentence(summary(), { topic: 'accessibility', topicName: 'accessibility', population: 'sites' }), 'Sites score 72 on average for accessibility, a C.');
+    assert.equal(rankingSentence(summary({ averages: { overall: 91 } }), { population: 'state sites' }), 'State sites score 91 on average, an A.');
+    assert.equal(rankingSentence(summary({ scoredCount: 1, averages: { overall: 80 } }), { population: 'state sites' }), 'The state site scores 80, a B.');
+    assert.equal(rankingSentence(summary({ scoredCount: 0 }), {}), '');
+});
+
+function edition({ year = 2026, quarter = 4, avg = 80, aCount = 900, scored = 6000, groups = [['counties', 'county sites', 76], ['edu', 'education sites', 85]], failures = [['security', 'hsts', 'HSTS', 0.5], ['accessibility', 'alt', 'Image alt', 0.3]] } = {}) {
+    const topic = (average, a, total) => ({ average, grades: { A: { count: a, share: a / total } }, failures: failures.map(([t, key, label, share]) => ({ topic: t, key, label, share, failCount: Math.round(share * total) })) });
+    return {
+        year, quarter,
+        groups: [
+            { key: 'all', noun: 'sites', scoredCount: scored, topics: { overall: topic(avg, aCount, scored) } },
+            ...groups.map(([key, noun, a]) => ({ key, noun, scoredCount: 100, topics: { overall: topic(a, 10, 100) } })),
+        ],
+    };
+}
+
+test('editionIntro for the first edition', () => {
+    assert.deepEqual(editionIntro(edition()), [
+        'Websites on Project ScanGov scored 80 on average in Q4 2026, a B.',
+        '15% earned an A.',
+        'Education sites scored highest (85) and county sites lowest (76).',
+        'The most common failure was HSTS, on 50% of scanned sites.',
+    ]);
+});
+
+test('editionChanges compares with the edition before', () => {
+    const before = edition({ quarter: 3, avg: 78, aCount: 850, groups: [['counties', 'county sites', 77], ['edu', 'education sites', 82]], failures: [['security', 'hsts', 'HSTS', 0.55], ['accessibility', 'alt', 'Image alt', 0.25]] });
+    assert.deepEqual(editionChanges(edition(), before), [
+        'The average rose 2 points from 78 in Q3 2026.',
+        '50 more sites earned an A than in Q3 2026.',
+        'Education sites gained the most, up 3 points.',
+        'County sites dropped the most, down 1 point.',
+        'Image alt failures grew from 25% to 30%.',
+        'HSTS failures shrank from 55% to 50%.',
+    ]);
+    assert.equal(editionIntro(edition(), before).length, 10);
+});
+
+test('editionChanges when nothing moved', () => {
+    assert.deepEqual(editionChanges(edition(), edition({ quarter: 3 })), ['The average held at 80, the same as in Q3 2026.']);
 });

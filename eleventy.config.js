@@ -23,7 +23,7 @@ import { renderChart } from './scripts/charts/render.js';
 import { domainScoresSpec, pieFromGradeBar, groupsPieSpec, orgGradesPieSpec, orgScoresSpec, orgFailuresSpec, statusTypesPieSpec, statusCodesBarsSpec, statusByGroupSpec, statusCodeFocusSpec } from './scripts/charts/specs.js';
 import { humanizeLabel } from './scripts/charts/format.js';
 import { ordinal } from './scripts/counties.js';
-import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure } from './scripts/narrative.js';
+import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure, countNoun, singularNoun } from './scripts/narrative.js';
 import { readdirSync, statSync } from 'fs';
 import orgsData from './_data/orgs.js';
 
@@ -159,6 +159,9 @@ export default async function(eleventyConfig) {
     eleventyConfig.addFilter('topFailureSentence', (summary, topic, topicName) => topFailureSentence(summary, topic, topicName))
     eleventyConfig.addFilter('scoreSummary', (summary, options) => scoreSummary(summary, options))
     eleventyConfig.addFilter('topFailure', (summary, topic) => topFailure(summary, topic))
+    // "1 county site", "27 county sites" (scripts/narrative.js).
+    eleventyConfig.addFilter('countNoun', (count, noun) => countNoun(count, noun))
+    eleventyConfig.addFilter('singularNoun', (noun) => singularNoun(noun))
 
     // "People with ..." -> "people with ...", but "AI tools ..." stays: only a word whose
     // second letter is lowercase is lowered, so acronyms keep their case.

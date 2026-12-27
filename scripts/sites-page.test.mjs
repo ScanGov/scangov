@@ -33,9 +33,9 @@ test('sites in two groups show up as an overlap', () => {
   assert.equal(p.overlap, 1);
 });
 
-test('each group links to its rankings and its Pulse page', () => {
+test('each group links to its rankings and its Scores page', () => {
   const p = buildSitesPage({ summary, groups, organizations, statuses });
-  assert.deepEqual(p.groups[0], { key: 'counties', label: 'Counties', count: 6, scored: 5, average: 76, rankings: '/rankings/counties/', pulse: '/pulse/counties/' });
+  assert.deepEqual(p.groups[0], { key: 'counties', label: 'Counties', count: 6, scored: 5, average: 76, rankings: '/rankings/counties/', scores: '/scores/counties/' });
   assert.equal(p.groups[1].average, null);
 });
 

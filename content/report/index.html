@@ -13,68 +13,21 @@ toc: true
 hideResultsPublished: true
 ---
 {#
-  One Pulse page per entry in _data/pulsePages.js: the whole list at /pulse/
-  and one page per rankings group at /pulse/{group}/. Every figure is static
+  One Scores page per entry in _data/pulsePages.js: the whole list at /scores/
+  and one page per rankings group at /scores/{group}/ (once /pulse/; the old
+  addresses redirect, see content/report/redirects.njk). Every figure is static
   HTML from the chart renderer and every sentence is generated from the same
   summary the figures use (pp.summary). Sections that only make sense for one
   population (the group comparison, the maps) check pp.key.
 #}
 {% set s = pp.summary %}
+{# Read by county-states-table.html. #}
 {% set indicatorKeys = topics.keys %}
 {% set showStateMap = pp.isAll or pp.key == "states" %}
 {% set showCountyMaps = pp.isAll or pp.key == "counties" %}
 {% set showCityMap = pp.key == "cities" %}
 
-
-{% set summaryNote = s | scoreSummary({ population: "Websites" if pp.isAll else pp.noun, groups: groupSummaries if pp.isAll else null, audits: audits }) %}
-{% set summaryRankings = { href: pp.hub, label: "Find out how each site ranks" if pp.isAll else "Find out how each " + (pp.noun | replace(" sites", "")) + " site ranks" } %}
-{% set datelineWindow = s.scanWindow %}
-{% include "report-dateline.html" %}
-{% include "summary-note.html" %}
-
-<div class="sg-charts-large">
-{# Results first; the scan count last. The scan dates are in About this data. #}
-<div class="row g-3 mb-2">
-    {% set statHref = "" %}
-    {% set statLabel = "Average overall score" %}
-    {% set statValue = s.averages.overall | gradify %}
-    {% set statFooter %}{{ s.averages.overall | round }} out of 100{% endset %}
-    {% set statColor = s.averages.overall | colorify %}
-    {% include "stat-card.html" %}
-    {% set statColor = "" %}
-    {% if pp.isAll %}
-    {% set statLabel = "Groups ranked" %}
-    {% set statValue = groupSummaries.length %}
-    {% set statFooter %}Types of sites{% endset %}
-    {% else %}
-    {% set gradeA = s.gradeDistribution.overall.A %}
-    {% set statLabel = "Earning an A" %}
-    {% set statValue = (((gradeA / s.scoredCount) * 100) | round if s.scoredCount else 0) + "%" %}
-    {% set statFooter %}{{ gradeA | numberFormat }} {{ pp.noun }}{% endset %}
-    {% endif %}
-    {% include "stat-card.html" %}
-    {% set topFail = s | topFailure %}
-    {% if topFail %}
-    {% set statLabel = "Most common failure" %}
-    {% set statValue = topFail.percent + "%" %}
-    {% set statFooter %}<a href="{{ topFail.url }}">{{ topFail.label }}</a>{% endset %}
-    {% include "stat-card.html" %}
-    {% endif %}
-    {% set statLabel = "Scanned" %}
-    {% set statValue = s.scoredCount | numberFormat %}
-    {% set statFooter %}Of {{ s.count | numberFormat }} {{ pp.noun }}{% endset %}
-    {% include "stat-card.html" %}
-  </div>
-
-<section aria-labelledby="how-sites-score" class="mt-4">
-  <h2 id="how-sites-score">How sites score</h2>
-  <p>{{ s | gradeSentence("overall score", "overall") }}</p>
-  {% chart s.charts.area.overall %}
-  {% set gradesPie = s.charts.grades.overall | pieFromGradeBar %}
-  {% chart gradesPie %}
-</section>
-
-
+{% set compareHtml %}
 {% if pp.isAll %}
 <section aria-labelledby="groups-compared" class="mt-5">
   <h2 id="groups-compared">Groups compared</h2>
@@ -94,42 +47,9 @@ hideResultsPublished: true
   {% chart pulseCharts.indicatorAverages %}
 </section>
 {% endif %}
+{% endset %}
 
-<section aria-labelledby="where-sites-fail" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
-  <h2 id="where-sites-fail">Where sites fail</h2>
-  <p>These are the checks {{ pp.noun }} fail most often, by indicator.</p>
-  {% for t in indicatorKeys %}
-  {% set catInfo = audits[t] %}
-  {% set topicName = catInfo.displayName | lower %}
-  <h3 id="fails-{{ t }}">{{ catInfo.displayName }}</h3>
-  {% if s.topFailures[t].length %}
-  <p>{{ catInfo.description }}</p>
-  <p>{{ s | topFailureSentence(t, topicName) }}</p>
-  {% chart s.charts.failures[t] %}
-  {% else %}
-  <p>{{ catInfo.description }}</p>
-  <p>No {{ topicName }} check failed on the scanned {{ pp.noun }}.</p>
-  {% endif %}
-  {% set linksGroup = "" if pp.isAll else pp.key %}
-  {% set linksRankingsBase = pp.hub %}
-  {% include "indicator-links.html" %}
-  {% endfor %}
-</section>
-
-{% if pp.topRows.length %}
-<section aria-labelledby="top-sites" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
-  <h2 id="top-sites">Top {{ pp.topRows.length }} {{ pp.noun }}</h2>
-  <p>The {{ pp.topRows.length }} {{ pp.noun }} with the highest overall scores. <a href="{{ pp.hub }}">{{ pp.rankingsLink }}</a> list every site, with indicator filters.</p>
-  {% set member = pp.topRows %}
-  {% set specificAttribute = "" %}
-  {% set currentsort = "" %}
-  {% set compactTable = true %}
-  {% set tableCaption = "Top " + pp.topRows.length + " " + pp.noun + " by overall score" %}
-  {% include "ranking-table-block.html" %}
-  <p><a href="{{ pp.hub }}">{{ pp.rankingsLink }}</a></p>
-</section>
-{% endif %}
-
+{% set placeHtml %}
 {% if showStateMap or showCountyMaps or showCityMap %}
 <section aria-labelledby="by-place" class="mt-5">
   <h2 id="by-place">By place</h2>
@@ -191,31 +111,9 @@ hideResultsPublished: true
   {% endif %}
 </section>
 {% endif %}
+{% endset %}
 
-<section aria-labelledby="rankings-and-issues" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
-  <h2 id="rankings-and-issues">Rankings and issues</h2>
-  <p>Every site ranked. Lists of sites that fail common checks.</p>
-  <ul>
-    {% if pp.isAll %}
-    {% for g in groupSummaries %}
-    <li><a href="{{ g.hub }}">{{ g.label }} rankings</a> ({{ g.scoredCount | numberFormat }} sites)</li>
-    {% endfor %}
-    {% else %}
-    <li><a href="{{ pp.hub }}">{{ pp.label }} rankings</a> ({{ s.scoredCount | numberFormat }} sites)</li>
-    <li><a href="/pulse/">Pulse for all sites</a></li>
-    {% endif %}
-    {% if pp.isAll or pp.key == "counties" %}
-    <li><a href="/pulse/counties/#by-state">County scores by state</a>, with a map and a table</li>
-    {% endif %}
-    {% for ip in issuePages %}{% if not ip.unlisted and ip.group.key == pp.key %}
-    <li><a href="{{ ip.url }}">{{ ip.title }}</a> ({{ ip.failCount | numberFormat }} of {{ ip.testedCount | numberFormat }} sites)</li>
-    {% endif %}{% endfor %}
-    <li><a href="/issues/">Every check and group in one table</a></li>
-    <li><a href="/changelog/">What changed in the latest scans</a></li>
-    <li><a href="/status/">Why some sites could not be scanned</a></li>
-  </ul>
-</section>
-
+{% set aboutHtml %}
 <section aria-labelledby="what-we-scan" class="mt-5">
   <h2 id="what-we-scan">What we scan</h2>
   {% if pp.isAll %}
@@ -224,13 +122,56 @@ hideResultsPublished: true
   <p>We scan the homepage of {{ pp.scope }}. That is {{ s.count | numberFormat }} sites. Each scan checks the <a href="https://standards.scangov.org/">ScanGov standards</a> for {{ topics.sentence }}.</p>
   {% endif %}
 </section>
-</div>
+{% endset %}
 
-{% set footnoteSubject = pp.scope %}
-{% set footnoteScope = "" %}
-{% set footnoteRespondingCount = s.respondingCount %}
-{% set footnoteScoredCount = s.scoredCount %}
-{% set footnotePartialCount = s.partialCount %}
-{% set footnoteNoResponseCount = s.count - s.respondingCount %}
-{% set footnoteScanWindow = s.scanWindow %}
-{% include "data-footnote.html" %}
+{% set rankingsLinks = [] %}
+{% if pp.isAll %}
+{% for g in groupSummaries %}
+{% set _ = rankingsLinks.push({ href: g.hub, text: g.label + " rankings", note: " (" + (g.scoredCount | numberFormat) + " sites)" }) %}
+{% endfor %}
+{% else %}
+{% set _ = rankingsLinks.push({ href: pp.hub, text: pp.label + " rankings", note: " (" + (s.scoredCount | numberFormat) + " sites)" }) %}
+{% set _ = rankingsLinks.push({ href: "/scores/", text: "Scores for all sites" }) %}
+{% endif %}
+{% if pp.isAll or pp.key == "counties" %}
+{% set _ = rankingsLinks.push({ href: "/scores/counties/#by-state", text: "County scores by state", note: ", with a map and a table" }) %}
+{% endif %}
+
+{# The latest quarterly edition (_data/reportEditions.js, newest first) leads the links after the rankings. #}
+{% set rankingsAfter = [] %}
+{% if reportEditions.length %}
+{% set _ = rankingsAfter.push({ href: reportEditions[0].url, text: reportEditions[0].title, note: ", the latest quarterly report" }) %}
+{% set _ = rankingsAfter.push({ href: "/reports/", text: "All quarterly reports" }) %}
+{% endif %}
+{% set _ = rankingsAfter.push({ href: "/issues/", text: "Every check and group in one table" }) %}
+{% set _ = rankingsAfter.push({ href: "/changelog/", text: "What changed in the latest scans" }) %}
+{% set _ = rankingsAfter.push({ href: "/status/", text: "Why some sites could not be scanned" }) %}
+
+{% set report = {
+  s: s,
+  topic: "overall",
+  topicName: "overall score",
+  noun: pp.noun,
+  isAll: pp.isAll,
+  key: pp.key,
+  note: { population: "Websites" if pp.isAll else pp.noun, groups: groupSummaries if pp.isAll else null, audits: audits },
+  rankingsCta: { href: pp.hub, label: "Find out how each site ranks" if pp.isAll else "Find out how each " + (pp.noun | replace(" sites", "")) + " site ranks" },
+  avgLabel: "Average overall score",
+  groupsCard: pp.isAll,
+  groupCount: groupSummaries.length,
+  failTopics: topics.keys,
+  failIntro: "These are the checks " + pp.noun + " fail most often, by indicator.",
+  linksGroup: "" if pp.isAll else pp.key,
+  linksRankingsBase: pp.hub,
+  top: pp.topRows,
+  topHeading: "Top " + pp.topRows.length + " " + pp.noun,
+  topIntro: "The " + pp.topRows.length + " " + pp.noun + ' with the highest overall scores. <a href="' + pp.hub + '">' + pp.rankingsLink + "</a> list every site, with indicator filters.",
+  topLink: { href: pp.hub, text: pp.rankingsLink },
+  topCaption: "Top " + pp.topRows.length + " " + pp.noun + " by overall score",
+  rankingsIntro: "Every site ranked.",
+  rankingsLinks: rankingsLinks,
+  rankingsAfter: rankingsAfter,
+  scope: pp.scope,
+  slots: { compare: compareHtml, place: placeHtml, about: aboutHtml }
+} %}
+{% include "report-body.html" %}

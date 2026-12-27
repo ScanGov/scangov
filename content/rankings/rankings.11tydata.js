@@ -1,18 +1,18 @@
-import { rankingsSchema, toJsonLd } from '../../scripts/profile-summary.js';
-import { topicPageComputed, pageMember, pageTitle, pageDescriptionHtml } from '../../scripts/topic-rankings.js';
+import { topicPageComputed } from '../../scripts/topic-rankings.js';
+import { tablePage, rankingsPageSchema } from '../../scripts/ranking-report.js';
 import { rankingCrumbs, rankingFilters } from '../../scripts/ranking-nav.js';
 
-// Dataset + ItemList JSON-LD for every rankings page that paginates a
-// domain list under the `member` alias, or a topicRankings chunk under the
-// `chunk` alias (topic.html in this directory and each cohort directory;
-// those pages also take their title, description, keywords, member and
-// sitemap flag from the chunk). Redirect stubs in ./redirects have neither
-// and get nothing.
-function plainText(html) {
-  return String(html || '').replace(/<[^>]+>/g, '');
-}
+// Computed data for every rankings page that paginates a domain list under the
+// `member` alias, or a topicRankings chunk under the `chunk` alias (topic.html in
+// this directory and each cohort directory; those pages also take their title,
+// description, keywords, member and sitemap flag from the chunk). The table pages get
+// the date line, the sentence and the report structured data (scripts/ranking-report.js).
+// Redirect stubs in ./redirects have neither and get nothing.
 
 export default {
+  // The table pages show the date line above the table (sortcontent.html); the
+  // county state and education group pages show it in the report body.
+  hideResultsPublished: true,
   eleventyComputed: {
     // Listed one by one (not spread) so scripts/check-sitemap-completeness.js
     // can see that `sitemap` is decided per page here.
@@ -29,12 +29,11 @@ export default {
     // The Download menu in the row above the h1 (_includes/data-download.html): the national
     // group pages only; per-state and per-group pages carry their own scope.
     dataDownloadKey: (data) => { const f = rankingFilters(data); return f && !f.stateContext && !f.groupContext ? (f.currentsort || 'all') : undefined; },
-    schema: (data) => {
-      const member = pageMember(data);
-      const title = pageTitle(data);
-      if (!Array.isArray(member) || !title) return undefined;
-      const description = data.description || plainText(pageDescriptionHtml(data));
-      return toJsonLd(rankingsSchema(member, title, description, data.site.url, data.page.url, data.updatedTime?.iso, data.audits));
+    // The date line and the sentence above the table (_includes/sortcontent.html).
+    rankingReport: (data) => {
+      const t = tablePage(data);
+      return t ? { sentence: t.sentence, report: t.report, scanWindow: t.summary.scanWindow } : undefined;
     },
+    schema: (data) => rankingsPageSchema(data),
   },
 };

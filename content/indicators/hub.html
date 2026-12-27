@@ -15,124 +15,18 @@ permalink: "{{ ip.permalink }}"
 ---
 {#
   The page about one indicator (accessibility, botability, ...), for every site at /{topic}/
-  and for one rankings group at /{topic}/{group}/, in the Pulse order: the results first
-  (summary, cards, charts, failures, rankings and issues, highest and lowest), then why it
-  matters and what we check. The group pills above the h1 switch population. The table of
+  and for one rankings group at /{topic}/{group}/. The sections come from the shared
+  report body (_includes/report-body.html); this page adds why it matters and what we
+  check at the end. The group pills above the h1 switch population. The table of
   rankings is a separate page. Every number comes from the same summary as the matching
-  Pulse page (ip.summary).
+  Scores page (ip.summary).
 #}
 {% set t = ip.topic %}
 {% set catInfo = audits[t] %}
 {% set s = ip.summary %}
 {% set lower = catInfo.displayName | lower %}
-{% set avg = s.averages[t] %}
-{% set gradeA = s.gradeDistribution[t].A %}
 
-{% set summaryNote = s | scoreSummary({ topic: t, topicName: lower, population: "Websites" if ip.isAll else ip.noun, groups: groupSummaries if ip.isAll else null, audits: audits }) %}
-{% set summaryRankings = { href: ip.rankingsUrl, label: "Find out how each " + ("site" if ip.isAll else (ip.noun | replace(" sites", "")) + " site") + " ranks for " + lower } %}
-{% set datelineWindow = s.scanWindow %}
-{% include "report-dateline.html" %}
-{% include "summary-note.html" %}
-
-<div class="sg-charts-large">
-<div class="row g-3 mb-2">
-  {% set statHref = "" %}
-  {% set statLabel = "Average score" %}
-  {% set statValue = avg | gradify %}
-  {% set statFooter %}{{ avg | round }} out of 100{% endset %}
-  {% set statColor = avg | colorify %}
-  {% include "stat-card.html" %}
-  {% set statColor = "" %}
-  {% set statLabel = "Earning an A" %}
-  {% set statValue = (((gradeA / s.scoredCount) * 100) | round if s.scoredCount else 0) + "%" %}
-  {% set statFooter %}{{ gradeA | numberFormat }} {{ ip.noun }}{% endset %}
-  {% include "stat-card.html" %}
-  {% set topFail = s | topFailure(t) %}
-  {% if topFail %}
-  {% set statLabel = "Most common failure" %}
-  {% set statValue = topFail.percent + "%" %}
-  {% set statFooter %}<a href="{{ topFail.url }}">{{ topFail.label }}</a>{% endset %}
-  {% include "stat-card.html" %}
-  {% endif %}
-  {% set statLabel = "Scanned" %}
-  {% set statValue = s.scoredCount | numberFormat %}
-  {% set statFooter %}Of {{ s.count | numberFormat }} {{ ip.noun }}{% endset %}
-  {% include "stat-card.html" %}
-</div>
-
-<section aria-labelledby="how-sites-score" class="mt-4" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
-  <h2 id="how-sites-score">How sites score</h2>
-  <p>{{ s | gradeSentence(lower, t) }}</p>
-  {% set scoreCurve = s.charts.area[t] | withHeading(3) %}
-  {% chart scoreCurve %}
-  {% set gradesPie = s.charts.grades[t] | pieFromGradeBar | withHeading(3) %}
-  {% chart gradesPie %}
-  {% if ip.isAll %}
-  {% set groupAverages = pulseCharts.groupsAverages[t] | withHeading(3) %}
-  {% chart groupAverages %}
-  {% endif %}
-</section>
-
-<section aria-labelledby="where-sites-fail" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
-  <h2 id="where-sites-fail">Where sites fail</h2>
-  {% if s.topFailures[t].length %}
-  <p>{{ s | topFailureSentence(t, lower) }}</p>
-  {% set failChart = s.charts.failures[t] | withHeading(3) %}
-  {% chart failChart %}
-  {% else %}
-  <p>No {{ lower }} check failed on the scanned {{ ip.noun }}.</p>
-  {% endif %}
-  {% set linksRankingsBase = ip.hub %}
-  {% set linksSkipAbout = true %}
-  {% include "indicator-links.html" %}
-  {% set linksSkipAbout = false %}
-</section>
-
-{% if ip.top.length %}
-<section aria-labelledby="highest-and-lowest" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
-  <h2 id="highest-and-lowest">Highest and lowest scores</h2>
-  <div class="row g-4">
-    <div class="col-12">
-      <h3 id="highest">Highest</h3>
-      {% set member = ip.top %}
-      {% set specificAttribute = t %}
-      {% set currentsort = "" %}
-      {% set compactTable = true %}
-      {% set tableId = "indicator-top" %}
-      {% set tableCaption = "Five highest " + lower + " scores" + ("" if ip.isAll else " among " + ip.noun) %}
-      {% include "ranking-table-block.html" %}
-    </div>
-    <div class="col-12">
-      <h3 id="lowest">Lowest</h3>
-      {% set member = ip.bottom %}
-      {% set tableId = "indicator-bottom" %}
-      {% set tableCaption = "Five lowest " + lower + " scores" + ("" if ip.isAll else " among " + ip.noun) %}
-      {% include "ranking-table-block.html" %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section aria-labelledby="rankings-and-issues" class="mt-5">
-  <h2 id="rankings-and-issues">Rankings and issues</h2>
-  <p>Every {{ "site" if ip.isAll else ip.noun | replace(" sites", " site") }} ranked by {{ lower }}. Lists of sites that fail common checks.</p>
-  <ul>
-    {% if ip.isAll %}
-    <li><a href="/rankings/{{ t }}/">All sites ranked by {{ lower }}</a> ({{ s.scoredCount | numberFormat }} sites)</li>
-    {% for g in groupSummaries %}
-    <li><a href="{{ g.hub }}{{ t }}/">{{ g.label }} ranked by {{ lower }}</a> ({{ g.scoredCount | numberFormat }} sites)</li>
-    {% endfor %}
-    {% else %}
-    <li><a href="{{ ip.rankingsUrl }}">{{ ip.label }} ranked by {{ lower }}</a> ({{ s.scoredCount | numberFormat }} sites)</li>
-    <li><a href="/{{ t }}/">{{ catInfo.displayName }} for all sites</a></li>
-    {% endif %}
-    {% for ip2 in issuePages %}{% if not ip2.unlisted and ip2.group.key == ip.key and ip2.issue.topic == t %}
-    <li><a href="{{ ip2.url }}">{{ ip2.title }}</a> ({{ ip2.failCount | numberFormat }} of {{ ip2.testedCount | numberFormat }} sites)</li>
-    {% endif %}{% endfor %}
-    <li><a href="{{ "/pulse/" if ip.isAll else "/pulse/" + ip.key + "/" }}">Pulse{% if not ip.isAll %} for {{ ip.label | lower }}{% endif %}</a>, every indicator at a glance</li>
-  </ul>
-</section>
-
+{% set aboutHtml %}
 <section aria-labelledby="why-it-matters" class="mt-5">
   <h2 id="why-it-matters">Why {{ lower }} matters</h2>
   {# One paragraph: why it matters, then what goes wrong without it (audits.json why and risk). #}
@@ -181,15 +75,46 @@ permalink: "{{ ip.permalink }}"
     {%- for item in guidance %}{% if loop.last and loop.length > 1 %}{% if loop.length > 2 %},{% endif %} and{% elif not loop.first %},{% endif %} <a href="https://standards.scangov.org{{ item.url }}">{{ item.displayName }}</a>{% endfor %}.</p>
   {% endif %}
 </section>
+{% endset %}
 
-</div>
+{% set rankingsLinks = [] %}
+{% if ip.isAll %}
+{% set _ = rankingsLinks.push({ href: "/rankings/" + t + "/", text: "All sites ranked by " + lower, note: " (" + (s.scoredCount | numberFormat) + " sites)" }) %}
+{% for g in groupSummaries %}
+{% set _ = rankingsLinks.push({ href: g.hub + t + "/", text: g.label + " ranked by " + lower, note: " (" + (g.scoredCount | numberFormat) + " sites)" }) %}
+{% endfor %}
+{% else %}
+{% set _ = rankingsLinks.push({ href: ip.rankingsUrl, text: ip.label + " ranked by " + lower, note: " (" + (s.scoredCount | numberFormat) + " sites)" }) %}
+{% set _ = rankingsLinks.push({ href: "/" + t + "/", text: catInfo.displayName + " for all sites" }) %}
+{% endif %}
 
-{% set specificAttribute = "" %}
-{% set footnoteSubject = ip.scope %}
-{% set footnoteScope = "" %}
-{% set footnoteRespondingCount = s.respondingCount %}
-{% set footnoteScoredCount = s.scoredCount %}
-{% set footnotePartialCount = s.partialCount %}
-{% set footnoteNoResponseCount = s.count - s.respondingCount %}
-{% set footnoteScanWindow = s.scanWindow %}
-{% include "data-footnote.html" %}
+{% set among = "" if ip.isAll else " among " + ip.noun %}
+{% set report = {
+  s: s,
+  topic: t,
+  topicName: lower,
+  noun: ip.noun,
+  isAll: ip.isAll,
+  key: ip.key,
+  note: { topic: t, topicName: lower, population: "Websites" if ip.isAll else ip.noun, groups: groupSummaries if ip.isAll else null, audits: audits },
+  rankingsCta: { href: ip.rankingsUrl, label: "Find out how each " + ("site" if ip.isAll else (ip.noun | replace(" sites", "")) + " site") + " ranks for " + lower },
+  avgLabel: "Average score",
+  failTopics: [t],
+  linksRankingsBase: ip.hub,
+  linksSkipAbout: true,
+  howExtra: pulseCharts.groupsAverages[t] if ip.isAll else null,
+  top: ip.top,
+  bottom: ip.bottom,
+  tableTopic: t,
+  topCaption: "Five highest " + lower + " scores" + among,
+  bottomCaption: "Five lowest " + lower + " scores" + among,
+  rankingsIntro: "Every " + ("site" if ip.isAll else ip.noun | replace(" sites", " site")) + " ranked by " + lower + ".",
+  rankingsLinks: rankingsLinks,
+  rankingsAfter: [
+    { href: "/scores/" if ip.isAll else "/scores/" + ip.key + "/", text: "Scores" + ("" if ip.isAll else " for " + (ip.label | lower)), note: ", every indicator at a glance" }
+  ],
+  issueTopic: t,
+  scope: ip.scope,
+  slots: { about: aboutHtml }
+} %}
+{% include "report-body.html" %}
