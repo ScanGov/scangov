@@ -1,7 +1,8 @@
 {#
   Stat card for a headline figure (pulse and rankings pages). Same card as the
   small grade card in grade-card.html: short label in the header, the figure
-  large in the body, and a plain sentence in the footer.
+  large in the body, and a short footer of 2 to 4 words with no period
+  ("72 out of 100", "Of 30,400 sites", "On the list").
 
   Single source of truth, maintained in https://github.com/ScanGov/components
   and copied into each site repo's _includes/.
@@ -9,7 +10,7 @@
   Set these before including:
     statLabel    short header text, such as "Scanned"
     statValue    the figure; may contain HTML (use a set block)
-    statFooter   one sentence that explains the figure; may contain HTML
+    statFooter   2 to 4 words that explain the figure, no period; may contain HTML
     statColor    optional status color: success, warning, or danger.
                  Leave it empty for the plain card.
     statHref     optional link: the whole card becomes the link (set it on every card of a row,

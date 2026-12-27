@@ -10,8 +10,8 @@ export default async function () {
     const audits = await loadAudits();
     return buildGroupSummary(stateData(), audits, {
         idBase: 'states',
-        groupTitle: 'U.S. state',
-        groupText: 'scanned U.S. state sites',
+        groupTitle: 'state',
+        groupText: 'scanned state sites',
         issueHref: issueHrefFor('states'),
     });
 }

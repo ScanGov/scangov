@@ -50,8 +50,10 @@ export function renderArea(spec) {
         const x = PAD + (m.value / max) * innerW;
         return `<line class="sg-area-marker sg-area-marker--${i}" x1="${x.toFixed(1)}" y1="${PAD}" x2="${x.toFixed(1)}" y2="${H - PAD}" vector-effect="non-scaling-stroke"/>`;
     }).join('');
+    // A label past the middle sits to the left of its line, so it never runs off
+    // the right edge of a narrow chart (320px reflow).
     const markerLabels = (spec.markers || []).filter(m => Number.isFinite(m.value)).map((m, i) => (
-        `<span class="sg-marker-label sg-marker-label--${i}${m.value / max > 0.72 ? ' sg-marker-label--flip' : ''}" style="--x:${ratio(m.value, max)}">${esc(m.label)} ${Math.round(m.value)}</span>`
+        `<span class="sg-marker-label sg-marker-label--${i}${m.value / max > 0.5 ? ' sg-marker-label--flip' : ''}" style="--x:${ratio(m.value, max)}">${esc(m.label)} ${Math.round(m.value)}</span>`
     )).join('');
     const ticks = [0, 25, 50, 75, 100].map(t => `<span class="sg-tick" style="--x:${ratio(t, max)}">${t}</span>`).join('');
     return `<div class="sg-area" aria-hidden="true">`

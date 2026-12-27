@@ -24,7 +24,7 @@ import { issueHrefFor } from './issues.js';
 import { joinCounties, boundaryName } from './county-geo.js';
 import { gradeDistributionSpec, topicAveragesSpec, topFailuresSpec, histogramSpec, areaSpec } from './charts/specs.js';
 import {
-    isScored, attributeIndex, topicLabel, summarize, scanWindow, buildGroupCharts, failuresSubtitle, linkFailuresToIssues,
+    isScored, attributeIndex, topicLabel, summarize, scanWindow, buildGroupCharts, failuresSubtitle, failuresCaveat, linkFailuresToIssues,
 } from './group-summary.js';
 
 const TOP_SITES = 3;
@@ -104,7 +104,8 @@ function buildCharts(state, national, audits) {
         charts.failures[topic] = topFailuresSpec({
             id: `${idBase}-fails-${topic}`,
             title: `Most common ${label} failures among ${state.name} county sites`,
-            subtitle: failuresSubtitle(respondingText, state.topFailures[topic]),
+            subtitle: failuresSubtitle(respondingText),
+            caveat: failuresCaveat(state.topFailures[topic]),
             headingLevel: 2,
             failures: state.topFailures[topic],
             respondingCount: state.scoredCount,
@@ -173,7 +174,7 @@ export function buildCountyStates(domains, stateNames, audits = {}, geo = null) 
         scanWindow: scanWindow(counties),
         ...summarize(scored, attrIndex),
     };
-    national.charts = buildGroupCharts(national, scored, audits, { idBase: 'county-us', groupTitle: 'U.S. county', groupText: 'scanned U.S. county sites', issueHref: issueHrefFor('counties') });
+    national.charts = buildGroupCharts(national, scored, audits, { idBase: 'county-us', groupTitle: 'county', groupText: 'scanned county sites', issueHref: issueHrefFor('counties') });
 
     const byState = new Map();
     const unplaced = [];

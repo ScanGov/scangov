@@ -1,0 +1,15 @@
+{#
+  The dates at the top of the report pages (Pulse, the indicator pages), as a list in the
+  same style as the scan details on map pages (details.html): when the page's numbers were
+  published, and the dates the sites were scanned. Set datelineWindow ({ from, to } in ms, the
+  summary's scanWindow) before including; the updated date is the dataset's refresh time
+  (_data/updatedTime.js).
+#}
+{% if updatedTime.ms %}
+<ul class="small list-unstyled text-body-secondary font-monospace">
+  <li><i class="fa-solid fa-calendar" aria-hidden="true"></i> Results published: <time datetime="{{ updatedTime.ms | isoDay }}">{{ updatedTime.ms | longDate }}</time></li>
+  {% if datelineWindow and datelineWindow.from and datelineWindow.to %}
+  <li><i class="fa-solid fa-bars-progress" aria-hidden="true"></i> Sites scanned: {{ datelineWindow.from | dateRange(datelineWindow.to) }}</li>
+  {% endif %}
+</ul>
+{% endif %}
