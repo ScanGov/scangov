@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Meta -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Botability scores, grades, and the most common failures for 2,876 county websites on Project ScanGov.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="google-site-verification" content="_ERDDvxXZ9zhBphib_yClmS6_LCOWVkARR7Ur2bXtBE">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://scangov.org/botability/counties/">
+<link rel="alternate" hreflang="en" href="https://scangov.org/botability/counties/">
+<link rel="alternate" hreflang="x-default" href="https://scangov.org/botability/counties/">
+<!-- Title -->
+<title>County website botability scores: how 2,471 sites rank - Project ScanGov</title>
+<!-- Open Graph -->
+<meta property="og:site_name" content="Project ScanGov">
+<meta property="og:type" content="website">
+<meta property="og:title" content="County website botability scores: how 2,471 sites rank">
+<meta property="og:description" content="Botability scores, grades, and the most common failures for 2,876 county websites on Project ScanGov.">
+<meta property="og:url" content="https://scangov.org/botability/counties/">
+<meta property="og:image" content="https://scangov.com/assets/img/avatar-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ScanGov logo">
+<meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/botability/counties/#dataset","name":"County website botability scores: how 2,471 sites rank","description":"Scores for botability across 2,471 scanned county websites, with the most common failures.","url":"https://scangov.org/botability/counties/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["botability","website botability","website scores","county sites"],"variableMeasured":[{"@type":"PropertyValue","name":"Botability score"},{"@type":"PropertyValue","name":"Botability grade"}],"measurementTechnique":"https://standards.scangov.org/botability/","temporalCoverage":"2026-10-01/2026-11-08","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","spatialCoverage":"United States","about":{"@type":"DefinedTerm","name":"Botability","description":"Help AI and search engines discover, crawl, and index your website.","url":"https://standards.scangov.org/botability/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scangov.org/data/rankings/counties.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://scangov.org/data/rankings/counties.json"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Botability","item":"https://scangov.org/botability/"},{"@type":"ListItem","position":3,"name":"Counties","item":"https://scangov.org/botability/counties/"}]},{"@type":"ItemList","name":"Highest botability scores among county sites","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Marin County Parks, CA","url":"https://scangov.org/profile/parks-marincounty-gov/overall/"},{"@type":"ListItem","position":2,"name":"Ness County, KS","url":"https://scangov.org/profile/nesscountyks-gov/overall/"},{"@type":"ListItem","position":3,"name":"Pickaway County, OH","url":"https://scangov.org/profile/pickawaycountyohio-gov/overall/"},{"@type":"ListItem","position":4,"name":"Oceana County, MI","url":"https://scangov.org/profile/oceana-mi-us/overall/"},{"@type":"ListItem","position":5,"name":"Greene County, AR","url":"https://scangov.org/profile/greenecounty-arkansas-gov/overall/"}]}]}</script>
+<link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a1b2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="preload" href="/assets/bootstrap/css/bootstrap.min.css" as="style">
+<link rel="stylesheet" href="/assets/bootstrap/css/bootstrap.min.css">
+<link href="/css/scangov.css" rel="stylesheet">
+<script>
+        (function () {
+            var syncTheme = function () {
+                var desired = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                if (document.documentElement.getAttribute('data-bs-theme') !== desired) {
+                    document.documentElement.setAttribute('data-bs-theme', desired);
+                }
+            };
+            syncTheme();
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+            new MutationObserver(syncTheme).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-bs-theme']
+            });
+        })();
+    </script>
+</head>
+<body class="layouts/page">
+<a class="visually-hidden visually-hidden-focusable skip-link" href="#main-content">
+Skip to main content
+</a>
+<nav class="d-none d-md-block" aria-label="ScanGov sites">
+<div class="d-flex justify-content-end border-bottom pt-1 pb-0">
+<ul class="nav nav-tabs topnav small mb-0">
+<li class="nav-item">
+<a class="nav-link mx-1" href="https://scangov.com">
+<svg class="fa-solid fa-bars-progress me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg>ScanGov</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="https://standards.scangov.org">
+<svg class="fa-solid fa-certificate me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-certificate" xlink:href="/assets/fa-sprite.svg#fas-fa-certificate"></use></svg>Standards</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1 active" aria-current="page" href="https://scangov.org">
+<svg class="fa-solid fa-diagram-project me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-diagram-project" xlink:href="/assets/fa-sprite.svg#fas-fa-diagram-project"></use></svg>Project</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="https://docs.scangov.org">
+<svg class="fa-solid fa-file-lines me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-file-lines" xlink:href="/assets/fa-sprite.svg#fas-fa-file-lines"></use></svg>Docs</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="https://data.scangov.org">
+<svg class="fa-solid fa-database me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-database" xlink:href="/assets/fa-sprite.svg#fas-fa-database"></use></svg>Data</a>
+</li>
+</ul>
+</div>
+</nav>
+<nav class="navbar navbar-expand-md border-bottom" aria-label="Main">
+<div class="container-fluid">
+<a class="navbar-brand" href="/">
+<svg id="logo" viewBox="0 0 1500 1500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M474.266 408.965H1023.61C1054.76 408.965 1080.01 434.207 1080.01 465.345V1040.42C1080.01 1071.56 1054.76 1096.8 1023.61 1096.8H474.266C443.117 1096.8 417.865 1071.56 417.865 1040.42V465.345C417.865 434.207 443.117 408.965 474.266 408.965ZM474.266 442.793C461.806 442.793 451.706 452.89 451.706 465.345V1040.42C451.706 1052.88 461.806 1062.97 474.266 1062.97H1023.61C1036.07 1062.97 1046.17 1052.88 1046.17 1040.42V465.345C1046.17 452.89 1036.07 442.793 1023.61 442.793H474.266Z" fill=""></path>
+<path d="M636.699 440.538H1061.96V1075.38H636.699V440.538Z" fill=""></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 153H1208.6C1239.75 153 1265 178.242 1265 209.38V337.926C1265 369.064 1239.75 394.306 1208.6 394.306H290.4C259.251 394.306 234 369.064 234 337.926V209.38C234 178.242 259.251 153 290.4 153ZM290.4 186.828C277.941 186.828 267.84 196.925 267.84 209.38V337.926C267.84 350.381 277.941 360.478 290.4 360.478H1208.6C1221.06 360.478 1231.16 350.381 1231.16 337.926V209.38C1231.16 196.925 1221.06 186.828 1208.6 186.828H290.4Z" fill=""></path>
+<path d="M636.699 187.956C636.699 184.842 639.224 182.318 642.339 182.318H1225.52C1228.63 182.318 1231.16 184.842 1231.16 187.956V361.606C1231.16 364.72 1228.63 367.244 1225.52 367.244H642.339C639.224 367.244 636.699 364.72 636.699 361.606V187.956Z" fill=""></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M290.4 1104.69H1208.6C1239.75 1104.69 1265 1129.94 1265 1161.07V1289.62C1265 1320.76 1239.75 1346 1208.6 1346H290.4C259.251 1346 234 1320.76 234 1289.62V1161.07C234 1129.94 259.251 1104.69 290.4 1104.69ZM290.4 1138.52C277.941 1138.52 267.84 1148.62 267.84 1161.07V1289.62C267.84 1302.08 277.941 1312.17 290.4 1312.17H1208.6C1221.06 1312.17 1231.16 1302.08 1231.16 1289.62V1161.07C1231.16 1148.62 1221.06 1138.52 1208.6 1138.52H290.4Z" fill=""></path>
+<path d="M636.699 1139.65C636.699 1136.54 639.224 1134.01 642.339 1134.01H1225.52C1228.63 1134.01 1231.16 1136.54 1231.16 1139.65V1313.3C1231.16 1316.41 1228.63 1318.94 1225.52 1318.94H642.339C639.224 1318.94 636.699 1316.41 636.699 1313.3V1139.65Z" fill=""></path>
+</svg>
+<span class="d-none d-md-inline">Project ScanGov</span>
+<span class="d-inline d-md-none">Project</span>
+</a>
+<button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler ml-auto collapsed" data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<!-- Collapsible wrapper -->
+<div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+<ul class="navbar-nav mb-2 mb-lg-0">
+<li class="nav-item me-3 me-lg-0 small">
+<a class="nav-link mx-1" href="/rankings/">
+<svg class="fa-solid fa-ranking-star me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-ranking-star" xlink:href="/assets/fa-sprite.svg#fas-fa-ranking-star"></use></svg>
+Rankings
+</a>
+</li>
+<li class="nav-item me-3 me-lg-0 small">
+<a class="nav-link mx-1" href="/pulse/">
+<svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
+Pulse
+</a>
+</li>
+<li class="nav-item me-3 me-lg-0 small">
+<a class="nav-link mx-1" href="/status/">
+<svg class="fa-solid fa-circle-check text-neutral-icon me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-check" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-check"></use></svg>
+Status
+</a>
+</li>
+<li class="nav-item me-3 me-lg-0 small">
+<a class="nav-link mx-1" href="/changelog/">
+<svg class="fa-solid fa-timeline me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-timeline" xlink:href="/assets/fa-sprite.svg#fas-fa-timeline"></use></svg>
+Changelog
+</a>
+</li>
+<li class="nav-item me-3 me-lg-0 small">
+<a class="nav-link mx-1" href="/search/">
+<svg class="fa-solid fa-magnifying-glass me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-magnifying-glass" xlink:href="/assets/fa-sprite.svg#fas-fa-magnifying-glass"></use></svg>
+Search
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<main id="main-content">
+<div>
+<div class="container-fluid">
+<div class="row">
+<div class="col-12 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+<nav aria-label="Breadcrumb" class="breadcrumb-default">
+<ol class="breadcrumb small font-monospace mb-0">
+<li class="breadcrumb-item active" aria-current="page">Botability: Counties</li>
+</ol>
+</nav>
+<div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
+<p class="small text-body-secondary font-monospace mb-0">
+<svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/#counties">2,876</a>
+</p>
+<div class="dropdown">
+<button type="button" id="data-download-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download" title="Download">
+<svg class="fa-solid fa-download" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-download" xlink:href="/assets/fa-sprite.svg#fas-fa-download"></use></svg>
+</button>
+<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="data-download-menu">
+<li class="small px-3 pt-2"><svg class="fa-solid fa-window-maximize me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg>All sites in this list</li>
+<li class="small px-3"><a href="/data/rankings/counties.csv" class="dropdown-item" download=""><svg class="fa-solid fa-file-csv me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-file-csv" xlink:href="/assets/fa-sprite.svg#fas-fa-file-csv"></use></svg>.csv</a></li>
+<li class="small px-3"><a href="/data/rankings/counties.json" class="dropdown-item" download=""><svg class="fa-solid fa-file-code me-1" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-file-code" xlink:href="/assets/fa-sprite.svg#fas-fa-file-code"></use></svg>.json</a></li>
+</ul>
+</div>
+<div class="actions d-flex flex-wrap gap-2">
+<a href="https://scangov.com" id="rescan-action" class="btn btn-outline-primary btn-sm d-none" aria-label="Rescan" title="Rescan">
+<svg class="fa-solid fa-arrows-rotate" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-arrows-rotate" xlink:href="/assets/fa-sprite.svg#fas-fa-arrows-rotate"></use></svg>
+</a>
+<div class="dropdown">
+<button type="button" id="share-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Share" title="Share">
+<svg class="fa-solid fa-share-from-square" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-share-from-square" xlink:href="/assets/fa-sprite.svg#fas-fa-share-from-square"></use></svg><svg class="fa-solid fa-check d-none" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-check" xlink:href="/assets/fa-sprite.svg#fas-fa-check"></use></svg>
+</button>
+<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="share-menu">
+<li class="small">
+<button type="button" class="dropdown-item" data-action="copy-link">
+<svg class="fa-solid fa-link" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-link" xlink:href="/assets/fa-sprite.svg#fas-fa-link"></use></svg>
+Copy link
+</button>
+</li>
+<li class="small">
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fscangov.org%2Fbotability%2Fcounties%2F" class="dropdown-item" rel="nofollow" target="_blank">
+<svg class="fa-brands fa-linkedin-in" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-linkedin-in" xlink:href="/assets/fa-sprite.svg#fab-fa-linkedin-in"></use></svg>
+LinkedIn
+</a>
+</li>
+<li class="small">
+<a href="https://bsky.app/intent/compose?text=County%20website%20botability%20scores%20https%3A%2F%2Fscangov.org%2Fbotability%2Fcounties%2F" class="dropdown-item" rel="nofollow" target="_blank">
+<svg class="fa-brands fa-bluesky" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-bluesky" xlink:href="/assets/fa-sprite.svg#fab-fa-bluesky"></use></svg>
+Bluesky
+</a>
+</li>
+<li class="small">
+<a href="https://mastodon.social/share?text=County%20website%20botability%20scores%20https%3A%2F%2Fscangov.org%2Fbotability%2Fcounties%2F" class="dropdown-item" rel="nofollow" target="_blank">
+<svg class="fa-brands fa-mastodon" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-mastodon" xlink:href="/assets/fa-sprite.svg#fab-fa-mastodon"></use></svg>
+Mastodon
+</a>
+</li>
+<li class="small">
+<a href="https://x.com/intent/tweet?text=County%20website%20botability%20scores&url=https%3A%2F%2Fscangov.org%2Fbotability%2Fcounties%2F&via=ScanGov" class="dropdown-item" rel="nofollow" target="_blank">
+<svg class="fa-brands fa-x-twitter" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-x-twitter" xlink:href="/assets/fa-sprite.svg#fab-fa-x-twitter"></use></svg>
+X
+</a>
+</li>
+<li class="small">
+<a href="mailto:?subject=County%20website%20botability%20scores&body=https%3A%2F%2Fscangov.org%2Fbotability%2Fcounties%2F" class="dropdown-item">
+<svg class="fa-solid fa-envelope" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-envelope" xlink:href="/assets/fa-sprite.svg#fas-fa-envelope"></use></svg>
+Email
+</a>
+</li>
+</ul>
+</div>
+</div>
+<span class="visually-hidden" id="action-status" role="status" aria-live="polite"></span>
+<script src="/js/action-buttons.js" defer=""></script>
+<script>
+    if (window.location.hostname === 'my.scangov.com') {
+        document.getElementById('rescan-action').classList.remove('d-none');
+    }
+</script>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-0 pb-4">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<ul class="nav nav-pills filter small mb-4" aria-label="Group">
+<li class="nav-item">
+<a class="nav-link mx-1" href="/botability/">
+All</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="/botability/cities/">
+Cities</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1 active" aria-current="page" href="/botability/counties/">
+Counties</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="/botability/states/">
+States</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="/botability/federal/">
+Federal</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-1" href="/botability/edu/">
+Education</a>
+</li>
+</ul>
+<h1 class="display-6" id="county-website-botability-scores">County website botability scores</h1>
+<p>Botability scores, grades, and the most common failures for 2,876 county websites on Project ScanGov.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div class="col-12 col-md-10">
+<div id="post">
+<div class="d-none js-on-this-page js-on-this-page-mobile mb-4">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
+</ul>
+<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
+<h2 id="the-big-picture">The big picture</h2>
+<p>County sites on Project ScanGov get a C on average for botability, with a score of 76 out of 100.</p>
+<p>We checked 2,471 homepages for <a href="https://standards.scangov.org/botability/">botability</a>. 18% earn an A.</p>
+<p>Most common failures:</p>
+<ul>
+<li><a href="https://standards.scangov.org/schema-government-organization">GovernmentOrganization Schema.org type</a> fails on 99% of sites. Homepage is marked up as an official government organization.</li>
+<li><a href="/issues/sitemap/counties/">Sitemap status</a> fails on 33% of sites. The sitemap file loads and returns a successful response.</li>
+<li><a href="/issues/sitemap/counties/">Sitemap XML</a> fails on 33% of sites. The sitemap file uses the required XML format.</li>
+</ul>
+<div>
+<a href="/rankings/counties/botability/">Find out how each county site ranks for botability</a>.
+</div>
+</div>
+<div class="sg-charts-large">
+<div class="row g-3 mb-2">
+<div class="col-6 col-lg-3 d-flex align-items-stretch">
+<div class="card card-grade-sm w-100 text-bg-warning">
+<div class="card-header">Average score</div>
+<div class="card-body">
+<div class="display-2">C</div>
+</div>
+<div class="card-footer text-start">76 out of 100</div>
+</div>
+</div>
+<div class="col-6 col-lg-3 d-flex align-items-stretch">
+<div class="card card-grade-sm w-100">
+<div class="card-header">Earning an A</div>
+<div class="card-body">
+<div class="display-2">18%</div>
+</div>
+<div class="card-footer text-start">445 county sites</div>
+</div>
+</div>
+<div class="col-6 col-lg-3 d-flex align-items-stretch">
+<div class="card card-grade-sm w-100">
+<div class="card-header">Most common failure</div>
+<div class="card-body">
+<div class="display-2">99%</div>
+</div>
+<div class="card-footer text-start"><a href="https://standards.scangov.org/schema-government-organization">GovernmentOrganization Schema.org type</a></div>
+</div>
+</div>
+<div class="col-6 col-lg-3 d-flex align-items-stretch">
+<div class="card card-grade-sm w-100">
+<div class="card-header">Scanned</div>
+<div class="card-body">
+<div class="display-2">2,471</div>
+</div>
+<div class="card-footer text-start">Of 2,876 county sites</div>
+</div>
+</div>
+</div>
+<section aria-labelledby="how-sites-score" class="mt-4" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
+<h2 id="how-sites-score">How sites score</h2>
+<p>More sites earn a B or C than any other grade (48%). 34% earn a D or F and 18% earn an A. The average score is 76.</p>
+<figure class="sg-chart sg-chart--area" id="group-counties-area-botability" aria-labelledby="group-counties-area-botability-title"><figcaption><h3 class="sg-chart-title" id="group-counties-area-botability-title">How county botability scores are distributed</h3><p class="sg-chart-sub" id="group-counties-area-botability-sub">How the 2,471 scanned county sites score, from 0 to 100.</p></figcaption><div class="sg-area" aria-hidden="true"><svg class="sg-area-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false"><path class="sg-area-fill" d="M8.0 292.0L17.8 292.0L27.7 292.0L37.5 292.0L47.4 292.0L57.2 292.0L67.0 292.0L76.9 292.0L86.7 292.0L96.6 292.0L106.4 292.0L116.2 292.0L126.1 292.0L135.9 292.0L145.8 292.0L155.6 292.0L165.4 292.0L175.3 292.0L185.1 292.0L195.0 292.0L204.8 292.0L214.6 292.0L224.5 292.0L234.3 292.0L244.2 292.0L254.0 292.0L263.8 292.0L273.7 292.0L283.5 292.0L293.4 292.0L303.2 292.0L313.0 292.0L322.9 292.0L332.7 292.0L342.6 291.9L352.4 291.9L362.2 291.8L372.1 291.6L381.9 291.3L391.8 290.8L401.6 290.2L411.4 289.5L421.3 288.7L431.1 288.1L441.0 287.6L450.8 287.3L460.6 286.7L470.5 285.3L480.3 282.3L490.2 276.6L500.0 267.5L509.8 255.2L519.7 241.2L529.5 227.9L539.4 218.7L549.2 215.5L559.0 218.4L568.9 224.6L578.7 229.7L588.6 229.5L598.4 221.2L608.2 204.4L618.1 181.4L627.9 156.5L637.8 135.2L647.6 122.9L657.4 122.5L667.3 133.7L677.1 152.7L687.0 174.0L696.8 193.2L706.6 207.9L716.5 217.7L726.3 222.6L736.2 221.1L746.0 210.1L755.8 186.4L765.7 149.1L775.5 102.2L785.4 55.2L795.2 20.3L805.0 8.0L814.9 21.2L824.7 53.4L834.6 91.5L844.4 121.9L854.2 136.3L864.1 135.0L873.9 125.4L883.8 117.9L893.6 121.0L903.4 138.0L913.3 166.1L923.1 199.0L933.0 229.9L942.8 254.1L952.6 270.3L962.5 279.5L972.3 283.9L982.2 285.6L992.0 286.4L992.0 292L8 292Z"></path><path class="sg-area-line" d="M8.0 292.0L17.8 292.0L27.7 292.0L37.5 292.0L47.4 292.0L57.2 292.0L67.0 292.0L76.9 292.0L86.7 292.0L96.6 292.0L106.4 292.0L116.2 292.0L126.1 292.0L135.9 292.0L145.8 292.0L155.6 292.0L165.4 292.0L175.3 292.0L185.1 292.0L195.0 292.0L204.8 292.0L214.6 292.0L224.5 292.0L234.3 292.0L244.2 292.0L254.0 292.0L263.8 292.0L273.7 292.0L283.5 292.0L293.4 292.0L303.2 292.0L313.0 292.0L322.9 292.0L332.7 292.0L342.6 291.9L352.4 291.9L362.2 291.8L372.1 291.6L381.9 291.3L391.8 290.8L401.6 290.2L411.4 289.5L421.3 288.7L431.1 288.1L441.0 287.6L450.8 287.3L460.6 286.7L470.5 285.3L480.3 282.3L490.2 276.6L500.0 267.5L509.8 255.2L519.7 241.2L529.5 227.9L539.4 218.7L549.2 215.5L559.0 218.4L568.9 224.6L578.7 229.7L588.6 229.5L598.4 221.2L608.2 204.4L618.1 181.4L627.9 156.5L637.8 135.2L647.6 122.9L657.4 122.5L667.3 133.7L677.1 152.7L687.0 174.0L696.8 193.2L706.6 207.9L716.5 217.7L726.3 222.6L736.2 221.1L746.0 210.1L755.8 186.4L765.7 149.1L775.5 102.2L785.4 55.2L795.2 20.3L805.0 8.0L814.9 21.2L824.7 53.4L834.6 91.5L844.4 121.9L854.2 136.3L864.1 135.0L873.9 125.4L883.8 117.9L893.6 121.0L903.4 138.0L913.3 166.1L923.1 199.0L933.0 229.9L942.8 254.1L952.6 270.3L962.5 279.5L972.3 283.9L982.2 285.6L992.0 286.4" vector-effect="non-scaling-stroke"></path><line class="sg-area-marker sg-area-marker--0" x1="755.8" y1="8" x2="755.8" y2="292" vector-effect="non-scaling-stroke"></line></svg><div class="sg-area-labels"><span class="sg-marker-label sg-marker-label--0 sg-marker-label--flip" style="--x:0.76">Average 76</span></div><div class="sg-axis-row"><span class="sg-tick" style="--x:0">0</span><span class="sg-tick" style="--x:0.25">25</span><span class="sg-tick" style="--x:0.5">50</span><span class="sg-tick" style="--x:0.75">75</span><span class="sg-tick" style="--x:1">100</span></div><p class="sg-axis-title">Score, 0 to 100</p></div><p class="visually-hidden">Distribution of 2471 scores. The data table lists counts by score range.</p><ul class="sg-legend"><li><span class="sg-swatch sg-fill-series-1 sg-swatch--line" aria-hidden="true"></span>Average</li></ul><div class="accordion"><div class="accordion-item"><h2 class="accordion-header" id="group-counties-area-botability-table-heading"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-counties-area-botability-table-collapse" aria-expanded="false" aria-controls="group-counties-area-botability-table-collapse"><svg class="fa-solid fa-table me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-table" xlink:href="/assets/fa-sprite.svg#fas-fa-table"></use></svg>Data table</button></h2><div id="group-counties-area-botability-table-collapse" class="accordion-collapse collapse" aria-labelledby="group-counties-area-botability-table-heading"><div class="accordion-body"><div class="table-responsive"><table class="table table-sm table-bordered small"><caption class="visually-hidden">How county botability scores are distributed</caption><thead><tr><th scope="col">Score range</th><th scope="col">Sites</th></tr></thead><tbody><tr><th scope="row">0 to 9</th><td class="sg-num">0</td></tr><tr><th scope="row">10 to 19</th><td class="sg-num">0</td></tr><tr><th scope="row">20 to 29</th><td class="sg-num">0</td></tr><tr><th scope="row">30 to 39</th><td class="sg-num">0</td></tr><tr><th scope="row">40 to 49</th><td class="sg-num">13</td></tr><tr><th scope="row">50 to 59</th><td class="sg-num">239</td></tr><tr><th scope="row">60 to 69</th><td class="sg-num">587</td></tr><tr><th scope="row">70 to 79</th><td class="sg-num">210</td></tr><tr><th scope="row">80 to 89</th><td class="sg-num">977</td></tr><tr><th scope="row">90 to 100</th><td class="sg-num">445</td></tr></tbody></table></div></div></div></div></div></figure>
+<figure class="sg-chart sg-chart--pie" id="group-counties-grades-botability" aria-labelledby="group-counties-grades-botability-title"><figcaption><h3 class="sg-chart-title" id="group-counties-grades-botability-title">County sites by botability grade</h3><p class="sg-chart-sub" id="group-counties-grades-botability-sub">Share of the 2,471 scanned county sites in each grade.</p></figcaption><div class="d-flex flex-wrap align-items-center gap-4"><svg viewBox="-1.02 -1.02 2.04 2.04" role="img" aria-labelledby="group-counties-grades-botability-title" aria-describedby="group-counties-grades-botability-pie-text" focusable="false" class="sg-pie" stroke="var(--bs-body-bg)" stroke-width=".015"><path d="M0 0 L0.00000 -1.00000 A1 1 0 0 1 0.90507 -0.42527 Z" style="fill:var(--bs-success)"><title>A (90 to 100): 445 (18%)</title></path><path d="M0 0 L0.90507 -0.42527 A1 1 0 0 1 -0.84588 0.53338 Z" style="fill:var(--bs-warning)"><title>B to C (70 to 89): 1,187 (48%)</title></path><path d="M0 0 L-0.84588 0.53338 A1 1 0 0 1 -0.00000 -1.00000 Z" style="fill:var(--bs-danger)"><title>D to F (below 70): 839 (34%)</title></path></svg><span class="visually-hidden" id="group-counties-grades-botability-pie-text">A (90 to 100) 18%, B to C (70 to 89) 48%, D to F (below 70) 34%</span><ul class="sg-legend" style="flex-direction:column;margin:0"><li><span class="sg-swatch" style="background:var(--bs-success)" aria-hidden="true"></span>A (90 to 100): 445 (18%)</li><li><span class="sg-swatch" style="background:var(--bs-warning)" aria-hidden="true"></span>B to C (70 to 89): 1,187 (48%)</li><li><span class="sg-swatch" style="background:var(--bs-danger)" aria-hidden="true"></span>D to F (below 70): 839 (34%)</li></ul></div><div class="accordion"><div class="accordion-item"><h2 class="accordion-header" id="group-counties-grades-botability-table-heading"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-counties-grades-botability-table-collapse" aria-expanded="false" aria-controls="group-counties-grades-botability-table-collapse"><svg class="fa-solid fa-table me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-table" xlink:href="/assets/fa-sprite.svg#fas-fa-table"></use></svg>Data table</button></h2><div id="group-counties-grades-botability-table-collapse" class="accordion-collapse collapse" aria-labelledby="group-counties-grades-botability-table-heading"><div class="accordion-body"><div class="table-responsive"><table class="table table-sm table-bordered small"><caption class="visually-hidden">County sites by botability grade</caption><thead><tr><th scope="col">Grade band</th><th scope="col">Sites</th></tr></thead><tbody><tr><th scope="row">A (90 to 100)</th><td class="sg-num">445</td></tr><tr><th scope="row">B to C (70 to 89)</th><td class="sg-num">1,187</td></tr><tr><th scope="row">D to F (below 70)</th><td class="sg-num">839</td></tr></tbody></table></div></div></div></div></div></figure>
+</section>
+<section aria-labelledby="where-sites-fail" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
+<h2 id="where-sites-fail">Where sites fail</h2>
+<p>Sites most often fail GovernmentOrganization Schema.org type. 99% of scanned sites fail it.</p>
+<figure class="sg-chart sg-chart--bar" id="group-counties-fails-botability" aria-labelledby="group-counties-fails-botability-title"><figcaption><h3 class="sg-chart-title" id="group-counties-fails-botability-title">Most common botability failures among county sites</h3><p class="sg-chart-sub" id="group-counties-fails-botability-sub">Share of the 2,471 scanned county sites that fail each check.</p></figcaption><ol class="sg-bars" style="--sg-value-room:5ch" aria-describedby="group-counties-fails-botability-sub"><li class="sg-row" style="--i:0;--r:0.9854"><span class="sg-label"><a href="https://standards.scangov.org/schema-government-organization">GovernmentOrganization Schema.org type</a></span><span class="sg-plot" data-tip="GovernmentOrganization Schema.org type: 99% · (2,435 of 2,471 sites)" tabindex="0"><span class="sg-fill sg-fill-series-1" aria-hidden="true"></span><span class="sg-value">99%</span><span class="visually-hidden"> (2,435 of 2,471 sites)</span></span></li><li class="sg-row" style="--i:1;--r:0.3347"><span class="sg-label"><a href="/issues/sitemap/counties/">Sitemap status</a></span><span class="sg-plot" data-tip="Sitemap status: 33% · (827 of 2,471 sites)" tabindex="0"><span class="sg-fill sg-fill-series-1" aria-hidden="true"></span><span class="sg-value">33%</span><span class="visually-hidden"> (827 of 2,471 sites)</span></span></li><li class="sg-row" style="--i:2;--r:0.3347"><span class="sg-label"><a href="/issues/sitemap/counties/">Sitemap XML</a></span><span class="sg-plot" data-tip="Sitemap XML: 33% · (827 of 2,471 sites)" tabindex="0"><span class="sg-fill sg-fill-series-1" aria-hidden="true"></span><span class="sg-value">33%</span><span class="visually-hidden"> (827 of 2,471 sites)</span></span></li><li class="sg-row" style="--i:3;--r:0.2473"><span class="sg-label"><a href="https://standards.scangov.org/link-text">Link text</a></span><span class="sg-plot" data-tip="Link text: 25% · (611 of 2,471 sites)" tabindex="0"><span class="sg-fill sg-fill-series-1" aria-hidden="true"></span><span class="sg-value">25%</span><span class="visually-hidden"> (611 of 2,471 sites)</span></span></li><li class="sg-row" style="--i:4;--r:0.2234"><span class="sg-label"><a href="/issues/robots/counties/">Robots valid</a></span><span class="sg-plot" data-tip="Robots valid: 22% · (552 of 2,471 sites)" tabindex="0"><span class="sg-fill sg-fill-series-1" aria-hidden="true"></span><span class="sg-value">22%</span><span class="visually-hidden"> (552 of 2,471 sites)</span></span></li></ol><p class="sg-chart-caveat">A site can fail more than one check. Each check links to the sites that fail it, or to its standard.</p><div class="accordion"><div class="accordion-item"><h2 class="accordion-header" id="group-counties-fails-botability-table-heading"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-counties-fails-botability-table-collapse" aria-expanded="false" aria-controls="group-counties-fails-botability-table-collapse"><svg class="fa-solid fa-table me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-table" xlink:href="/assets/fa-sprite.svg#fas-fa-table"></use></svg>Data table</button></h2><div id="group-counties-fails-botability-table-collapse" class="accordion-collapse collapse" aria-labelledby="group-counties-fails-botability-table-heading"><div class="accordion-body"><div class="table-responsive"><table class="table table-sm table-bordered small"><caption class="visually-hidden">Most common botability failures among county sites</caption><thead><tr><th scope="col">Check</th><th scope="col">Share failing</th><th scope="col">Sites failing</th></tr></thead><tbody><tr><th scope="row"><a href="https://standards.scangov.org/schema-government-organization">GovernmentOrganization Schema.org type</a></th><td class="sg-num">99%</td><td class="sg-num">2,435</td></tr><tr><th scope="row"><a href="/issues/sitemap/counties/">Sitemap status</a></th><td class="sg-num">33%</td><td class="sg-num">827</td></tr><tr><th scope="row"><a href="/issues/sitemap/counties/">Sitemap XML</a></th><td class="sg-num">33%</td><td class="sg-num">827</td></tr><tr><th scope="row"><a href="https://standards.scangov.org/link-text">Link text</a></th><td class="sg-num">25%</td><td class="sg-num">611</td></tr><tr><th scope="row"><a href="/issues/robots/counties/">Robots valid</a></th><td class="sg-num">22%</td><td class="sg-num">552</td></tr></tbody></table></div></div></div></div></div></figure>
+<div class="alert alert-info small" role="note">
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
+Botability:
+<a href="https://standards.scangov.org/botability/">Standards</a>
+&middot;
+<a href="https://standards.scangov.org/guidance/botability/">Guidance</a>
+&middot;
+<a href="/rankings/counties/botability/">Project ScanGov rankings</a>
+&middot;
+<a href="https://scangov.com/botability/">How ScanGov helps</a>
+</div>
+</section>
+<section aria-labelledby="highest-and-lowest" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 40rem">
+<h2 id="highest-and-lowest">Highest and lowest scores</h2>
+<div class="row g-4">
+<div class="col-12">
+<h3 id="highest">Highest</h3>
+<div class="row">
+<div class="col-12">
+<div class="table-responsive">
+<table class="table rankings-table">
+<caption class="visually-hidden">Five highest botability scores among county sites</caption>
+<thead>
+<tr>
+<th scope="col" class="rankings-col-rank text-nowrap">Rank <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="rankings-col-site text-nowrap">Site <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="rankings-col-status text-nowrap">Checks passed <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="rankings-col-grade text-nowrap">Grade <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+</tr>
+</thead>
+<tbody id="indicator-top">
+<tr>
+<td data-sort="1">1</td>
+<td data-sort="parks.marincounty.gov">
+<a href="/profile/parks-marincounty-gov/details/?attr=botability">parks.marincounty.gov</a>
+<br>
+<span class="small text-muted">Marin County Parks, CA</span>
+</td>
+<td data-sort="100">
+<span class="sg-checks small text-nowrap" title="6 of 6 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-success" style="--r:1"></span></span>
+6 of 6 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="100">
+<span class="badge text-bg-success" title="100%">A</span>
+</td>
+</tr>
+<tr>
+<td data-sort="1">1</td>
+<td data-sort="nesscountyks.gov">
+<a href="/profile/nesscountyks-gov/details/?attr=botability">nesscountyks.gov</a>
+<br>
+<span class="small text-muted">Ness County, KS</span>
+</td>
+<td data-sort="100">
+<span class="sg-checks small text-nowrap" title="11 of 11 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-success" style="--r:1"></span></span>
+11 of 11 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="100">
+<span class="badge text-bg-success" title="100%">A</span>
+</td>
+</tr>
+<tr>
+<td data-sort="1">1</td>
+<td data-sort="pickawaycountyohio.gov">
+<a href="/profile/pickawaycountyohio-gov/details/?attr=botability">pickawaycountyohio.gov</a>
+<br>
+<span class="small text-muted">Pickaway County, OH</span>
+</td>
+<td data-sort="100">
+<span class="sg-checks small text-nowrap" title="11 of 11 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-success" style="--r:1"></span></span>
+11 of 11 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="100">
+<span class="badge text-bg-success" title="100%">A</span>
+</td>
+</tr>
+<tr>
+<td data-sort="1">1</td>
+<td data-sort="oceana.mi.us">
+<a href="/profile/oceana-mi-us/details/?attr=botability">oceana.mi.us</a>
+<br>
+<span class="small text-muted">Oceana County, MI</span>
+</td>
+<td data-sort="100">
+<span class="sg-checks small text-nowrap" title="11 of 11 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-success" style="--r:1"></span></span>
+11 of 11 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="100">
+<span class="badge text-bg-success" title="100%">A</span>
+</td>
+</tr>
+<tr>
+<td data-sort="1">1</td>
+<td data-sort="greenecounty.arkansas.gov">
+<a href="/profile/greenecounty-arkansas-gov/details/?attr=botability">greenecounty.arkansas.gov</a>
+<br>
+<span class="small text-muted">Greene County, AR</span>
+</td>
+<td data-sort="100">
+<span class="sg-checks small text-nowrap" title="11 of 11 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-success" style="--r:1"></span></span>
+11 of 11 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="100">
+<span class="badge text-bg-success" title="100%">A</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12">
+<h3 id="lowest">Lowest</h3>
+<div class="row">
+<div class="col-12">
+<div class="table-responsive">
+<table class="table rankings-table">
+<caption class="visually-hidden">Five lowest botability scores among county sites</caption>
+<thead>
+<tr>
+<th scope="col" class="rankings-col-rank text-nowrap">Rank <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="rankings-col-site text-nowrap">Site <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="rankings-col-status text-nowrap">Checks passed <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+<th scope="col" class="rankings-col-grade text-nowrap">Grade <svg class="fa-solid fa-sort sort-neutral" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort" xlink:href="/assets/fa-sprite.svg#fas-fa-sort"></use></svg><svg class="fa-solid fa-sort-up sort-asc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-up" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-up"></use></svg><svg class="fa-solid fa-sort-down sort-desc" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-sort-down" xlink:href="/assets/fa-sprite.svg#fas-fa-sort-down"></use></svg></th>
+</tr>
+</thead>
+<tbody id="indicator-bottom">
+<tr>
+<td data-sort="21">21</td>
+<td data-sort="garfieldcountyco.gov">
+<a href="/profile/garfieldcountyco-gov/details/?attr=botability">garfieldcountyco.gov</a>
+<br>
+<span class="small text-muted">Garfield County, CO</span>
+</td>
+<td data-sort="44">
+<span class="sg-checks small text-nowrap" title="4 of 9 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-danger" style="--r:0.4444444444444444"></span></span>
+4 of 9 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="44">
+<span class="badge text-bg-danger" title="44%">F</span>
+</td>
+</tr>
+<tr>
+<td data-sort="21">21</td>
+<td data-sort="schohariecounty-ny.gov">
+<a href="/profile/schohariecounty-ny-gov/details/?attr=botability">schohariecounty-ny.gov</a>
+<br>
+<span class="small text-muted">Schoharie County, NY</span>
+</td>
+<td data-sort="44">
+<span class="sg-checks small text-nowrap" title="4 of 9 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-danger" style="--r:0.4444444444444444"></span></span>
+4 of 9 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="44">
+<span class="badge text-bg-danger" title="44%">F</span>
+</td>
+</tr>
+<tr>
+<td data-sort="21">21</td>
+<td data-sort="crenshawcountyalonline.com">
+<a href="/profile/crenshawcountyalonline-com/details/?attr=botability">crenshawcountyalonline.com</a>
+<br>
+<span class="small text-muted">Crenshaw County, AL</span>
+</td>
+<td data-sort="44">
+<span class="sg-checks small text-nowrap" title="4 of 9 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-danger" style="--r:0.4444444444444444"></span></span>
+4 of 9 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="44">
+<span class="badge text-bg-danger" title="44%">F</span>
+</td>
+</tr>
+<tr>
+<td data-sort="21">21</td>
+<td data-sort="sciotocountyoh.com">
+<a href="/profile/sciotocountyoh-com/details/?attr=botability">sciotocountyoh.com</a>
+<br>
+<span class="small text-muted">Scioto County, OH</span>
+</td>
+<td data-sort="44">
+<span class="sg-checks small text-nowrap" title="4 of 9 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-danger" style="--r:0.4444444444444444"></span></span>
+4 of 9 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="44">
+<span class="badge text-bg-danger" title="44%">F</span>
+</td>
+</tr>
+<tr>
+<td data-sort="22">22</td>
+<td data-sort="spinkcounty-sd.org">
+<a href="/profile/spinkcounty-sd-org/details/?attr=botability">spinkcounty-sd.org</a>
+<br>
+<span class="small text-muted">Spink County, SD</span>
+</td>
+<td data-sort="40">
+<span class="sg-checks small text-nowrap" title="4 of 10 botability checks pass">
+<span class="sg-meter" aria-hidden="true"><span class="sg-meter-fill sg-fill-danger" style="--r:0.4"></span></span>
+4 of 10 checks pass
+</span>
+</td>
+<td class="text-center grade-display-column" data-sort="40">
+<span class="badge text-bg-danger" title="40%">F</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="rankings-and-issues" class="mt-5">
+<h2 id="rankings-and-issues">Rankings and issues</h2>
+<p>Every county site ranked by botability. Lists of sites that fail common checks.</p>
+<ul>
+<li><a href="/rankings/counties/botability/">Counties ranked by botability</a> (2,471 sites)</li>
+<li><a href="/botability/">Botability for all sites</a></li>
+<li><a href="/issues/sitemap/counties/">County websites with sitemap problems</a> (1,088 of 2,442 sites)</li>
+<li><a href="/issues/robots/counties/">County websites with robots.txt problems</a> (562 of 2,400 sites)</li>
+<li><a href="/issues/needs-javascript/counties/">County websites that need JavaScript to show their content</a> (72 of 2,471 sites)</li>
+<li><a href="/pulse/counties/">Pulse for counties</a>, every indicator at a glance</li>
+</ul>
+</section>
+<section aria-labelledby="why-it-matters" class="mt-5">
+<h2 id="why-it-matters">Why botability matters</h2>
+<p>Search engines and AI tools can find your content and send people to it. Without it, AI tools cannot find or understand your content.</p>
+</section>
+<section aria-labelledby="what-we-check" class="mt-5" style="content-visibility:auto;contain-intrinsic-size:auto 30rem">
+<h2 id="what-we-check">What we check</h2>
+<p>We check these standards for helping search engines and AI tools find, read, and understand your website.</p>
+<ul>
+<li><a href="https://standards.scangov.org/canonical">Canonical</a>: Each page declares a preferred URL so search engines show the right link.</li>
+<li><a href="https://standards.scangov.org/text-content">Content available in document</a>: The page&#39;s main content loads without requiring JavaScript.</li>
+<li><a href="https://standards.scangov.org/crawlable">Crawlable</a>: The site allows search engines and AI agents to index its pages.</li>
+<li><a href="https://standards.scangov.org/schema-government-organization">GovernmentOrganization Schema.org type</a>: Homepage is marked up as an official government organization.</li>
+<li><a href="https://standards.scangov.org/hreflang">hreflang</a>: Pages declare their language and region for international users.</li>
+<li><a href="https://standards.scangov.org/link-text">Link text</a>: Links use descriptive text that tells users and search engines where they go.</li>
+<li><a href="https://standards.scangov.org/allowed">Robots allowed</a>: The robots.txt file allows search engines and AI agents to crawl the site.</li>
+<li><a href="https://standards.scangov.org/valid">Robots valid</a>: The site&#39;s robots.txt file is written correctly so search engines can follow it.</li>
+<li><a href="https://standards.scangov.org/sitemap-robots">Sitemap in robots.txt</a>: The robots.txt file links to the sitemap.</li>
+<li><a href="https://standards.scangov.org/status">Sitemap status</a>: The sitemap file loads and returns a successful response.</li>
+<li><a href="https://standards.scangov.org/xml">Sitemap XML</a>: The sitemap file uses the required XML format.</li>
+</ul>
+<p>Guidance we follow: <a href="https://standards.scangov.org/21stcenturyidea">21st Century Integrated Digital Experience Act (IDEA)</a>, <a href="https://standards.scangov.org/robots">The Web Robots Pages</a>, <a href="https://standards.scangov.org/schema-org">Schema.org</a>, <a href="https://standards.scangov.org/sitemaps-org">sitemaps.org</a>, and <a href="https://standards.scangov.org/google-search-central">Google Search Central</a>.</p>
+</section>
+</div>
+<section class="alert alert-info small mt-4" role="note" aria-labelledby="about-this-data">
+<h2 id="about-this-data">About this data</h2>
+<ul class="mb-0">
+<li>We scan the homepage of every county site on our list.</li>
+<li>Scores come from the checks in the <a href="https://standards.scangov.org/">ScanGov standards</a>.</li>
+<li>Scan dates: September 30 to November 8, 2026. Each site's report shows its own scan date.</li>
+<li>A site counts as scanned when its homepage loads and sends us its content. Averages, grades, failure rates, and ranks use scanned sites only.</li>
+<li>We could not scan 405 sites. They did not respond, blocked the scanner, or sent no content. They show in the rankings without grades, with their <a href="/status/">scan status</a>.</li>
+<li>Grades follow the <a href="https://docs.scangov.org/grades/">ScanGov grade scale</a>. Ranks follow the <a href="https://docs.scangov.org/rankings">ScanGov ranking method</a>.</li>
+<li>The <a href="https://data.scangov.org/">ScanGov data repository</a> has every site's raw results.</li>
+</ul>
+</section>
+</div>
+</div>
+<div class="col-12 col-md-2">
+<div class="d-none js-on-this-page js-on-this-page-desktop">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<script>
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  if (headings.length > 0) {
+    document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
+      headings.forEach(function (heading) {
+        const li = document.createElement('li');
+        li.className = 'mb-2 small';
+        if (heading.tagName === 'H3') {
+          li.classList.add('ms-3');
+        }
+        const a = document.createElement('a');
+        a.href = '#' + heading.id;
+        a.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a);
+        tocContainer.appendChild(li);
+      });
+    });
+    const mobileToc = document.querySelector('.js-on-this-page-mobile');
+    if (mobileToc) {
+      mobileToc.classList.remove('d-none');
+      mobileToc.classList.add('d-md-none');
+    }
+    const desktopToc = document.querySelector('.js-on-this-page-desktop');
+    if (desktopToc) {
+      desktopToc.classList.add('d-md-block');
+    }
+
+    // Highlight the link for whichever section is current as the reader scrolls.
+    const tocLinks = document.querySelectorAll('.js-on-this-page a');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
+          link.classList.add('active');
+        });
+      });
+    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+</script>
+</div>
+</div>
+</div>
+</main>
+<style>
+.cta-band {
+position: fixed;
+right: 0;
+bottom: 0;
+left: 0;
+z-index: 1030;
+padding: 0.75rem 0;
+background-color: var(--bs-body-bg);
+color: var(--bs-body-color);
+transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+/* Hidden while the hero or the footer is on screen */
+.cta-band.is-hidden {
+opacity: 0;
+visibility: hidden;
+transform: translateY(100%);
+pointer-events: none;
+}
+.cta-band .btn {
+margin-top: 0;
+margin-bottom: 0;
+}
+</style>
+<div id="cta-band" class="cta-band border-top" role="region" aria-label="Get started and schedule a demo">
+<div class="container d-flex align-items-center justify-content-center gap-2">
+<a href="https://scangov.com/plans/" class="btn btn-primary" aria-label="Get started">
+<svg class="fa-solid fa-crown" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-crown" xlink:href="/assets/fa-sprite.svg#fas-fa-crown"></use></svg><span class="d-none d-md-inline">Get started</span></a>
+<a href="https://scangov.com/demo/" class="btn btn-outline-primary" aria-label="Schedule demo">
+<svg class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wand-magic-sparkles" xlink:href="/assets/fa-sprite.svg#fas-fa-wand-magic-sparkles"></use></svg><span class="d-none d-md-inline">Schedule demo</span></a>
+</div>
+</div>
+<script>
+  (function() {
+    // Show the band only between the hero and the footer. This script sits above
+    // the footer in the page, so wait until the whole page is parsed.
+    function watchHeroAndFooter() {
+      var band = document.getElementById('cta-band');
+      var h1 = document.querySelector('h1');
+      var targets = [h1 ? (h1.closest('.pt-5') || h1) : null, document.querySelector('footer')].filter(Boolean);
+      if (!band || !targets.length || !('IntersectionObserver' in window)) return;
+      var inView = new Map();
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) { inView.set(entry.target, entry.isIntersecting); });
+        band.classList.toggle('is-hidden', Array.from(inView.values()).some(Boolean));
+      });
+      targets.forEach(function(target) { observer.observe(target); });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', watchHeroAndFooter);
+    } else {
+      watchHeroAndFooter();
+    }
+
+  })();
+</script>
+<footer role="contentinfo">
+<div class="container mt-5 pt-5 border-top">
+<div class="row">
+<div class="col-6 col-sm-6 col-md-3 mb-3">
+<ul class="nav flex-column">
+<li class="small mb-1">
+<a href="https://scangov.com/about" class="nav-link p-0 text-body-secondary">About</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/bot" class="nav-link p-0 text-body-secondary">ScanGovBot</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/people" class="nav-link p-0 text-body-secondary">People</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/news" class="nav-link p-0 text-body-secondary">News</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/press" class="nav-link p-0 text-body-secondary">Press</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/contact" class="nav-link p-0 text-body-secondary">Contact</a>
+</li>
+<li class="small mb-1">
+<a href="https://docs.scangov.org/feedback" class="nav-link p-0 text-body-secondary">Feedback</a>
+</li>
+</ul>
+</div>
+<div class="col-6 col-sm-6 col-md-3 mb-3">
+<ul class="nav flex-column">
+<li class="small mb-1">
+<a href="https://scangov.com/features" class="nav-link p-0 text-body-secondary">Features</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/plans" class="nav-link p-0 text-body-secondary">Plans</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/compare/" class="nav-link p-0 text-body-secondary">Compare</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/demo" class="nav-link p-0 text-body-secondary">Demo</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/who-we-serve/" class="nav-link p-0 text-body-secondary">Who we serve</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/what-they-say/" class="nav-link p-0 text-body-secondary">What they say</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/accessibility-lawsuit/" class="nav-link p-0 text-body-secondary">Accessibility lawsuit help</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/showcase" class="nav-link p-0 text-body-secondary">Showcase</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/now-scanning" class="nav-link p-0 text-body-secondary">Now scanning ...</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/tools/" class="nav-link p-0 text-body-secondary">Tools</a>
+</li>
+</ul>
+</div>
+<div class="col-6 col-sm-6 col-md-3 mb-3">
+<ul class="nav flex-column">
+<li class="small mb-1">
+<a href="https://scangov.com/subscribe/" class="nav-link p-0 text-body-secondary">Newsletters</a>
+</li>
+<li class="small mb-1">
+<a href="https://linkedin.com/company/scangov" class="nav-link p-0 text-body-secondary">LinkedIn</a>
+</li>
+<li class="small mb-1">
+<a href="https://www.youtube.com/@scangov" class="nav-link p-0 text-body-secondary">YouTube</a>
+</li>
+<li class="small mb-1">
+<a href="https://github.com/scangov" class="nav-link p-0 text-body-secondary">GitHub</a>
+</li>
+<li class="small mb-1">
+<a href="https://discord.gg/aTCrf8HD" class="nav-link p-0 text-body-secondary">Discord</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.com/news/feed.xml" class="nav-link p-0 text-body-secondary">RSS</a>
+</li>
+</ul>
+</div>
+<div class="col-6 col-sm-6 col-md-3 mb-3">
+<ul class="nav flex-column">
+<li class="small mb-1">
+<a href="https://scangov.org" class="nav-link p-0 text-body-secondary">Project ScanGov</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.org/rankings/" class="nav-link p-0 text-body-secondary">Rankings</a>
+</li>
+<li class="small mb-1">
+<a href="https://scangov.org/sites/" class="nav-link p-0 text-body-secondary">Sites</a>
+</li>
+<li class="small mb-1">
+<a href="https://standards.scangov.org" class="nav-link p-0 text-body-secondary">Standards</a>
+</li>
+<li class="small mb-1">
+<a href="https://docs.scangov.org/" class="nav-link p-0 text-body-secondary">Docs</a>
+</li>
+<li class="small mb-1">
+<a href="https://data.scangov.org" class="nav-link p-0 text-body-secondary">Data</a>
+</li>
+<li class="small mb-1">
+<a href="https://my.scangov.com/public/key5279-1751598352407/scangov-org/report" class="nav-link p-0 text-body-secondary">ScanGov scorecard</a>
+</li>
+<li class="small mb-1">
+<a href="https://docs.scangov.org/accessibility-statement" class="nav-link p-0 text-body-secondary">Accessibility statement</a>
+</li>
+<li class="small mb-1">
+<a href="https://docs.scangov.org/privacy-statement" class="nav-link p-0 text-body-secondary">Privacy statement</a>
+</li>
+<li class="small mb-1">
+<a href="https://docs.scangov.org/conduct" class="nav-link p-0 text-body-secondary">Code of conduct</a>
+</li>
+<li class="small mb-1">
+<a href="/site-index/" class="nav-link p-0 text-body-secondary">Site index</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="container-fluid py-4 mt-4 border-top">
+<div class="row">
+<div class="col-12 text-center">
+<p class="small">Built with <svg class="fa-solid fa-heart" aria-label="Heart" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-heart" xlink:href="/assets/fa-sprite.svg#fas-fa-heart"></use></svg> by
+<a href="https://scangov.com" rel="noopener noreferrer">ScanGov</a></p>
+</div>
+</div>
+</div>
+</footer>
+<script async="" defer="" src="https://www.googletagmanager.com/gtag/js?id=G-MM5GF482X0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MM5GF482X0');
+</script>
+<script>
+  /* mobile menu */
+  const toggler = document.querySelector('button.navbar-toggler');
+  if (toggler) {
+    toggler.addEventListener('click', function(e) {
+      document.querySelector(this.dataset.target).classList.toggle('show');
+    });
+  }
+</script>
+<script src="/assets/bootstrap/js/bootstrap-trimmed.min.js" defer=""></script>
+<script src="/assets/bootstrap/js/bootstrap-tooltip.min.js" defer=""></script>
+<script src="/js/tablesort-vendor.js"></script>
+<script src="/js/tablesort-init.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el) {
+      new bootstrap.Tooltip(el, { trigger: 'click' });
+      el.addEventListener('click', function(e) { e.preventDefault(); });
+    });
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el) {
+        var tipId = el.getAttribute('aria-describedby');
+        var tipEl = tipId ? document.getElementById(tipId) : null;
+        var isTrigger = el.contains(e.target);
+        var isInsideTooltip = tipEl && tipEl.contains(e.target);
+        if (!isTrigger && !isInsideTooltip) {
+          var instance = bootstrap.Tooltip.getInstance(el);
+          if (instance) instance.hide();
+        }
+      });
+    });
+  });
+</script>
+<a href="https://scangov.com/plans" id="feedback-button" class="feedback btn btn-outline-primary btn-sm" aria-hidden="true" tabindex="-1">
+<svg class="fa-solid fa-rocket" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-rocket" xlink:href="/assets/fa-sprite.svg#fas-fa-rocket"></use></svg> Get ScanGov
+</a>
+<script>
+  const feedbackButton = document.getElementById("feedback-button");
+  const footer = document.querySelector("footer");
+
+  // The fixed CTA band already carries the Get started button
+  const ctaBand = document.getElementById('cta-band');
+  function updateButton() {
+    const scrolled = document.documentElement.scrollTop > window.innerHeight * 0.3;
+    const footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
+    const visible = scrolled && !footerVisible && !ctaBand;
+    feedbackButton.classList.toggle('is-visible', visible);
+    feedbackButton.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    feedbackButton.setAttribute('tabindex', visible ? '0' : '-1');
+  }
+
+  const hiddenPaths = ['/plans/', '/demo/', '/demo-confirm/', '/contact/'];
+  if (window.location.hostname !== 'my.scangov.com' && !hiddenPaths.includes(window.location.pathname)) {
+    let ticking = false;
+    window.addEventListener('scroll', function() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function() {
+        updateButton();
+        ticking = false;
+      });
+    }, { passive: true });
+    updateButton();
+  }
+</script>
+<svg class="fa-solid fa-link" style="display:none" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-link" xlink:href="/assets/fa-sprite.svg#fas-fa-link"></use></svg>
+<script>
+(function() {
+    document.querySelectorAll('#post h2[id], #post h3[id]').forEach(function(h) {
+        if (h.closest('.card') || h.classList.contains('accordion-header')) return;
+        var wrap = document.createElement('a');
+        wrap.className = 'heading-anchor-text';
+        wrap.href = '#' + h.id;
+        while (h.firstChild) { wrap.appendChild(h.firstChild); }
+        h.appendChild(wrap);
+        var icon = document.createElement('a');
+        icon.id = 'heading-hashtag';
+        icon.href = '#' + h.id;
+        icon.setAttribute('aria-hidden', 'true');
+        icon.innerHTML = '<svg aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-link" xlink:href="/assets/fa-sprite.svg#fas-fa-link"></use></svg>';
+        h.appendChild(icon);
+    });
+})();
+</script>
+</body>
+</html>

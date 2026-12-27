@@ -468,7 +468,21 @@ body.default h6 {
 
 .js-on-this-page a.active {
     background-color: var(--bs-selection-bg);
+    /* Body text on the tint: link blue on it falls under 4.5:1 (WCAG 1.4.3). */
+    color: var(--bs-selection-color);
     border-radius: 0.25rem;
+}
+
+/* Keyboard focus stays above the fixed Get started band (cta.html) when the
+   browser scrolls a focused link into view (WCAG 2.4.11). */
+html {
+    scroll-padding-bottom: 5rem;
+}
+
+/* Visually hidden text inside a scrolling table (sort labels) is positioned
+   against the scroll box, so it cannot widen the page (WCAG 1.4.10 reflow). */
+.table-responsive {
+    position: relative;
 }
 
 /* Accessibility */
@@ -4094,6 +4108,21 @@ blockquote .lead {
 }
 .sg-charts-large .sg-chart-title {
   font-size: 1.25rem;
+}
+/* Pies and the score curve, larger on overview pages; a pie never overflows a
+   narrow column (320px reflow). */
+.sg-pie {
+  width: 12rem;
+  height: 12rem;
+  flex: none;
+}
+.sg-charts-large .sg-pie {
+  width: min(20rem, 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+.sg-charts-large .sg-area-svg {
+  height: 16rem;
 }
 /* A chart that opens its own section (status code pages): the title is sized like the page's h2s. */
 .sg-chart-section .sg-chart-title {
