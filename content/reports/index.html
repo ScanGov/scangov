@@ -1,0 +1,39 @@
+---
+layout: layouts/page
+permalink: /reports/
+title: State of government websites
+description: How government websites scored each quarter. Each report stays as it was when we published it.
+keywords: website scores, government websites, quarterly report
+---
+{#
+  The list of quarterly editions, newest first, from _data/reportEditions.js (one
+  per snapshot file in data/reports/). Each row gives the edition's title, the day
+  it was published and its headline average, all from the snapshot.
+#}
+<p>Each quarter we publish a report on how the sites on our list scored. A report stays as it was published, so you can compare quarters. <a href="/scores/">Scores</a> has the latest results.</p>
+{% if reportEditions.length %}
+<div class="table-responsive">
+  <table class="table">
+    <caption class="visually-hidden">Quarterly reports, newest first</caption>
+    <thead>
+      <tr>
+        <th scope="col">Report</th>
+        <th scope="col">Published</th>
+        <th scope="col" class="text-end">Average overall score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ed in reportEditions %}
+      {% set avg = ed.summary.averages.overall | round %}
+      <tr>
+        <th scope="row"><a href="{{ ed.url }}">{{ ed.title }}</a></th>
+        <td><time datetime="{{ ed.published }}">{{ ed.publishedMs | longDate }}</time></td>
+        <td class="text-end">{{ avg }} <span class="badge text-bg-{{ avg | colorify }}"><span class="visually-hidden">Grade </span>{{ avg | gradify }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>There are no reports yet.</p>
+{% endif %}

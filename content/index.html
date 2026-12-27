@@ -60,7 +60,7 @@ keywords: domains, websites
     {% set all = siteSummary %}
     <div class="border-top pt-4 mt-4">
       <h2 id="domains">Domains</h2>
-      <p>How scanned domains break down by type and overall grade. Visit <a href="/pulse/" id="homepage-pulse-link">Pulse</a> for more.</p>
+      <p>How scanned domains break down by type and overall grade. Visit <a href="/scores/" id="homepage-scores-link">Scores</a> for more.</p>
       <div class="row g-4">
         <div class="col-12 col-lg-6">
           {% set sitesByGroup = groupSummaries | groupsPieSpec("home-sites-by-group", "Sites by type", (all.count | numberFormat) + " sites, by group" + ((" (" + sitesPage.overlap + (" is" if sitesPage.overlap == 1 else " are") + " in two groups)") if sitesPage.overlap else ""), 3) | withTitleHref("/sites/") %}
@@ -190,8 +190,8 @@ keywords: domains, websites
             link.href = topic === 'overall' ? '/rankings/' + categoryPath : (categoryPath ? '/rankings/' + categoryPath + topic + '/' : '/' + topic + '/');
           }
         });
-        var pulseLink = document.getElementById('homepage-pulse-link');
-        if (pulseLink) pulseLink.href = '/pulse/' + categoryPath;
+        var scoresLink = document.getElementById('homepage-scores-link');
+        if (scoresLink) scoresLink.href = '/scores/' + categoryPath;
       });
     });
   });

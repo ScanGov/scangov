@@ -2,12 +2,12 @@
 layout: layouts/page
 permalink: /dashboards/
 title: Dashboards
-description: Every dashboard on Project ScanGov in one list, from the all-sites Pulse to each state, system, metro and conference ranking page.
+description: Every dashboard on Project ScanGov in one list, from the all-sites scores to each state, system, metro and conference ranking page.
 showLastUpdated: true
-keywords: dashboards, rankings, pulse, issues
+keywords: dashboards, rankings, scores, issues
 ---
 {#
-  Directory of every page that aggregates scan data: Pulse, Issues, the
+  Directory of every page that aggregates scan data: Scores, Issues, the
   rankings hubs, the county state pages, the maps, and the education peer
   groups. Every entry comes from the data the pages themselves render from
   (pulsePages, issuePages, groupSummaries, countyStates, eduGroups), so the
@@ -18,7 +18,7 @@ keywords: dashboards, rankings, pulse, issues
 
 <p>The list behind these dashboards, with how many sites are in each group, is on the <a href="/sites/">sites page</a>.</p>
 
-<h2 id="pulse">Pulse</h2>
+<h2 id="scores">Scores</h2>
 <p>How scores are distributed and where sites fail, for every site on the list and for each group.</p>
 <ul class="list-inline">
   {% for pp in pulsePages %}<li class="list-inline-item mb-2"><a class="btn btn-outline-primary btn-sm" href="{{ pp.permalink }}">{{ pp.label }} <span class="text-muted">({{ pp.summary.scoredCount | numberFormat }})</span></a></li>{% endfor %}
@@ -50,7 +50,7 @@ keywords: dashboards, rankings, pulse, issues
 </ul>
 
 <h2 id="counties">Counties by state</h2>
-<p>{{ countyStates.length }} pages, each ranking one state's county sites against the U.S. county average. The <a href="/pulse/counties/#by-state">county hub map</a> shows the same averages.</p>
+<p>{{ countyStates.length }} pages, each ranking one state's county sites against the U.S. county average. The <a href="/scores/counties/#by-state">county hub map</a> shows the same averages.</p>
 <ul class="list-inline">
   {% for st in countyStates %}<li class="list-inline-item mb-1"><a href="/rankings/counties/{{ st.slug }}/">{{ st.name }}</a> <span class="text-muted small">({{ st.scoredCount }})</span></li>{% endfor %}
 </ul>

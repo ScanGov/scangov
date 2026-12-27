@@ -1,8 +1,10 @@
 {#
-  The summary note at the top of Pulse and the indicator pages, built like the profile
+  The summary note at the top of the Scores and indicator pages, built like the profile
   summary (_includes/profile-summary.html), under an h2 "The big picture": a grade sentence, what we checked, the
   failures to fix first, and a rankings link. Set summaryNote (from the scoreSummary
   filter, scripts/narrative.js) and summaryRankings ({ href, label }) before including.
+  A page that is not a score report (the issue pages) sets summaryNote with a lead only,
+  and summaryNoteBody, captured HTML for the paragraphs after it.
   The last line is a div so the box needs no margin class to end flush.
 #}
 {% if summaryNote %}
@@ -10,11 +12,16 @@
 <div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
   <h2 id="the-big-picture">The big picture</h2>
   <p>{{ summaryNote.lead }}</p>
+  {%- if summaryNoteBody %}
+  {{ summaryNoteBody | safe }}
+  {%- endif %}
+  {%- if summaryNote.checkedIntro %}
   {#- Topics joined as "a, b, and c" (or "a and b"), each linked to its standards page. #}
   <p>{{ summaryNote.checkedIntro }}
     {%- for t in summaryNote.topicLinks %}
     {%- if loop.last and loop.length > 1 %}{% if loop.length > 2 %},{% endif %} and{% elif not loop.first %},{% endif %} <a href="{{ t.url }}">{{ t.name }}</a>
     {%- endfor %}. {{ summaryNote.shareA }}</p>
+  {%- endif %}
   {%- if summaryNote.failures | length %}
   <p>Most common failures:</p>
   <ul>

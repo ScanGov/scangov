@@ -1,0 +1,11 @@
+---
+layout: false
+pagination:
+  data: reportEditions
+  size: 1
+  alias: ed
+permalink: "/reports/{{ ed.edition }}.json"
+eleventyExcludeFromCollections: true
+sitemap: false
+---
+{{ ed.raw | dump(1) | safe }}

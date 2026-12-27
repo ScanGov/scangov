@@ -4,7 +4,8 @@
 // Titles follow the query-bearing pattern from ../notes/plans/06: under 60
 // characters before header.html appends the site name.
 
-import { breadcrumbSchema, visibleCrumbs, toJsonLd } from '../../scripts/profile-summary.js';
+import { reportSchema } from '../../scripts/report-schema.js';
+import { humanizeLabel } from '../../scripts/charts/format.js';
 
 const fmt = new Intl.NumberFormat('en-US');
 
@@ -28,12 +29,31 @@ export default {
     noindex: (data) => !!(data.item && data.item.unlisted),
     sitemap: (data) => !(data.item && data.item.unlisted),
     breadcrumbCurrent: (data) => (data.item ? data.item.title : data.breadcrumbCurrent),
-    // BreadcrumbList JSON-LD matching the visible breadcrumb (Issues > title);
-    // the index page keeps whatever schema it declares itself.
+    // The report structured data (scripts/report-schema.js), like Pulse and the
+    // indicator pages: the check's results as a Dataset, the breadcrumb it shows
+    // (Issues > title), and the first failing sites the page lists. The index page
+    // keeps whatever schema it declares itself.
     schema: (data) => {
-      if (!data.item) return data.schema;
-      const crumbs = visibleCrumbs([{ title: 'Issues', url: '/issues/' }], data.item.title, data.page.url);
-      return toJsonLd(breadcrumbSchema(data.site.url, crumbs));
+      const it = data.item;
+      if (!it) return data.schema;
+      const checkName = it.issue.isFeature ? it.check.label : humanizeLabel(it.check.label);
+      return reportSchema({
+        site: data.site,
+        updated: data.updatedTime && data.updatedTime.iso ? data.updatedTime.iso.slice(0, 10) : undefined,
+        name: it.title,
+        description: `How many scanned ${it.group.descNoun} fail the ${checkName} ${it.issue.isFeature ? 'checks' : 'check'}, by state where the group has one, with every failing site.`,
+        path: data.page.url,
+        keywords: [it.issue.label, checkName, it.check.topicLabel.toLowerCase(), it.group.descNoun],
+        scanWindow: it.scanWindow,
+        variables: [{ '@type': 'PropertyValue', name: `${checkName} result`, description: 'Pass or fail' }],
+        measurementTechnique: it.check.standardsUrl,
+        // Only the groups whose list is U.S. by definition, as on Pulse.
+        spatialCoverage: it.group.key === 'states' || it.group.key === 'counties' ? 'United States' : undefined,
+        breadcrumbs: [{ name: data.site.title, path: '/' }, { name: 'Issues', path: '/issues/' }, { name: it.title, path: data.page.url }],
+        topRows: it.failing,
+        listName: `${it.group.titleNoun} ${it.issue.titleSuffix}`,
+        listOrder: 'https://schema.org/ItemListUnordered',
+      });
     },
     // The group pills above the h1 (_includes/filters-bar.html).
     groupPills: (data) => (data.item

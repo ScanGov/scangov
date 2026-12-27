@@ -1,8 +1,8 @@
 // The numbers behind /sites/ (content/sites.html), from the summaries the rest of the site
-// already uses, so the page cannot disagree with the rankings and Pulse.
+// already uses, so the page cannot disagree with the rankings and Scores pages.
 //
 //   groups   one row per rankings group: its sites, how many were scanned, the average
-//            overall score, and the links to its rankings and Pulse page
+//            overall score, and the links to its rankings and Scores page
 //   overlap  sites that sit in two groups (a consolidated city-county is in both the county
 //            and city lists), so the groups add up to more than the total
 //   statuses the scan statuses other than 200, with their site counts, for "why some sites
@@ -19,7 +19,7 @@ export function buildSitesPage({ summary, groups, organizations, statuses }) {
         scored: g.scoredCount,
         average: g.averages && Number.isFinite(g.averages.overall) ? g.averages.overall : null,
         rankings: g.hub,
-        pulse: `/pulse/${g.key}/`,
+        scores: `/scores/${g.key}/`,
     }));
     const groupsSum = rows.reduce((n, r) => n + r.count, 0);
     const bySize = [...organizations]

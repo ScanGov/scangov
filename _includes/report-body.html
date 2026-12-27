@@ -1,0 +1,252 @@
+{#
+  The body of every report page (Scores, the indicator pages, and later the county,
+  education and issue reports), so the pages share one order and cannot drift apart:
+  the date line, "The big picture", the stat cards, then
+
+    1. How sites score, ending with report.slots.how (a map, a comparison chart)
+    2. Place or compare charts (report.slots.compare, then report.slots.place)
+    3. Where sites fail
+    4. Highest and lowest
+    5. Rankings and issues
+    6. The full table (report.slots.table)
+    7. What we scan (report.slots.about)
+    8. The data footnote
+
+  Set one `report` object before including:
+
+    s            the summary (scripts/group-summary.js): counts, averages, charts, failures
+    topic        "overall" or an indicator key; the stat cards and charts read this score
+    topicName    words for the topic in sentences: "overall score", "accessibility"
+    noun         the population, "county sites"; isAll for every site
+    listCount    the sites behind the "Scanned" card, when not s.count (an education
+                 group's headline sites)
+    cardNoun     a shorter noun for the card footers, when noun is long ("sites")
+    key          the group key ("counties"), for the issue links; "" for every site
+    note         options for the scoreSummary filter (population, groups, topic, topicName)
+    summaryNote  a ready note in place of the scoreSummary one, with summaryNoteBody
+                 (captured HTML after its lead): a quarterly edition's generated intro
+    dateline     { edition, publishedMs } for an edition's date line (report-dateline.html)
+    rankingsCta  { href, label }, the last line of "The big picture"
+    avgLabel     the first card's label ("Average overall score", "Average score")
+    noAverage    true when the group is too small to average: the first card shows a dash
+    groupsCard   true to show "Groups ranked" in place of "Earning an A"
+    groupCount   the number of groups, for that card
+    extraCard    { label, value, footer } after the average, such as a rank; it takes the
+                 place of "Most common failure", so there are still four cards
+    failTopics   the indicators under "Where sites fail": one heading each when there are
+                 several, no heading when there is one
+    failIntro    an optional first paragraph for "Where sites fail"
+    linksGroup, linksRankingsBase, linksSkipAbout   see _includes/indicator-links.html
+    howExtra     an optional chart spec after the grade pie
+    top          the highest-scoring rows; with `bottom`, "Highest and lowest scores",
+                 otherwise one "Top N" table (topHeading, topIntro, topLink, topCaption)
+    bottom, topCaption, bottomCaption, tableTopic   for the two-table layout
+    rankingsIntro  the first sentence of "Rankings and issues"; noRankings leaves the
+                 section out (an edition, whose numbers are not the live rankings')
+    rankingsLinks  [{ href, text, note }] before the issue links; rankingsAfter after them
+    issueTopic   only list the issue pages for this indicator
+    issueItems   [{ href, text, note }] in place of the issue page list, such as one
+                 state's rows from the county issue pages
+    fullTableId  the id of the full table's section, when the page has one
+    scope        the footnote's subject ("county sites", "every site on our list")
+    slots        { how, compare, place, table, about }: captured HTML for page-specific sections
+
+  Small groups: below 5 scanned sites a score curve, a grade pie and "Most sites earn ..."
+  say little, so "How sites score" gives one line on why and points to the list. The
+  failures and the list stay; the two-table layout shows one table, since the highest and
+  lowest would be the same sites, and a page with a full table shows only that.
+#}
+{% set s = report.s %}
+{% set rt = report.topic %}
+{% set cardNoun = report.cardNoun or report.noun %}
+{% set slots = report.slots or {} %}
+{% set small = s.scoredCount < 5 %}
+{# With a full table on the page (fullTableId), a small group's list would repeat it. #}
+{% set skipList = small and report.fullTableId %}
+{% set listId = report.fullTableId if skipList else ("highest-and-lowest" if report.bottom else "top-sites") %}
+{% set cv = 'style="content-visibility:auto;contain-intrinsic-size:auto 40rem"' %}
+
+{% set summaryNote = report.summaryNote or (s | scoreSummary(report.note)) %}
+{% set summaryNoteBody = report.summaryNoteBody %}
+{% set summaryRankings = report.rankingsCta %}
+{% set datelineWindow = s.scanWindow %}
+{% set datelineEdition = report.dateline %}
+{% include "report-dateline.html" %}
+{% include "summary-note.html" %}
+
+<div class="sg-charts-large">
+{# Results first; the scan count last. The scan dates are in the date line. #}
+<div class="row g-3 mb-2">
+  {% set statHref = "" %}
+  {% set statLabel = report.avgLabel %}
+  {% if report.noAverage %}
+  {% set statValue = "–" %}
+  {% set statFooter %}Too few to average{% endset %}
+  {% set statColor = "" %}
+  {% else %}
+  {% set statValue = s.averages[rt] | gradify %}
+  {% set statFooter %}{{ s.averages[rt] | round }} out of 100{% endset %}
+  {% set statColor = s.averages[rt] | colorify %}
+  {% endif %}
+  {% include "stat-card.html" %}
+  {% set statColor = "" %}
+  {% if report.extraCard %}
+  {% set statLabel = report.extraCard.label %}
+  {% set statValue = report.extraCard.value %}
+  {% set statFooter = report.extraCard.footer %}
+  {% include "stat-card.html" %}
+  {% endif %}
+  {% if report.groupsCard %}
+  {% set statLabel = "Groups ranked" %}
+  {% set statValue = report.groupCount %}
+  {% set statFooter %}Types of sites{% endset %}
+  {% else %}
+  {% set gradeA = s.gradeDistribution[rt].A %}
+  {% set statLabel = "Earning an A" %}
+  {% set statValue = (((gradeA / s.scoredCount) * 100) | round if s.scoredCount else 0) + "%" %}
+  {% set statFooter %}{{ gradeA | countNoun(cardNoun) }}{% endset %}
+  {% endif %}
+  {% include "stat-card.html" %}
+  {% set topFail = s | topFailure("" if rt == "overall" else rt) %}
+  {% if topFail and not report.extraCard %}
+  {% set statLabel = "Most common failure" %}
+  {% set statValue = topFail.percent + "%" %}
+  {% set statFooter %}<a href="{{ topFail.url }}">{{ topFail.label }}</a>{% endset %}
+  {% include "stat-card.html" %}
+  {% endif %}
+  {% set statLabel = "Scanned" %}
+  {% set statValue = s.scoredCount | numberFormat %}
+  {% set statFooter %}Of {{ (report.listCount or s.count) | countNoun(cardNoun) }}{% endset %}
+  {% include "stat-card.html" %}
+</div>
+
+<section aria-labelledby="how-sites-score" class="mt-4" {{ cv | safe }}>
+  <h2 id="how-sites-score">How sites score</h2>
+  {% if small %}
+  {% if s.scoredCount %}
+  <p>We scanned only {{ s.scoredCount | countNoun(report.noun) }}, too few to chart. {{ "Its score" if s.scoredCount == 1 else "Each site's score" }} is in <a href="#{{ listId }}">the list below</a>.</p>
+  {% else %}
+  <p>We could not scan any {{ report.noun }}, so there are no scores to chart.</p>
+  {% endif %}
+  {% else %}
+  <p>{{ s | gradeSentence(report.topicName, rt) }}</p>
+  {% chart s.charts.area[rt] %}
+  {% set gradesPie = s.charts.grades[rt] | pieFromGradeBar %}
+  {% chart gradesPie %}
+  {% endif %}
+  {% if report.howExtra %}{% chart report.howExtra %}{% endif %}
+  {{ slots.how | safe if slots.how }}
+</section>
+
+{{ slots.compare | safe if slots.compare }}
+
+{{ slots.place | safe if slots.place }}
+
+<section aria-labelledby="where-sites-fail" class="mt-5" {{ cv | safe }}>
+  <h2 id="where-sites-fail">Where sites fail</h2>
+  {% if report.failIntro %}<p>{{ report.failIntro }}</p>{% endif %}
+  {% set manyTopics = report.failTopics.length > 1 %}
+  {% set linksGroup = report.linksGroup %}
+  {% set linksRankingsBase = report.linksRankingsBase %}
+  {% set linksSkipAbout = report.linksSkipAbout %}
+  {% for t in report.failTopics %}
+  {% set catInfo = audits[t] %}
+  {% set topicName = catInfo.displayName | lower %}
+  {% if manyTopics %}
+  <h3 id="fails-{{ t }}">{{ catInfo.displayName }}</h3>
+  <p>{{ catInfo.description }}</p>
+  {% endif %}
+  {% if s.topFailures[t].length %}
+  <p>{{ s | topFailureSentence(t, topicName) }}</p>
+  {# Under its own h3 when there are several indicators; right under the h2 when there is one. #}
+  {% set failChart = s.charts.failures[t] | withHeading(4 if manyTopics else 3) %}
+  {% chart failChart %}
+  {% else %}
+  <p>No {{ topicName }} check failed on the scanned {{ report.noun | singularNoun if s.scoredCount == 1 else report.noun }}.</p>
+  {% endif %}
+  {% include "indicator-links.html" %}
+  {% endfor %}
+  {% set linksSkipAbout = false %}
+</section>
+
+{% if report.top.length and not skipList %}
+{% set member = report.top %}
+{% set specificAttribute = report.tableTopic or "" %}
+{% set currentsort = "" %}
+{% set compactTable = true %}
+{% if report.bottom and small %}
+{% set scoreWord = report.topicName if (report.topicName | lower).endsWith("score") else report.topicName + " score" %}
+<section aria-labelledby="highest-and-lowest" class="mt-5">
+  <h2 id="highest-and-lowest">Scores</h2>
+  {% set tableId = "indicator-top" %}
+  {% set tableCaption = "Every scanned " + (report.noun | singularNoun) + " by " + scoreWord %}
+  {% include "ranking-table-block.html" %}
+</section>
+{% elif report.bottom %}
+<section aria-labelledby="highest-and-lowest" class="mt-5" {{ cv | safe }}>
+  <h2 id="highest-and-lowest">Highest and lowest scores</h2>
+  <div class="row g-4">
+    <div class="col-12">
+      <h3 id="highest">Highest</h3>
+      {% set tableId = "indicator-top" %}
+      {% set tableCaption = report.topCaption %}
+      {% include "ranking-table-block.html" %}
+    </div>
+    <div class="col-12">
+      <h3 id="lowest">Lowest</h3>
+      {% set member = report.bottom %}
+      {% set tableId = "indicator-bottom" %}
+      {% set tableCaption = report.bottomCaption %}
+      {% include "ranking-table-block.html" %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section aria-labelledby="top-sites" class="mt-5" {{ cv | safe }}>
+  <h2 id="top-sites">{{ report.topHeading }}</h2>
+  <p>{{ report.topIntro | safe }}</p>
+  {% set tableCaption = report.topCaption %}
+  {% include "ranking-table-block.html" %}
+  {% if report.topLink %}<p><a href="{{ report.topLink.href }}">{{ report.topLink.text }}</a></p>{% endif %}
+</section>
+{% endif %}
+{% set specificAttribute = "" %}
+{% endif %}
+
+{% if not report.noRankings %}
+<section aria-labelledby="rankings-and-issues" class="mt-5" {{ cv | safe }}>
+  <h2 id="rankings-and-issues">Rankings and issues</h2>
+  <p>{{ report.rankingsIntro }} Lists of sites that fail common checks.</p>
+  <ul>
+    {% for l in report.rankingsLinks %}
+    <li><a href="{{ l.href }}">{{ l.text }}</a>{{ l.note }}</li>
+    {% endfor %}
+    {% if report.issueItems %}
+    {% for l in report.issueItems %}
+    <li><a href="{{ l.href }}">{{ l.text }}</a>{{ l.note }}</li>
+    {% endfor %}
+    {% else %}
+    {% for ipg in issuePages %}{% if not ipg.unlisted and ipg.group.key == report.key and (not report.issueTopic or ipg.issue.topic == report.issueTopic) %}
+    <li><a href="{{ ipg.url }}">{{ ipg.title }}</a> ({{ ipg.failCount | numberFormat }} of {{ ipg.testedCount | numberFormat }} sites)</li>
+    {% endif %}{% endfor %}
+    {% endif %}
+    {% for l in report.rankingsAfter %}
+    <li><a href="{{ l.href }}">{{ l.text }}</a>{{ l.note }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{{ slots.table | safe if slots.table }}
+
+{{ slots.about | safe if slots.about }}
+</div>
+
+{% set footnoteSubject = report.scope %}
+{% set footnoteScope = "" %}
+{% set footnoteRespondingCount = s.respondingCount %}
+{% set footnoteScoredCount = s.scoredCount %}
+{% set footnotePartialCount = s.partialCount %}
+{% set footnoteNoResponseCount = (report.listCount or s.count) - s.respondingCount %}
+{% set footnoteScanWindow = s.scanWindow %}
+{% include "data-footnote.html" %}

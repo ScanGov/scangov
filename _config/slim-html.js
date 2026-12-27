@@ -43,7 +43,11 @@ export default function slimHtmlPlugin(eleventyConfig) {
         const id = /\sid="([^"]+)"/.exec(sym)?.[1];
         if (!id) continue;
         pageIds.add(id);
-        if (!symbols.has(id)) symbols.set(id, sym);
+        // Drop fill="currentColor" from the shapes: in the shared sprite file Safari
+        // resolves currentColor against the sprite document (black), so icons
+        // vanished on dark backgrounds. The shapes inherit fill from the page's
+        // <svg class="fa-solid ...">, which scangov.css sets to its own color.
+        if (!symbols.has(id)) symbols.set(id, sym.replace(/\sfill="currentColor"/g, ''));
       }
       return '';
     });

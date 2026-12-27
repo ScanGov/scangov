@@ -2794,6 +2794,16 @@ svg.text-danger {
    Don't style the <symbol> or give it an icon class: browsers apply those rules to the
    <use> clone differently, which overrides the color set on the outer <svg>. */
 
+/* The sprite's shapes carry no fill of their own (_config/slim-html.js), so they paint
+   with the outer <svg>'s fill. Set it to the icon's color here, in both themes; the
+   rules above and below that set fill with !important still win. Relying on
+   currentColor inside the sprite file failed in Safari, which drew the icons black. */
+svg.fa-solid,
+svg.fa-regular,
+svg.fa-brands {
+    fill: currentColor;
+}
+
 /* Icons inside a plain link (sidebar nav, table cells, card links, breadcrumbs, etc.)
    should read as body text color, not link-blue - "inherit" above only works when the
    surrounding text is already body-colored, and anchors default to link-blue. Buttons
@@ -3872,6 +3882,16 @@ blockquote .lead {
   .sg-area-line,
   .sg-area-marker {
     stroke: CanvasText;
+  }
+  /* Pie slices keep their grade colors, as the legend swatches do, with a
+     Canvas line between them; forced, every slice would paint one color. The
+     slices need it too: the base rule sets auto on every element. */
+  .sg-pie,
+  .sg-pie * {
+    forced-color-adjust: none;
+  }
+  .sg-pie {
+    stroke: Canvas;
   }
 }
 

@@ -1,4 +1,4 @@
-// Computed metadata for the Pulse pages (index.html paginates _data/pulsePages.js
+// Computed metadata for the Scores pages (once called Pulse) (index.html paginates _data/pulsePages.js
 // with alias `pp`). The all-sites page keeps the state map unfurl image from
 // scripts/og-map.js; the group pages use the site default.
 import { reportSchema } from '../../scripts/report-schema.js';
@@ -20,7 +20,7 @@ export default {
     schema: (data) => {
       const pp = data.pp;
       if (!pp) return data.schema;
-      const crumbs = [{ name: data.site.title, path: '/' }, { name: 'Pulse', path: '/pulse/' }];
+      const crumbs = [{ name: data.site.title, path: '/' }, { name: 'Scores', path: '/scores/' }];
       if (!pp.isAll) crumbs.push({ name: pp.label, path: pp.permalink });
       return reportSchema({
         site: data.site,
@@ -44,7 +44,7 @@ export default {
     // The Download menu in the row above the h1 (_includes/data-download.html).
     dataDownloadKey: (data) => (data.pp ? data.pp.key : data.dataDownloadKey),
     // The group pills above the h1 (_includes/filters-bar.html).
-    groupPills: (data) => (data.pp ? { base: '/pulse/', active: data.pp.key, allSegment: '', suffix: '', available: false } : data.groupPills),
+    groupPills: (data) => (data.pp ? { base: '/scores/', active: data.pp.key, allSegment: '', suffix: '', available: false } : data.groupPills),
     // The "Sites: N" line in the jumbotron shows the group's list size.
     siteCountOverride: (data) => (data.pp && !data.pp.isAll ? data.pp.summary.count : data.siteCountOverride),
   },

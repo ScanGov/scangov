@@ -7,7 +7,12 @@ import { slugify } from './charts/format.js';
 const LIST_SIZE = 10;
 const isoDate = ms => (Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : undefined);
 
-export function reportSchema({ site, updated, name, description, path, keywords, scanWindow, variables, measurementTechnique, about, downloadKey, spatialCoverage, breadcrumbs, topRows, listName }) {
+// A quarterly edition passes fixed dates: datePublished, temporalCoverage
+// ("2026-09-30/2026-11-08", the scan window in the site's calendar days) and its
+// own distribution (the edition's CSV and JSON URLs) in place of downloadKey.
+// listOrder: the ItemList order, highest score first unless the page says otherwise
+// (the issue pages list failing sites by state and name: ItemListUnordered).
+export function reportSchema({ site, updated, name, description, path, keywords, scanWindow, variables, measurementTechnique, about, downloadKey, spatialCoverage, breadcrumbs, topRows, listName, datePublished, temporalCoverage, distribution, listOrder = 'https://schema.org/ItemListOrderDescending' }) {
     const url = `${site.url}${path}`;
     const from = scanWindow && isoDate(scanWindow.from);
     const to = scanWindow && isoDate(scanWindow.to);
@@ -21,14 +26,21 @@ export function reportSchema({ site, updated, name, description, path, keywords,
         keywords,
         variableMeasured: variables,
         measurementTechnique,
-        temporalCoverage: from && to ? `${from}/${to}` : undefined,
+        temporalCoverage: temporalCoverage || (from && to ? `${from}/${to}` : undefined),
+        datePublished,
         dateModified: updated || to,
         isAccessibleForFree: true,
         license: 'https://creativecommons.org/licenses/by/4.0/',
     };
     if (spatialCoverage) dataset.spatialCoverage = spatialCoverage;
     if (about) dataset.about = about;
-    if (downloadKey) {
+    if (distribution) {
+        dataset.distribution = distribution.map(contentUrl => ({
+            '@type': 'DataDownload',
+            encodingFormat: contentUrl.endsWith('.csv') ? 'text/csv' : 'application/json',
+            contentUrl,
+        }));
+    } else if (downloadKey) {
         dataset.distribution = ['csv', 'json'].map(ext => ({
             '@type': 'DataDownload',
             encodingFormat: ext === 'csv' ? 'text/csv' : 'application/json',
@@ -44,7 +56,7 @@ export function reportSchema({ site, updated, name, description, path, keywords,
         graph.push({
             '@type': 'ItemList',
             name: listName,
-            itemListOrder: 'https://schema.org/ItemListOrderDescending',
+            itemListOrder: listOrder,
             numberOfItems: rows.length,
             itemListElement: rows.map((r, i) => ({
                 '@type': 'ListItem',

@@ -110,12 +110,12 @@ export function pieFromGradeBar(spec) {
 }
 
 // Pie: sites by group (states, counties, cities, federal, education). Each
-// summary is a groupSummaries entry; a slice links to the group's Pulse page.
+// summary is a groupSummaries entry; a slice links to the group's Scores page.
 export function groupsPieSpec({ id, title, subtitle, headingLevel, groups }) {
     return {
         id, type: 'pie', title, subtitle, headingLevel,
         labelHeader: 'Group', valueHeader: 'Sites',
-        rows: groups.map(g => ({ key: g.key, label: g.label, value: g.count, href: `/pulse/${g.key}/` })),
+        rows: groups.map(g => ({ key: g.key, label: g.label, value: g.count, href: `/scores/${g.key}/` })),
     };
 }
 

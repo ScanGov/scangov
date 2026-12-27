@@ -10,7 +10,7 @@ keywords: websites, state websites, county websites, city websites, federal webs
 {#
   The list itself: how many websites ScanGov scans, in which groups, who runs them, and why some
   have no grade. Numbers come from _data/sitesPage.js (scripts/sites-page.js), the same summaries
-  the rankings and Pulse pages use. The group rows carry ids (#counties and so on) that the site
+  the rankings and Scores pages use. The group rows carry ids (#counties and so on) that the site
   count in the row above every data page links to (_includes/scan-info.html).
 #}
 {% set p = sitesPage %}
@@ -71,7 +71,7 @@ keywords: websites, state websites, county websites, city websites, federal webs
           <td class="text-end">{{ g.count | numberFormat }}</td>
           <td class="text-end">{{ g.scored | numberFormat }}</td>
           <td class="text-center">{% if g.average !== null %}<span class="badge text-bg-{{ g.average | colorify }}">{{ g.average | gradify }}</span> {{ g.average }}{% else %}&ndash;{% endif %}</td>
-          <td><a href="{{ g.rankings }}">Rankings</a> &middot; <a href="{{ g.pulse }}">Pulse</a></td>
+          <td><a href="{{ g.rankings }}">Rankings</a> &middot; <a href="{{ g.scores }}">Scores</a></td>
         </tr>
         {% endfor %}
       </tbody>
@@ -193,7 +193,7 @@ keywords: websites, state websites, county websites, city websites, federal webs
   <h2 id="where-to-go">Browse the sites</h2>
   <ul>
     <li><a href="/rankings/">Rankings</a>: every site, with filters by type and indicator.</li>
-    <li><a href="/pulse/">Pulse</a>: how the sites score and where they fail.</li>
+    <li><a href="/scores/">Scores</a>: how the sites score and where they fail.</li>
     {% for key in topics.keys %}
     <li><a href="/{{ key }}/">{{ audits[key].displayName }}</a>: what it measures and how sites score.</li>
     {% endfor %}

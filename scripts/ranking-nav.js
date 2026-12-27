@@ -8,7 +8,7 @@
 export const GROUPS = { states: 'States', counties: 'Counties', cities: 'Cities', federal: 'Federal', edu: 'Education' };
 
 // The URL below /rankings/ as segments: group (if any), then indicator (if any).
-function where(data) {
+export function where(data) {
   const parts = String(data.page && data.page.url ? data.page.url : '').split('/').filter(Boolean);
   if (parts[0] === 'rankings') parts.shift();
   const group = GROUPS[parts[0]] ? parts.shift() : '';

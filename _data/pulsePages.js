@@ -1,5 +1,5 @@
-// One entry per Pulse page: the whole list at /pulse/, then one page per
-// rankings group at /pulse/{group}/, in the homepage tab order. Each entry
+// One entry per Scores page (once called Pulse): the whole list at /scores/, then one
+// page per rankings group at /scores/{group}/, in the homepage tab order. Each entry
 // carries the group's summary (scripts/group-summary.js: counts, averages,
 // charts, top failures) plus the copy slots the template needs. Pagination
 // source for content/report/index.html. Default export only: a named export
@@ -58,7 +58,7 @@ export default async function () {
         prefix: 'Website',
         title: 'Website scores',
         seoTitle: `Website scores: ${SEO_TOPICS}`,
-        permalink: '/pulse/',
+        permalink: '/scores/',
         hub: '/rankings/',
         noun: 'sites',
         descNoun: 'websites',
@@ -78,7 +78,7 @@ export default async function () {
             prefix: copy.prefix,
             title: `${copy.prefix} scores`,
             seoTitle: `${copy.prefix} scores: ${SEO_TOPICS}`,
-            permalink: `/pulse/${g.key}/`,
+            permalink: `/scores/${g.key}/`,
             hub: g.hub,
             noun: copy.noun,
             descNoun: copy.descNoun,

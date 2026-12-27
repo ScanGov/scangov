@@ -1,0 +1,13 @@
+---
+layout: false
+pagination:
+  data: reportEditions
+  size: 1
+  alias: ed
+permalink: "/reports/{{ ed.edition }}.csv"
+eleventyExcludeFromCollections: true
+sitemap: false
+---
+{{ ed.csvColumns | join(",") }}
+{% for row in ed.csvRows %}{% for col in ed.csvColumns %}{{ row[col] | csvCell | safe }}{% if not loop.last %},{% endif %}{% endfor %}
+{% endfor %}
