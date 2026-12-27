@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of U.S. counties highlighting the 562 whose sites have a robots.txt problem">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"County websites with robots.txt problems","item":"https://scangov.org/issues/robots/counties/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/issues/robots/counties/#dataset","name":"County websites with robots.txt problems","description":"How many scanned county websites fail the robots.txt checks, by state where the group has one, with every failing site.","url":"https://scangov.org/issues/robots/counties/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["robots.txt problems","robots.txt","botability","county websites"],"variableMeasured":[{"@type":"PropertyValue","name":"robots.txt result","description":"Pass or fail"}],"measurementTechnique":"https://standards.scangov.org/guidance/botability","temporalCoverage":"2026-10-01/2026-11-08","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","spatialCoverage":"United States"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"County websites with robots.txt problems","item":"https://scangov.org/issues/robots/counties/"}]},{"@type":"ItemList","name":"County websites with robots.txt problems","itemListOrder":"https://schema.org/ItemListUnordered","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"Barbour County, AL","url":"https://scangov.org/profile/barbourcountyal-gov/overall/"},{"@type":"ListItem","position":2,"name":"Coffee County, AL","url":"https://scangov.org/profile/coffeecounty-us/overall/"},{"@type":"ListItem","position":3,"name":"Covington County, AL","url":"https://scangov.org/profile/covingtoncountyal-gov/overall/"},{"@type":"ListItem","position":4,"name":"DeKalb County, AL","url":"https://scangov.org/profile/dekalbcountyal-us/overall/"},{"@type":"ListItem","position":5,"name":"Jackson County, AL","url":"https://scangov.org/profile/jacksoncountyal-gov/overall/"},{"@type":"ListItem","position":6,"name":"Shelby County, AL","url":"https://scangov.org/profile/shelbyal-com/overall/"},{"@type":"ListItem","position":7,"name":"St. Clair County, AL","url":"https://scangov.org/profile/stclairco-com/overall/"},{"@type":"ListItem","position":8,"name":"Fairbanks North Star Borough, AK","url":"https://scangov.org/profile/fnsb-gov/overall/"},{"@type":"ListItem","position":9,"name":"Ketchikan Gateway Borough, AK","url":"https://scangov.org/profile/borough-ketchikan-ak-us/overall/"},{"@type":"ListItem","position":10,"name":"Kodiak Island Borough, AK","url":"https://scangov.org/profile/kodiakak-us/overall/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -109,9 +109,9 @@ Rankings
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
-<a class="nav-link mx-1" href="/pulse/">
+<a class="nav-link mx-1" href="/scores/">
 <svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
-Pulse
+Scores
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
@@ -150,8 +150,6 @@ Search
 <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
 <p class="small text-body-secondary font-monospace mb-0">
 <svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/">2,876</a>
-&middot;
-<svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time>
 </p>
 <div class="actions d-flex flex-wrap gap-2">
 <a href="https://scangov.com" id="rescan-action" class="btn btn-outline-primary btn-sm d-none" aria-label="Rescan" title="Rescan">
@@ -212,7 +210,7 @@ Email
 </div>
 </div>
 </div>
-<div class="pt-0 pb-4 mb-4 border-bottom">
+<div class="pt-0 pb-4">
 <div class="container">
 <div class="row">
 <div class="col-12">
@@ -251,12 +249,29 @@ Education</a>
 </div>
 <div class="container">
 <div class="row">
-<div class="col-12">
-<div class="sg-charts-large">
+<div class="col-12 col-md-10">
+<div id="post">
+<div class="d-none js-on-this-page js-on-this-page-mobile mb-4">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
+</ul>
+<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
+<h2 id="the-big-picture">The big picture</h2>
+<p>23% of county sites fail the robots.txt checks.</p>
 <p>Of the 2,400 scanned county sites we tested, 562 (23%) have a robots.txt problem.
 Another 719 (30%) have no robots.txt file at all. No check fails for that, so they count as passing here, and the map shows them in their own color.
-Among states with at least 10 tested sites, Washington has the highest share (69%). Nebraska has the lowest (3%).
-A robots.txt file tells search engines and AI agents which parts of a site they may crawl and where to find the sitemap. When a site has one, it has to follow the format and not block the whole site. A site fails if it fails any of these checks: <a href="https://standards.scangov.org/valid">Robots valid</a>and <a href="https://standards.scangov.org/allowed">Robots allowed</a>.</p>
+Among states with at least 10 tested sites, Washington has the highest share (69%). Nebraska has the lowest (3%).</p>
+<p>A robots.txt file tells search engines and AI agents which parts of a site they may crawl and where to find the sitemap. When a site has one, it has to follow the format and not block the whole site. A site fails if it fails any of these checks: <a href="https://standards.scangov.org/valid">Robots valid</a>and <a href="https://standards.scangov.org/allowed">Robots allowed</a>.</p>
+<div>
+<a href="/rankings/counties/botability/">Find out how each county site ranks for botability</a>.
+</div>
+</div>
+<div class="sg-charts-large">
 <div class="row g-3 mb-2">
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
 <div class="card card-grade-sm w-100">
@@ -264,7 +279,7 @@ A robots.txt file tells search engines and AI agents which parts of a site they 
 <div class="card-body">
 <div class="display-2">562</div>
 </div>
-<div class="card-footer text-start">County sites that have a robots.txt problem, of 2,400 tested</div>
+<div class="card-footer text-start">Of 2,400 tested</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -273,7 +288,7 @@ A robots.txt file tells search engines and AI agents which parts of a site they 
 <div class="card-body">
 <div class="display-2">23%</div>
 </div>
-<div class="card-footer text-start">Share of tested county sites that fail these checks</div>
+<div class="card-footer text-start">Of tested county sites</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -282,7 +297,7 @@ A robots.txt file tells search engines and AI agents which parts of a site they 
 <div class="card-body">
 <div class="display-2">45</div>
 </div>
-<div class="card-footer text-start">States with at least one failing county site, of 49</div>
+<div class="card-footer text-start">Of 49 states</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -291,7 +306,7 @@ A robots.txt file tells search engines and AI agents which parts of a site they 
 <div class="card-body">
 <div class="display-2">69%</div>
 </div>
-<div class="card-footer text-start"><a href="/rankings/counties/wa/botability/">Washington</a> has the highest share: 22 of 32 tested county sites</div>
+<div class="card-footer text-start"><a href="/rankings/counties/wa/botability/">Washington</a></div>
 </div>
 </div>
 </div>
@@ -4298,6 +4313,55 @@ A robots.txt file tells search engines and AI agents which parts of a site they 
 </ul>
 </section>
 <p class="small text-muted">71 scanned county sites have no result for these checks and are left out of the share.</p>
+</div>
+</div>
+<div class="col-12 col-md-2">
+<div class="d-none js-on-this-page js-on-this-page-desktop">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<script>
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  if (headings.length > 0) {
+    document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
+      headings.forEach(function (heading) {
+        const li = document.createElement('li');
+        li.className = 'mb-2 small';
+        if (heading.tagName === 'H3') {
+          li.classList.add('ms-3');
+        }
+        const a = document.createElement('a');
+        a.href = '#' + heading.id;
+        a.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a);
+        tocContainer.appendChild(li);
+      });
+    });
+    const mobileToc = document.querySelector('.js-on-this-page-mobile');
+    if (mobileToc) {
+      mobileToc.classList.remove('d-none');
+      mobileToc.classList.add('d-md-none');
+    }
+    const desktopToc = document.querySelector('.js-on-this-page-desktop');
+    if (desktopToc) {
+      desktopToc.classList.add('d-md-block');
+    }
+
+    // Highlight the link for whichever section is current as the reader scrolls.
+    const tocLinks = document.querySelectorAll('.js-on-this-page a');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
+          link.classList.add('active');
+        });
+      });
+    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+</script>
 </div>
 </div>
 </div>

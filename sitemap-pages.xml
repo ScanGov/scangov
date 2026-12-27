@@ -133,28 +133,36 @@
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
   </url>
   <url>
-    <loc>https://scangov.org/pulse/</loc>
+    <loc>https://scangov.org/scores/</loc>
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
   </url>
   <url>
-    <loc>https://scangov.org/pulse/states/</loc>
+    <loc>https://scangov.org/scores/states/</loc>
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
   </url>
   <url>
-    <loc>https://scangov.org/pulse/counties/</loc>
+    <loc>https://scangov.org/scores/counties/</loc>
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
   </url>
   <url>
-    <loc>https://scangov.org/pulse/cities/</loc>
+    <loc>https://scangov.org/scores/cities/</loc>
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
   </url>
   <url>
-    <loc>https://scangov.org/pulse/federal/</loc>
+    <loc>https://scangov.org/scores/federal/</loc>
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
   </url>
   <url>
-    <loc>https://scangov.org/pulse/edu/</loc>
+    <loc>https://scangov.org/scores/edu/</loc>
     <lastmod>2026-11-08T16:12:05.153Z</lastmod>
+  </url>
+  <url>
+    <loc>https://scangov.org/reports/2026-q4/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://scangov.org/reports/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://scangov.org/search/</loc>

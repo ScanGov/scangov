@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ScanGov logo">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"City websites that need JavaScript to show their content","item":"https://scangov.org/issues/needs-javascript/cities/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/issues/needs-javascript/cities/#dataset","name":"City websites that need JavaScript to show their content","description":"How many scanned city websites fail the Content available in document check, by state where the group has one, with every failing site.","url":"https://scangov.org/issues/needs-javascript/cities/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["Needs JavaScript to show content","Content available in document","botability","city websites"],"variableMeasured":[{"@type":"PropertyValue","name":"Content available in document result","description":"Pass or fail"}],"measurementTechnique":"https://standards.scangov.org/text-content","temporalCoverage":"2026-10-01/2026-11-05","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"City websites that need JavaScript to show their content","item":"https://scangov.org/issues/needs-javascript/cities/"}]},{"@type":"ItemList","name":"City websites that need JavaScript to show their content","itemListOrder":"https://schema.org/ItemListUnordered","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"City of Bakersfield, CA","url":"https://scangov.org/profile/bakersfieldcity-us/overall/"},{"@type":"ListItem","position":2,"name":"City of San Bernardino, CA","url":"https://scangov.org/profile/sanbernardino-gov/overall/"},{"@type":"ListItem","position":3,"name":"City of Lansing, MI","url":"https://scangov.org/profile/lansingmi-gov/overall/"},{"@type":"ListItem","position":4,"name":"City of Reno, NV","url":"https://scangov.org/profile/reno-gov/overall/"},{"@type":"ListItem","position":5,"name":"City of High Point, NC","url":"https://scangov.org/profile/highpointnc-gov/overall/"},{"@type":"ListItem","position":6,"name":"City of Conroe, TX","url":"https://scangov.org/profile/cityofconroe-org/overall/"},{"@type":"ListItem","position":7,"name":"City of Hedwig Village, TX","url":"https://scangov.org/profile/thecityofhedwigvillage-com/overall/"},{"@type":"ListItem","position":8,"name":"City of Humble, TX","url":"https://scangov.org/profile/cityofhumbletx-gov/overall/"},{"@type":"ListItem","position":9,"name":"City of Plano, TX","url":"https://scangov.org/profile/plano-gov/overall/"},{"@type":"ListItem","position":10,"name":"City of Alexandria, VA","url":"https://scangov.org/profile/alexandriava-gov/overall/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -109,9 +109,9 @@ Rankings
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
-<a class="nav-link mx-1" href="/pulse/">
+<a class="nav-link mx-1" href="/scores/">
 <svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
-Pulse
+Scores
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
@@ -150,8 +150,6 @@ Search
 <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
 <p class="small text-body-secondary font-monospace mb-0">
 <svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/">266</a>
-&middot;
-<svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time>
 </p>
 <div class="actions d-flex flex-wrap gap-2">
 <a href="https://scangov.com" id="rescan-action" class="btn btn-outline-primary btn-sm d-none" aria-label="Rescan" title="Rescan">
@@ -212,7 +210,7 @@ Email
 </div>
 </div>
 </div>
-<div class="pt-0 pb-4 mb-4 border-bottom">
+<div class="pt-0 pb-4">
 <div class="container">
 <div class="row">
 <div class="col-12">
@@ -251,12 +249,29 @@ Education</a>
 </div>
 <div class="container">
 <div class="row">
-<div class="col-12">
-<div class="sg-charts-large">
+<div class="col-12 col-md-10">
+<div id="post">
+<div class="d-none js-on-this-page js-on-this-page-mobile mb-4">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 5, 2026</li>
+</ul>
+<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
+<h2 id="the-big-picture">The big picture</h2>
+<p>5% of city sites fail the Content available in document check.</p>
 <p>Of the 212 scanned city sites we tested, 10 (5%) need JavaScript to show their main content.
 Pages built this way load slowly. The browser has to run the script before it can show anything. The companies behind the biggest AI agents also say they do not index content rendered this way. So these pages stay out of the AI knowledge base.
-Among states with at least 10 tested sites, Texas has the highest share (8%). Florida has the lowest (0%).
-This page uses the <a href="https://standards.scangov.org/text-content">Content available in document</a> check. It passes when the page&#39;s main content loads without requiring JavaScript. We ran it only on sites that looked like they use JavaScript to show content. A site with no result counts as passing.</p>
+Among states with at least 10 tested sites, Texas has the highest share (8%). Florida has the lowest (0%).</p>
+<p>This page uses the <a href="https://standards.scangov.org/text-content">Content available in document</a> check. It passes when the page&#39;s main content loads without requiring JavaScript. We ran it only on sites that looked like they use JavaScript to show content. A site with no result counts as passing.</p>
+<div>
+<a href="/rankings/cities/botability/">Find out how each city site ranks for botability</a>.
+</div>
+</div>
+<div class="sg-charts-large">
 <div class="row g-3 mb-2">
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
 <div class="card card-grade-sm w-100">
@@ -264,7 +279,7 @@ This page uses the <a href="https://standards.scangov.org/text-content">Content 
 <div class="card-body">
 <div class="display-2">10</div>
 </div>
-<div class="card-footer text-start">City sites that need JavaScript to show their main content, of 212 tested</div>
+<div class="card-footer text-start">Of 212 tested</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -273,7 +288,7 @@ This page uses the <a href="https://standards.scangov.org/text-content">Content 
 <div class="card-body">
 <div class="display-2">5%</div>
 </div>
-<div class="card-footer text-start">Share of tested city sites that fail this check</div>
+<div class="card-footer text-start">Of tested city sites</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -282,7 +297,7 @@ This page uses the <a href="https://standards.scangov.org/text-content">Content 
 <div class="card-body">
 <div class="display-2">6</div>
 </div>
-<div class="card-footer text-start">States with at least one failing city site, of 41</div>
+<div class="card-footer text-start">Of 41 states</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -291,7 +306,7 @@ This page uses the <a href="https://standards.scangov.org/text-content">Content 
 <div class="card-body">
 <div class="display-2">8%</div>
 </div>
-<div class="card-footer text-start">Texas has the highest share: 4 of 52 tested city sites</div>
+<div class="card-footer text-start">Texas</div>
 </div>
 </div>
 </div>
@@ -870,6 +885,55 @@ This page uses the <a href="https://standards.scangov.org/text-content">Content 
 <li>The <a href="https://data.scangov.org/">ScanGov data repository</a> has every site's raw results.</li>
 </ul>
 </section>
+</div>
+</div>
+<div class="col-12 col-md-2">
+<div class="d-none js-on-this-page js-on-this-page-desktop">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<script>
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  if (headings.length > 0) {
+    document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
+      headings.forEach(function (heading) {
+        const li = document.createElement('li');
+        li.className = 'mb-2 small';
+        if (heading.tagName === 'H3') {
+          li.classList.add('ms-3');
+        }
+        const a = document.createElement('a');
+        a.href = '#' + heading.id;
+        a.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a);
+        tocContainer.appendChild(li);
+      });
+    });
+    const mobileToc = document.querySelector('.js-on-this-page-mobile');
+    if (mobileToc) {
+      mobileToc.classList.remove('d-none');
+      mobileToc.classList.add('d-md-none');
+    }
+    const desktopToc = document.querySelector('.js-on-this-page-desktop');
+    if (desktopToc) {
+      desktopToc.classList.add('d-md-block');
+    }
+
+    // Highlight the link for whichever section is current as the reader scrolls.
+    const tocLinks = document.querySelectorAll('.js-on-this-page a');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
+          link.classList.add('active');
+        });
+      });
+    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+</script>
 </div>
 </div>
 </div>

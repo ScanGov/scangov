@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of U.S. counties highlighting the 1,088 whose sites have a sitemap problem">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"County websites with sitemap problems","item":"https://scangov.org/issues/sitemap/counties/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/issues/sitemap/counties/#dataset","name":"County websites with sitemap problems","description":"How many scanned county websites fail the Sitemap checks, by state where the group has one, with every failing site.","url":"https://scangov.org/issues/sitemap/counties/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["Sitemap problems","Sitemap","botability","county websites"],"variableMeasured":[{"@type":"PropertyValue","name":"Sitemap result","description":"Pass or fail"}],"measurementTechnique":"https://standards.scangov.org/guidance/botability","temporalCoverage":"2026-10-01/2026-11-08","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","spatialCoverage":"United States"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"County websites with sitemap problems","item":"https://scangov.org/issues/sitemap/counties/"}]},{"@type":"ItemList","name":"County websites with sitemap problems","itemListOrder":"https://schema.org/ItemListUnordered","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"Blount County, AL","url":"https://scangov.org/profile/blountcountyal-gov/overall/"},{"@type":"ListItem","position":2,"name":"Calhoun County, AL","url":"https://scangov.org/profile/calhouncounty-org/overall/"},{"@type":"ListItem","position":3,"name":"Chambers County, AL","url":"https://scangov.org/profile/chamberscountyal-gov/overall/"},{"@type":"ListItem","position":4,"name":"Chilton County, AL","url":"https://scangov.org/profile/chiltoncounty-org/overall/"},{"@type":"ListItem","position":5,"name":"Colbert County, AL","url":"https://scangov.org/profile/colbertcounty-org/overall/"},{"@type":"ListItem","position":6,"name":"Crenshaw County, AL","url":"https://scangov.org/profile/crenshawcountyalonline-com/overall/"},{"@type":"ListItem","position":7,"name":"DeKalb County, AL","url":"https://scangov.org/profile/dekalbcountyal-us/overall/"},{"@type":"ListItem","position":8,"name":"Hale County, AL","url":"https://scangov.org/profile/halecountyal-gov/overall/"},{"@type":"ListItem","position":9,"name":"Houston County, AL","url":"https://scangov.org/profile/houstoncountyal-gov/overall/"},{"@type":"ListItem","position":10,"name":"Lee County, AL","url":"https://scangov.org/profile/leecountyal-gov/overall/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -109,9 +109,9 @@ Rankings
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
-<a class="nav-link mx-1" href="/pulse/">
+<a class="nav-link mx-1" href="/scores/">
 <svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
-Pulse
+Scores
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
@@ -150,8 +150,6 @@ Search
 <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
 <p class="small text-body-secondary font-monospace mb-0">
 <svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/">2,876</a>
-&middot;
-<svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time>
 </p>
 <div class="actions d-flex flex-wrap gap-2">
 <a href="https://scangov.com" id="rescan-action" class="btn btn-outline-primary btn-sm d-none" aria-label="Rescan" title="Rescan">
@@ -212,7 +210,7 @@ Email
 </div>
 </div>
 </div>
-<div class="pt-0 pb-4 mb-4 border-bottom">
+<div class="pt-0 pb-4">
 <div class="container">
 <div class="row">
 <div class="col-12">
@@ -251,11 +249,28 @@ Education</a>
 </div>
 <div class="container">
 <div class="row">
-<div class="col-12">
-<div class="sg-charts-large">
+<div class="col-12 col-md-10">
+<div id="post">
+<div class="d-none js-on-this-page js-on-this-page-mobile mb-4">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
+</ul>
+<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
+<h2 id="the-big-picture">The big picture</h2>
+<p>45% of county sites fail the Sitemap checks.</p>
 <p>Of the 2,442 scanned county sites we tested, 1,088 (45%) have a sitemap problem.
-Among states with at least 10 tested sites, Texas has the highest share (78%). Arizona has the lowest (20%).
-A sitemap is an XML file that lists the pages on a site. Search engines and AI agents read it to find pages they would otherwise miss, and robots.txt is where they look for its address. A site fails if it fails any of these checks: <a href="https://standards.scangov.org/status">Sitemap status</a>, <a href="https://standards.scangov.org/xml">Sitemap XML</a>, and <a href="https://standards.scangov.org/sitemap-robots">Sitemap in robots.txt</a>.</p>
+Among states with at least 10 tested sites, Texas has the highest share (78%). Arizona has the lowest (20%).</p>
+<p>A sitemap is an XML file that lists the pages on a site. Search engines and AI agents read it to find pages they would otherwise miss, and robots.txt is where they look for its address. A site fails if it fails any of these checks: <a href="https://standards.scangov.org/status">Sitemap status</a>, <a href="https://standards.scangov.org/xml">Sitemap XML</a>, and <a href="https://standards.scangov.org/sitemap-robots">Sitemap in robots.txt</a>.</p>
+<div>
+<a href="/rankings/counties/botability/">Find out how each county site ranks for botability</a>.
+</div>
+</div>
+<div class="sg-charts-large">
 <div class="row g-3 mb-2">
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
 <div class="card card-grade-sm w-100">
@@ -263,7 +278,7 @@ A sitemap is an XML file that lists the pages on a site. Search engines and AI a
 <div class="card-body">
 <div class="display-2">1,088</div>
 </div>
-<div class="card-footer text-start">County sites that have a sitemap problem, of 2,442 tested</div>
+<div class="card-footer text-start">Of 2,442 tested</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -272,7 +287,7 @@ A sitemap is an XML file that lists the pages on a site. Search engines and AI a
 <div class="card-body">
 <div class="display-2">45%</div>
 </div>
-<div class="card-footer text-start">Share of tested county sites that fail these checks</div>
+<div class="card-footer text-start">Of tested county sites</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -281,7 +296,7 @@ A sitemap is an XML file that lists the pages on a site. Search engines and AI a
 <div class="card-body">
 <div class="display-2">48</div>
 </div>
-<div class="card-footer text-start">States with at least one failing county site, of 49</div>
+<div class="card-footer text-start">Of 49 states</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -290,7 +305,7 @@ A sitemap is an XML file that lists the pages on a site. Search engines and AI a
 <div class="card-body">
 <div class="display-2">78%</div>
 </div>
-<div class="card-footer text-start"><a href="/rankings/counties/tx/botability/">Texas</a> has the highest share: 186 of 237 tested county sites</div>
+<div class="card-footer text-start"><a href="/rankings/counties/tx/botability/">Texas</a></div>
 </div>
 </div>
 </div>
@@ -7452,6 +7467,55 @@ A sitemap is an XML file that lists the pages on a site. Search engines and AI a
 </ul>
 </section>
 <p class="small text-muted">29 scanned county sites have no result for these checks and are left out of the share.</p>
+</div>
+</div>
+<div class="col-12 col-md-2">
+<div class="d-none js-on-this-page js-on-this-page-desktop">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<script>
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  if (headings.length > 0) {
+    document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
+      headings.forEach(function (heading) {
+        const li = document.createElement('li');
+        li.className = 'mb-2 small';
+        if (heading.tagName === 'H3') {
+          li.classList.add('ms-3');
+        }
+        const a = document.createElement('a');
+        a.href = '#' + heading.id;
+        a.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a);
+        tocContainer.appendChild(li);
+      });
+    });
+    const mobileToc = document.querySelector('.js-on-this-page-mobile');
+    if (mobileToc) {
+      mobileToc.classList.remove('d-none');
+      mobileToc.classList.add('d-md-none');
+    }
+    const desktopToc = document.querySelector('.js-on-this-page-desktop');
+    if (desktopToc) {
+      desktopToc.classList.add('d-md-block');
+    }
+
+    // Highlight the link for whichever section is current as the reader scrolls.
+    const tocLinks = document.querySelectorAll('.js-on-this-page a');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
+          link.classList.add('active');
+        });
+      });
+    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+</script>
 </div>
 </div>
 </div>

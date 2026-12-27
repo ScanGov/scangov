@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of U.S. states shaded by the average digital experience score of their county websites">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Rankings","item":"https://scangov.org/rankings/"},{"@type":"ListItem","position":3,"name":"County website readability rankings","item":"https://scangov.org/rankings/counties/readability/23/"}]},{"@type":"Dataset","name":"Project ScanGov County website readability rankings","description":"Project ScanGov readability rankings for county websites, with the most common failures and a page for every state.","url":"https://scangov.org/rankings/counties/readability/23/","dateModified":"2026-11-08T16:12:05.153Z","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"includedInDataCatalog":{"@type":"DataCatalog","name":"ScanGov Data","url":"https://data.scangov.org/"},"isPartOf":{"@type":"Dataset","@id":"https://data.scangov.org/datasets/homepage-audits/","name":"ScanGov homepage audits","description":"Accessibility, botability, security, usability, and readability scan results for the homepage of every site on the ScanGov list, published as open data by ScanGov.","url":"https://data.scangov.org/datasets/homepage-audits/"}},{"@type":"ItemList","name":"County website readability rankings","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"aroostook.me.us","url":"https://scangov.org/profile/aroostook-me-us/overall/"},{"@type":"ListItem","position":2,"name":"cravencountync.gov","url":"https://scangov.org/profile/cravencountync-gov/overall/"},{"@type":"ListItem","position":3,"name":"countyofcolusaca.gov","url":"https://scangov.org/profile/countyofcolusaca-gov/overall/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/rankings/counties/readability/23/#dataset","name":"County website readability rankings","description":"Project ScanGov readability rankings for county websites, with the most common failures and a page for every state.","url":"https://scangov.org/rankings/counties/readability/23/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["website rankings","county sites","readability","website readability"],"variableMeasured":[{"@type":"PropertyValue","name":"Rank"},{"@type":"PropertyValue","name":"Readability score"},{"@type":"PropertyValue","name":"Readability grade"}],"measurementTechnique":"https://standards.scangov.org/readability/","temporalCoverage":"2026-10-01/2026-11-08","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","spatialCoverage":"United States","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://scangov.org/data/rankings/counties.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://scangov.org/data/rankings/counties.json"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Rankings","item":"https://scangov.org/rankings/"},{"@type":"ListItem","position":3,"name":"Counties","item":"https://scangov.org/rankings/counties/"},{"@type":"ListItem","position":4,"name":"Readability","item":"https://scangov.org/rankings/counties/readability/23/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -108,9 +108,9 @@ Rankings
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
-<a class="nav-link mx-1" href="/pulse/">
+<a class="nav-link mx-1" href="/scores/">
 <svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
-Pulse
+Scores
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
@@ -150,8 +150,6 @@ Search
 <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
 <p class="small text-body-secondary font-monospace mb-0">
 <svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/#counties">2,876</a>
-&middot;
-<svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time>
 </p>
 <div class="dropdown">
 <button type="button" id="data-download-menu" class="btn btn-outline-primary btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download" title="Download">
@@ -289,6 +287,11 @@ Education</a>
 <div class="row">
 <div id="home">
 <div class="container">
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
+</ul>
+<p>County sites score 62 on average for readability, a D. <a href="/readability/counties/">County website readability scores</a> has the charts and the most common failures.</p>
 <div class="row">
 <div class="col-12">
 <div class="table-responsive">

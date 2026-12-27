@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ScanGov logo">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"Websites that are hard to read","item":"https://scangov.org/issues/reading-level/all/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/issues/reading-level/all/#dataset","name":"Websites that are hard to read","description":"How many scanned websites fail the Reading level check, by state where the group has one, with every failing site.","url":"https://scangov.org/issues/reading-level/all/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["Hard to read","Reading level","readability","websites"],"variableMeasured":[{"@type":"PropertyValue","name":"Reading level result","description":"Pass or fail"}],"measurementTechnique":"https://standards.scangov.org/reading-level","temporalCoverage":"2026-10-01/2026-11-08","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"Websites that are hard to read","item":"https://scangov.org/issues/reading-level/all/"}]},{"@type":"ItemList","name":"Websites that are hard to read","itemListOrder":"https://schema.org/ItemListUnordered","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"A T Still University of Health Sciences","url":"https://scangov.org/profile/atsu-edu/overall/"},{"@type":"ListItem","position":2,"name":"Academy for Five Element Acupuncture","url":"https://scangov.org/profile/acupuncturist-edu/overall/"},{"@type":"ListItem","position":3,"name":"Acupuncture and Integrative Medicine College-Berkeley","url":"https://scangov.org/profile/aimc-edu/overall/"},{"@type":"ListItem","position":4,"name":"Adelphi University","url":"https://scangov.org/profile/adelphi-edu/overall/"},{"@type":"ListItem","position":5,"name":"Adler University","url":"https://scangov.org/profile/adler-edu/overall/"},{"@type":"ListItem","position":6,"name":"Adrian College","url":"https://scangov.org/profile/adrian-edu/overall/"},{"@type":"ListItem","position":7,"name":"Agape College of Business and Science","url":"https://scangov.org/profile/acbscollege-org/overall/"},{"@type":"ListItem","position":8,"name":"Agora University","url":"https://scangov.org/profile/agora-edu/overall/"},{"@type":"ListItem","position":9,"name":"Air Force Institute of Technology-Graduate School of Engineering & Management","url":"https://scangov.org/profile/afit-edu/overall/"},{"@type":"ListItem","position":10,"name":"Alabama State University","url":"https://scangov.org/profile/alasu-edu/overall/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -109,9 +109,9 @@ Rankings
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
-<a class="nav-link mx-1" href="/pulse/">
+<a class="nav-link mx-1" href="/scores/">
 <svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
-Pulse
+Scores
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
@@ -150,8 +150,6 @@ Search
 <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
 <p class="small text-body-secondary font-monospace mb-0">
 <svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/">7,046</a>
-&middot;
-<svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time>
 </p>
 <div class="actions d-flex flex-wrap gap-2">
 <a href="https://scangov.com" id="rescan-action" class="btn btn-outline-primary btn-sm d-none" aria-label="Rescan" title="Rescan">
@@ -212,7 +210,7 @@ Email
 </div>
 </div>
 </div>
-<div class="pt-0 pb-4 mb-4 border-bottom">
+<div class="pt-0 pb-4">
 <div class="container">
 <div class="row">
 <div class="col-12">
@@ -251,12 +249,30 @@ Education</a>
 </div>
 <div class="container">
 <div class="row">
-<div class="col-12">
-<div class="sg-charts-large">
+<div class="col-12 col-md-10">
+<div id="post">
+<div class="d-none js-on-this-page js-on-this-page-mobile mb-4">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
+</ul>
+<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
+<h2 id="the-big-picture">The big picture</h2>
+<p>42% of sites fail the Reading level check.</p>
 <p>Of the 5,667 scanned sites we tested, 2,395 (42%) read above an 8th grade level.
 Hard text slows people down. Some give up before they find what they need. We score the text on each homepage with the Automated Readability Index (ARI). It estimates the U.S. school grade a reader needs.
 Another 360 had too little text on the homepage to score. They get no pass or fail.
-This page uses the <a href="https://standards.scangov.org/reading-level">Reading level</a> check. It passes when the homepage text reads at or below an 8th grade level. That means an ARI score of 8.5 or lower. We need at least 100 words to score a page.</p>
+</p>
+<p>This page uses the <a href="https://standards.scangov.org/reading-level">Reading level</a> check. It passes when the homepage text reads at or below an 8th grade level. That means an ARI score of 8.5 or lower. We need at least 100 words to score a page.</p>
+<div>
+<a href="/rankings/readability/">Find out how each site ranks for readability</a>.
+</div>
+</div>
+<div class="sg-charts-large">
 <div class="row g-3 mb-2">
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
 <div class="card card-grade-sm w-100">
@@ -264,7 +280,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">2,395</div>
 </div>
-<div class="card-footer text-start">Sites that read above an 8th grade level, of 5,667 tested</div>
+<div class="card-footer text-start">Of 5,667 tested</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -273,7 +289,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">42%</div>
 </div>
-<div class="card-footer text-start">Share of tested sites that fail this check</div>
+<div class="card-footer text-start">Of tested sites</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -282,7 +298,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">3,272</div>
 </div>
-<div class="card-footer text-start">Tested sites that pass this check</div>
+<div class="card-footer text-start">Pass this check</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -291,7 +307,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">6,097</div>
 </div>
-<div class="card-footer text-start">Sites scanned, of 7,046</div>
+<div class="card-footer text-start">Of 7,046 sites</div>
 </div>
 </div>
 </div>
@@ -17111,6 +17127,55 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 </section>
 <p class="small text-muted">360 scanned sites had too little text on the homepage to score. They are left out of the share.</p>
 <p class="small text-muted">70 scanned sites have no result for this check and are left out of the share.</p>
+</div>
+</div>
+<div class="col-12 col-md-2">
+<div class="d-none js-on-this-page js-on-this-page-desktop">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<script>
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  if (headings.length > 0) {
+    document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
+      headings.forEach(function (heading) {
+        const li = document.createElement('li');
+        li.className = 'mb-2 small';
+        if (heading.tagName === 'H3') {
+          li.classList.add('ms-3');
+        }
+        const a = document.createElement('a');
+        a.href = '#' + heading.id;
+        a.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a);
+        tocContainer.appendChild(li);
+      });
+    });
+    const mobileToc = document.querySelector('.js-on-this-page-mobile');
+    if (mobileToc) {
+      mobileToc.classList.remove('d-none');
+      mobileToc.classList.add('d-md-none');
+    }
+    const desktopToc = document.querySelector('.js-on-this-page-desktop');
+    if (desktopToc) {
+      desktopToc.classList.add('d-md-block');
+    }
+
+    // Highlight the link for whichever section is current as the reader scrolls.
+    const tocLinks = document.querySelectorAll('.js-on-this-page a');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
+          link.classList.add('active');
+        });
+      });
+    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+</script>
 </div>
 </div>
 </div>

@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of U.S. counties highlighting the 884 whose sites read above an 8th grade level">
 <meta property="article:modified_time" content="2026-11-08T16:12:05.153Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"County websites that are hard to read","item":"https://scangov.org/issues/reading-level/counties/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","@id":"https://scangov.org/issues/reading-level/counties/#dataset","name":"County websites that are hard to read","description":"How many scanned county websites fail the Reading level check, by state where the group has one, with every failing site.","url":"https://scangov.org/issues/reading-level/counties/","creator":{"@type":"Organization","name":"ScanGov","url":"https://scangov.com"},"keywords":["Hard to read","Reading level","readability","county websites"],"variableMeasured":[{"@type":"PropertyValue","name":"Reading level result","description":"Pass or fail"}],"measurementTechnique":"https://standards.scangov.org/reading-level","temporalCoverage":"2026-10-01/2026-11-08","dateModified":"2026-11-08","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","spatialCoverage":"United States"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project ScanGov","item":"https://scangov.org/"},{"@type":"ListItem","position":2,"name":"Issues","item":"https://scangov.org/issues/"},{"@type":"ListItem","position":3,"name":"County websites that are hard to read","item":"https://scangov.org/issues/reading-level/counties/"}]},{"@type":"ItemList","name":"County websites that are hard to read","itemListOrder":"https://schema.org/ItemListUnordered","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"Butler County, AL","url":"https://scangov.org/profile/butlercogov-com/overall/"},{"@type":"ListItem","position":2,"name":"Calhoun County, AL","url":"https://scangov.org/profile/calhouncounty-org/overall/"},{"@type":"ListItem","position":3,"name":"Colbert County, AL","url":"https://scangov.org/profile/colbertcounty-org/overall/"},{"@type":"ListItem","position":4,"name":"Covington County, AL","url":"https://scangov.org/profile/covingtoncountyal-gov/overall/"},{"@type":"ListItem","position":5,"name":"Cullman County, AL","url":"https://scangov.org/profile/co-cullman-al-us/overall/"},{"@type":"ListItem","position":6,"name":"Dale County, AL","url":"https://scangov.org/profile/dalecountyal-org/overall/"},{"@type":"ListItem","position":7,"name":"Lawrence County, AL","url":"https://scangov.org/profile/lawrencecountyal-org/overall/"},{"@type":"ListItem","position":8,"name":"Lee County, AL","url":"https://scangov.org/profile/leecountyal-gov/overall/"},{"@type":"ListItem","position":9,"name":"Macon County, AL","url":"https://scangov.org/profile/maconalabama-com/overall/"},{"@type":"ListItem","position":10,"name":"Mobile County, AL","url":"https://scangov.org/profile/mobilecountyal-gov/overall/"}]}]}</script>
 <link rel="icon" href="/assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon/apple-touch-icon.png">
@@ -109,9 +109,9 @@ Rankings
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
-<a class="nav-link mx-1" href="/pulse/">
+<a class="nav-link mx-1" href="/scores/">
 <svg class="fa-solid fa-wave-square me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
-Pulse
+Scores
 </a>
 </li>
 <li class="nav-item me-3 me-lg-0 small">
@@ -150,8 +150,6 @@ Search
 <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
 <p class="small text-body-secondary font-monospace mb-0">
 <svg class="fa-solid fa-window-maximize" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-window-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-window-maximize"></use></svg> Sites: <a href="/sites/">2,876</a>
-&middot;
-<svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time>
 </p>
 <div class="actions d-flex flex-wrap gap-2">
 <a href="https://scangov.com" id="rescan-action" class="btn btn-outline-primary btn-sm d-none" aria-label="Rescan" title="Rescan">
@@ -212,7 +210,7 @@ Email
 </div>
 </div>
 </div>
-<div class="pt-0 pb-4 mb-4 border-bottom">
+<div class="pt-0 pb-4">
 <div class="container">
 <div class="row">
 <div class="col-12">
@@ -251,13 +249,30 @@ Education</a>
 </div>
 <div class="container">
 <div class="row">
-<div class="col-12">
-<div class="sg-charts-large">
+<div class="col-12 col-md-10">
+<div id="post">
+<div class="d-none js-on-this-page js-on-this-page-mobile mb-4">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<ul class="small list-unstyled text-body-secondary font-monospace">
+<li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
+<li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
+</ul>
+<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
+<h2 id="the-big-picture">The big picture</h2>
+<p>38% of county sites fail the Reading level check.</p>
 <p>Of the 2,306 scanned county sites we tested, 884 (38%) read above an 8th grade level.
 Hard text slows people down. Some give up before they find what they need. We score the text on each homepage with the Automated Readability Index (ARI). It estimates the U.S. school grade a reader needs.
 Another 145 had too little text on the homepage to score. They get no pass or fail, and the map shows them in their own color.
-Among states with at least 10 tested sites, New Hampshire has the highest share (60%). Nebraska has the lowest (15%).
-This page uses the <a href="https://standards.scangov.org/reading-level">Reading level</a> check. It passes when the homepage text reads at or below an 8th grade level. That means an ARI score of 8.5 or lower. We need at least 100 words to score a page.</p>
+Among states with at least 10 tested sites, New Hampshire has the highest share (60%). Nebraska has the lowest (15%).</p>
+<p>This page uses the <a href="https://standards.scangov.org/reading-level">Reading level</a> check. It passes when the homepage text reads at or below an 8th grade level. That means an ARI score of 8.5 or lower. We need at least 100 words to score a page.</p>
+<div>
+<a href="/rankings/counties/readability/">Find out how each county site ranks for readability</a>.
+</div>
+</div>
+<div class="sg-charts-large">
 <div class="row g-3 mb-2">
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
 <div class="card card-grade-sm w-100">
@@ -265,7 +280,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">884</div>
 </div>
-<div class="card-footer text-start">County sites that read above an 8th grade level, of 2,306 tested</div>
+<div class="card-footer text-start">Of 2,306 tested</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -274,7 +289,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">38%</div>
 </div>
-<div class="card-footer text-start">Share of tested county sites that fail this check</div>
+<div class="card-footer text-start">Of tested county sites</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -283,7 +298,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">47</div>
 </div>
-<div class="card-footer text-start">States with at least one failing county site, of 49</div>
+<div class="card-footer text-start">Of 49 states</div>
 </div>
 </div>
 <div class="col-6 col-lg-3 d-flex align-items-stretch">
@@ -292,7 +307,7 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 <div class="card-body">
 <div class="display-2">60%</div>
 </div>
-<div class="card-footer text-start"><a href="/rankings/counties/nh/readability/">New Hampshire</a> has the highest share: 6 of 10 tested county sites</div>
+<div class="card-footer text-start"><a href="/rankings/counties/nh/readability/">New Hampshire</a></div>
 </div>
 </div>
 </div>
@@ -8000,6 +8015,55 @@ This page uses the <a href="https://standards.scangov.org/reading-level">Reading
 </section>
 <p class="small text-muted">145 scanned county sites had too little text on the homepage to score. They are left out of the share.</p>
 <p class="small text-muted">20 scanned county sites have no result for this check and are left out of the share.</p>
+</div>
+</div>
+<div class="col-12 col-md-2">
+<div class="d-none js-on-this-page js-on-this-page-desktop">
+<p class="border-bottom pb-3">On this page</p>
+<ul class="nav flex-column">
+</ul>
+</div>
+<script>
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  if (headings.length > 0) {
+    document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
+      headings.forEach(function (heading) {
+        const li = document.createElement('li');
+        li.className = 'mb-2 small';
+        if (heading.tagName === 'H3') {
+          li.classList.add('ms-3');
+        }
+        const a = document.createElement('a');
+        a.href = '#' + heading.id;
+        a.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a);
+        tocContainer.appendChild(li);
+      });
+    });
+    const mobileToc = document.querySelector('.js-on-this-page-mobile');
+    if (mobileToc) {
+      mobileToc.classList.remove('d-none');
+      mobileToc.classList.add('d-md-none');
+    }
+    const desktopToc = document.querySelector('.js-on-this-page-desktop');
+    if (desktopToc) {
+      desktopToc.classList.add('d-md-block');
+    }
+
+    // Highlight the link for whichever section is current as the reader scrolls.
+    const tocLinks = document.querySelectorAll('.js-on-this-page a');
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
+          link.classList.add('active');
+        });
+      });
+    }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+    headings.forEach(function (heading) { observer.observe(heading); });
+  }
+</script>
 </div>
 </div>
 </div>
