@@ -12,6 +12,7 @@ import { appendChangelog } from './changelog.js';
 import { normalizeAuditData } from './normalize-audit-data.js';
 import { default as domainData } from '../_data/domains.js';
 import { ciAnnotate } from './ci-annotate.js';
+import { saveDataFiles, DATA_FILES, SAVED_DIR } from './getdata.js';
 
 export const DATA_FILE = './public/data/myscangov_homepage_audits.json';
 
@@ -22,6 +23,7 @@ export const PREPARED_FILES = [
   'public/data/search.csv',
   'scripts/data/lastscan.json',
   'scripts/data/myscangov_changes.json',
+  ...DATA_FILES.map((file) => SAVED_DIR + file),
 ];
 
 // The homepages payload carries no timestamp of its own, so the last-scan
@@ -36,6 +38,9 @@ export function writeUpdatedTime() {
 }
 
 export async function prepareData({ serve = false } = {}) {
+  // status.json, profilelinks.json and audits.json, downloaded once for every build job.
+  if (!serve) await saveDataFiles();
+
   // In serve mode reuse the cached data file when there is one.
   if (!serve || !fs.existsSync(DATA_FILE)) {
     const auditData = await fetchAuditorData();

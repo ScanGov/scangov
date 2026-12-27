@@ -9,6 +9,7 @@ public/data/*
 extra-ca-certs.pem
 scripts/data/scan_*.json
 scripts/data/baseline_domains.json
+scripts/data/remote/
 
 # Claude Code local/generated content
 .claude/
