@@ -3,7 +3,7 @@
   copy carrying `score`, `partial`, `nationalRank`), `specificAttribute` ("" or
   a topic key), and optionally:
     stateContext  per-state county page (adds the U.S. rank line)
-    groupContext  education group page (same U.S. rank line, among education sites)
+    groupContext  education group page (an Education rank line, among education sites)
     compactTable  replaces the per-check status icons (about 64 per row) with
                   one grade badge per indicator, or one pass meter on topic
                   pages; state pages are always compact
@@ -19,7 +19,7 @@
         <a href="/profile/{{d.urlkey | slugify }}/{% if specificAttribute %}details/?attr={{ specificAttribute }}{% else %}overall/{% endif %}">{{ d.urlkey }}</a>
     <br>
     {% set orgHref = d.name | orgUrl %}{% if orgHref %}<a class="small text-muted" href="{{ orgHref }}">{{ d.name }}</a>{% else %}<span class="small text-muted">{{ d.name }}</span>{% endif %}
-    {% if (stateContext or groupContext) and d.nationalRank %}<span class="small text-muted d-block">U.S. rank {{ d.nationalRank }}</span>{% endif %}
+    {% if (stateContext or groupContext) and d.nationalRank %}<span class="small text-muted d-block">{% if stateContext %}U.S. rank{% else %}Education rank{% endif %} {{ d.nationalRank }}</span>{% endif %}
   </td>
 {% set hideStatusColumn = not (stateContext or compactTable) or (compactTable and not stateContext and not groupContext and not specificAttribute) %}
 {% if not hideStatusColumn %}

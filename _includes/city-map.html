@@ -11,14 +11,14 @@
 {% set mapId = "city-map" %}
 <figure class="sg-chart sg-chart--map" id="{{ mapId }}" aria-labelledby="{{ mapId }}-title">
   <figcaption>
-    {% set mh = mapHeadingLevel if mapHeadingLevel else 2 %}<h{{ mh }} class="sg-chart-title" id="{{ mapId }}-title">City sites by {{ topicName }} grade</h{{ mh }}>
+    {% set mh = mapHeadingLevel if mapHeadingLevel else 2 %}<h{{ mh }} class="sg-chart-title" id="{{ mapId }}-title">City sites on a map, by {{ topicName }} grade</h{{ mh }}>
     <p class="sg-chart-sub" id="{{ mapId }}-sub">One dot per city site, colored by its {{ topicName }} grade. Select a dot to open that site's report. The table lists every site.</p>
   </figcaption>
-  <svg class="sg-map sg-map--dots" viewBox="{{ cityMap.viewBox }}" role="img" aria-labelledby="{{ mapId }}-title {{ mapId }}-sub" focusable="false">
+  <svg class="sg-map sg-map--dots" viewBox="{{ cityMap.viewBox }}" role="group" aria-labelledby="{{ mapId }}-title {{ mapId }}-sub" focusable="false">
     {% for abbr, d in cityMap.outlines %}<path class="sg-map-state" d="{{ d }}"/>{% endfor %}
     {% for c in cityMap.points %}
       {% set cScore = c.scores[topic] %}
-      <a href="/profile/{{ c.urlkey | slugify }}/overall/" tabindex="-1"><circle class="sg-map-dot" cx="{{ c.x }}" cy="{{ c.y }}" r="4.5" style="fill: var(--bs-{{ cScore | colorVar }})"><title>{{ c.name }}: {% if cScore >= 0 %}grade {{ cScore | gradify }}, {{ topicName }} score {{ cScore }}{% else %}not scanned, so not graded{% if c.status %} (status {{ c.status }}){% endif %}{% endif %}</title></circle></a>
+      <a href="/profile/{{ c.urlkey | slugify }}/overall/" tabindex="-1" aria-hidden="true"><circle class="sg-map-dot" cx="{{ c.x }}" cy="{{ c.y }}" r="4.5" style="fill: var(--bs-{{ cScore | colorVar }})"><title>{{ c.name }}: {% if cScore >= 0 %}grade {{ cScore | gradify }}, {{ topicName }} score {{ cScore }}{% else %}not scanned, so not graded{% if c.status %} (status {{ c.status }}){% endif %}{% endif %}</title></circle></a>
     {% endfor %}
   </svg>
   <ul class="sg-legend">

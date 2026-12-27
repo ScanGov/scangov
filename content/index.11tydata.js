@@ -6,12 +6,12 @@ const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 export default {
   eleventyComputed: {
     // The <title> and og:title (header.html); the h1 keeps `title`.
-    seoTitle: () => 'Digital experience monitor: how U.S. websites score',
+    seoTitle: () => 'Digital experience monitor: how websites score',
     description: (data) => {
       const s = data.siteSummary;
       if (!s) return data.description;
       const avg = s.averages && Number.isFinite(s.averages.overall) ? ` The average overall score is ${Math.round(s.averages.overall)} out of 100.` : '';
-      return `${s.count.toLocaleString('en-US')} U.S. websites scanned for ${data.topics.sentence}.${avg}`;
+      return `${s.count.toLocaleString('en-US')} websites on Project ScanGov scanned for ${data.topics.sentence}.${avg}`;
     },
     // One JSON-LD graph: who runs the site, site search, and the top five of each
     // rankings group as lists, matching the tables on the page.

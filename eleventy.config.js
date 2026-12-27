@@ -23,7 +23,7 @@ import { renderChart } from './scripts/charts/render.js';
 import { domainScoresSpec, pieFromGradeBar, groupsPieSpec, orgGradesPieSpec, orgScoresSpec, orgFailuresSpec, statusTypesPieSpec, statusCodesBarsSpec, statusByGroupSpec, statusCodeFocusSpec } from './scripts/charts/specs.js';
 import { humanizeLabel } from './scripts/charts/format.js';
 import { ordinal } from './scripts/counties.js';
-import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence } from './scripts/narrative.js';
+import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure } from './scripts/narrative.js';
 import { readdirSync, statSync } from 'fs';
 import orgsData from './_data/orgs.js';
 
@@ -157,7 +157,31 @@ export default async function(eleventyConfig) {
     eleventyConfig.addFilter('groupsSentence', (groups, topic) => groupsSentence(groups, topic))
     eleventyConfig.addFilter('indicatorPatternSentence', (groups, auditsData) => indicatorPatternSentence(groups, auditsData))
     eleventyConfig.addFilter('topFailureSentence', (summary, topic, topicName) => topFailureSentence(summary, topic, topicName))
+    eleventyConfig.addFilter('scoreSummary', (summary, options) => scoreSummary(summary, options))
+    eleventyConfig.addFilter('topFailure', (summary, topic) => topFailure(summary, topic))
 
+    // "People with ..." -> "people with ...", but "AI tools ..." stays: only a word whose
+    // second letter is lowercase is lowered, so acronyms keep their case.
+    eleventyConfig.addFilter('lowerFirst', (text) => {
+        const t = String(text || '')
+        return t.length > 1 && t[1] === t[1].toLowerCase() ? t[0].toLowerCase() + t.slice(1) : t
+    })
+    // "November 8, 2026" and "2026-11-08", for the dateline on report pages.
+    eleventyConfig.addFilter('longDate', (time) => (Number.isFinite(Number(time)) && time ? new Date(Number(time)).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'long', day: 'numeric' }) : ''))
+    // "October 14 to 23, 2026", "October 14 to November 3, 2026", or both dates in full
+    // when the years differ.
+    eleventyConfig.addFilter('dateRange', (from, to) => {
+        const opts = { timeZone: 'America/Los_Angeles' }
+        const part = (ms, o) => new Date(Number(ms)).toLocaleDateString('en-US', { ...opts, ...o })
+        if (!from || !to) return ''
+        const [fy, ty] = [part(from, { year: 'numeric' }), part(to, { year: 'numeric' })]
+        const [fm, tm] = [part(from, { month: 'long' }), part(to, { month: 'long' })]
+        const [fd, td] = [part(from, { day: 'numeric' }), part(to, { day: 'numeric' })]
+        if (fy !== ty) return `${fm} ${fd}, ${fy} to ${tm} ${td}, ${ty}`
+        if (fm === tm) return fd === td ? `${fm} ${fd}, ${fy}` : `${fm} ${fd} to ${td}, ${fy}`
+        return `${fm} ${fd} to ${tm} ${td}, ${ty}`
+    })
+    eleventyConfig.addFilter('isoDay', (time) => (Number.isFinite(Number(time)) && time ? new Date(Number(time)).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }) : ''))
     eleventyConfig.addFilter('standardFormatDate', (time) => {
         return new Date(time).toLocaleDateString('en-US', {
             timeZone: 'America/Los_Angeles',

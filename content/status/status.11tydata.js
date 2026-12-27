@@ -68,7 +68,6 @@ export default {
             description: `Every HTTP status code the scanner found, with its type and the number of sites out of ${fmt(s.total)}.`,
             url: `${site.url}/status/`,
             creator: { '@type': 'Organization', name: site.org, url: site['org-url'] },
-            spatialCoverage: 'United States',
             dateModified: data.updatedTime && data.updatedTime.iso,
             isAccessibleForFree: true,
             license: 'https://creativecommons.org/licenses/by/4.0/',

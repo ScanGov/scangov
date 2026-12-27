@@ -318,7 +318,7 @@ export const ISSUES = [
 //   titleNoun   "County websites", for page titles
 //   noun        "county sites", for counts
 //   oneSite     "county site", the singular
-//   descNoun    "U.S. county websites", for meta descriptions
+//   descNoun    "county websites", for meta descriptions
 //   hubLabel    "County", the prefix of the rankings link ("" for all sites)
 // Features: hasCountyMap (the national county map), hasStatePages (the hub
 // has a page per state, so state names link), byState (record names carry a
@@ -330,12 +330,12 @@ export function buildGroups({ cities, states, edu }) {
     const isEdu = inSet(edu);
     const isFederal = d => !isCounty(d) && !isCity(d) && !isState(d) && !isEdu(d);
     return [
-        { key: 'all', label: 'All', titleNoun: 'Websites', noun: 'sites', oneSite: 'site', descNoun: 'U.S. websites', hubLabel: '', hub: '/rankings/', filter: () => true },
-        { key: 'cities', label: 'Cities', titleNoun: 'City websites', noun: 'city sites', oneSite: 'city site', descNoun: 'U.S. city websites', hubLabel: 'City', hub: '/rankings/cities/', filter: isCity, byState: true },
-        { key: 'counties', label: 'Counties', titleNoun: 'County websites', noun: 'county sites', oneSite: 'county site', descNoun: 'U.S. county websites', hubLabel: 'County', hub: '/rankings/counties/', filter: isCounty, hasCountyMap: true, hasStatePages: true, byState: true },
-        { key: 'states', label: 'States', titleNoun: 'State websites', noun: 'state sites', oneSite: 'state site', descNoun: 'U.S. state websites', hubLabel: 'State', hub: '/rankings/states/', filter: isState },
-        { key: 'federal', label: 'Federal', titleNoun: 'Federal websites', noun: 'federal sites', oneSite: 'federal site', descNoun: 'U.S. federal websites', hubLabel: 'Federal', hub: '/rankings/federal/', filter: isFederal },
-        { key: 'edu', label: 'Education', titleNoun: 'Education websites', noun: 'education sites', oneSite: 'education site', descNoun: 'U.S. public college and university websites', hubLabel: 'Education', hub: '/rankings/edu/', filter: isEdu },
+        { key: 'all', label: 'All', titleNoun: 'Websites', noun: 'sites', oneSite: 'site', descNoun: 'websites', hubLabel: '', hub: '/rankings/', filter: () => true },
+        { key: 'cities', label: 'Cities', titleNoun: 'City websites', noun: 'city sites', oneSite: 'city site', descNoun: 'city websites', hubLabel: 'City', hub: '/rankings/cities/', filter: isCity, byState: true },
+        { key: 'counties', label: 'Counties', titleNoun: 'County websites', noun: 'county sites', oneSite: 'county site', descNoun: 'county websites', hubLabel: 'County', hub: '/rankings/counties/', filter: isCounty, hasCountyMap: true, hasStatePages: true, byState: true },
+        { key: 'states', label: 'States', titleNoun: 'State websites', noun: 'state sites', oneSite: 'state site', descNoun: 'state websites', hubLabel: 'State', hub: '/rankings/states/', filter: isState },
+        { key: 'federal', label: 'Federal', titleNoun: 'Federal websites', noun: 'federal sites', oneSite: 'federal site', descNoun: 'federal websites', hubLabel: 'Federal', hub: '/rankings/federal/', filter: isFederal },
+        { key: 'edu', label: 'Education', titleNoun: 'Education websites', noun: 'education sites', oneSite: 'education site', descNoun: 'public college and university websites', hubLabel: 'Education', hub: '/rankings/edu/', filter: isEdu },
     ];
 }
 

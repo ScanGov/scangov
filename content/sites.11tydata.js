@@ -4,11 +4,11 @@ const fmt = (n) => Number(n).toLocaleString('en-US');
 
 export default {
   eleventyComputed: {
-    seoTitle: (data) => (data.sitesPage ? `Sites: ${fmt(data.sitesPage.total)} U.S. websites we scan` : data.seoTitle),
+    seoTitle: (data) => (data.sitesPage ? `Sites: ${fmt(data.sitesPage.total)} websites we scan` : data.seoTitle),
     description: (data) => {
       const p = data.sitesPage;
       if (!p || !data.topics) return data.description;
-      return `${fmt(p.total)} U.S. state, county, city, federal, and public college and university websites, scanned for ${data.topics.sentence}. ${fmt(p.scored)} have a grade.`;
+      return `${fmt(p.total)} state, county, city, federal, and public college and university websites, scanned for ${data.topics.sentence}. ${fmt(p.scored)} have a grade.`;
     },
     schema: (data) => {
       const p = data.sitesPage;
@@ -20,11 +20,10 @@ export default {
           {
             '@type': 'Dataset',
             name: 'Websites scanned by Project ScanGov',
-            description: `Every website on Project ScanGov's list: ${fmt(p.total)} U.S. websites in five groups, with each site's scan results and grades.`,
+            description: `Every website on Project ScanGov's list: ${fmt(p.total)} websites in five groups, with each site's scan results and grades.`,
             url: `${site.url}/sites/`,
             creator: { '@type': 'Organization', name: site.org, url: site['org-url'] },
-            spatialCoverage: 'United States',
-            keywords: ['U.S. websites', 'state websites', 'county websites', 'city websites', 'federal websites', 'college websites'],
+            keywords: ['websites', 'state websites', 'county websites', 'city websites', 'federal websites', 'college websites'],
             dateModified: data.updatedTime && data.updatedTime.iso,
             isAccessibleForFree: true,
             license: 'https://creativecommons.org/licenses/by/4.0/',

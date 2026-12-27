@@ -74,7 +74,7 @@
             <span><strong class="d-block">{{ d.title if d.title else d.name }}</strong><span class="small">{{ d.urlkey }}</span></span>
           </div>
           <div class="card-body">
-            <p class="small text-muted mb-1">#{{ d.rankingPosition }} in {{ grp.shortName }}{% if d.nationalRank %} &middot; U.S. education rank {{ d.nationalRank }}{% endif %}</p>
+            <p class="small text-muted mb-1">#{{ d.rankingPosition }} in {{ grp.shortName }}{% if d.nationalRank %} &middot; Education rank {{ d.nationalRank }}{% endif %}</p>
             <h3><a href="/profile/{{ d.urlkey | slugify }}/overall/">{{ d.name }}</a></h3>
             <p><span class="badge text-bg-{{ d.score | colorify }}">{{ d.score | gradify }}</span> {{ d.score }} {{ topicName }}</p>
             <ul class="list-inline small mb-0">

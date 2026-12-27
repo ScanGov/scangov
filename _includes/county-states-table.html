@@ -35,5 +35,9 @@
 {% set missingStates = [] %}
 {% for code, info in stateNames %}{% set found = false %}{% for s in countyStates %}{% if s.code == code %}{% set found = true %}{% endif %}{% endfor %}{% if not found and code != "DC" %}{% set missingStates = (missingStates.push(info.name), missingStates) %}{% endif %}{% endfor %}
 {% if missingStates.length %}
-<p class="small text-muted">No county sites on our list yet for {{ missingStates | join(", ") }}. Connecticut and Rhode Island have no county governments; Connecticut's planning regions stand in for its counties.</p>
+<p class="small text-muted">{{ missingStates.length }} states have no county sites on our list yet. Connecticut and Rhode Island have no county governments. Connecticut's planning regions stand in for its counties.</p>
+<details class="small mb-3">
+  <summary>States with no county sites yet</summary>
+  <p>{{ missingStates | join(", ") }}.</p>
+</details>
 {% endif %}

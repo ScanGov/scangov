@@ -6,7 +6,8 @@
   or a topic key), topicName.
 
   Accessibility: the map is a supplementary view of the county table on the
-  same page. County links are out of the tab order (tabindex="-1") so
+  same page. County links are out of the tab order (tabindex="-1") and hidden from
+  screen readers (aria-hidden; the svg is a labeled group, since an image role may not hold links) so
   keyboard users are not walked through hundreds of stops; the table is the
   keyboard path. Pointer users get a tooltip per county and click-through to
   the site's report. Grade colors reuse the site's status tokens through the
@@ -19,7 +20,7 @@
     {% set mh = mapHeadingLevel if mapHeadingLevel else 2 %}<h{{ mh }} class="sg-chart-title" id="{{ mapId }}-title">{{ st.name }} counties by {{ topicName }} grade</h{{ mh }}>
     <p class="sg-chart-sub" id="{{ mapId }}-sub">Each county with a site on our list is colored by that site's grade. Select a county to open its report. The table lists every site.</p>
   </figcaption>
-  <svg class="sg-map" viewBox="{{ st.map.viewBox }}" role="img" aria-labelledby="{{ mapId }}-title {{ mapId }}-sub" focusable="false">
+  <svg class="sg-map" viewBox="{{ st.map.viewBox }}" role="group" aria-labelledby="{{ mapId }}-title {{ mapId }}-sub" focusable="false">
     {% if st.map.hasPartial %}
     <defs>
       <pattern id="{{ mapId }}-hatch" class="sg-map-hatch" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3"/></pattern>
@@ -27,10 +28,10 @@
     {% endif %}
     {% for c in st.map.counties %}
       {% if c.urlkey and c.partial %}
-        <a href="/profile/{{ c.urlkey | slugify }}/overall/" tabindex="-1"><path class="sg-map-county sg-map-county--partial" d="{{ c.d }}" style="fill: url(#{{ mapId }}-hatch)"><title>{{ c.name }}: not scanned, the site responded without page content</title></path></a>
+        <a href="/profile/{{ c.urlkey | slugify }}/overall/" tabindex="-1" aria-hidden="true"><path class="sg-map-county sg-map-county--partial" d="{{ c.d }}" style="fill: url(#{{ mapId }}-hatch)"><title>{{ c.name }}: not scanned, the site responded without page content</title></path></a>
       {% elif c.urlkey %}
         {% set cScore = c.scores[topic] %}
-        <a href="/profile/{{ c.urlkey | slugify }}/overall/" tabindex="-1"><path class="sg-map-county" d="{{ c.d }}" style="fill: var(--bs-{{ cScore | colorVar }})"><title>{{ c.name }}: {% if cScore >= 0 %}grade {{ cScore | gradify }}, {{ topicName }} score {{ cScore }}{% else %}not scanned, so not graded{% if c.status %} (status {{ c.status }}){% endif %}{% endif %}</title></path></a>
+        <a href="/profile/{{ c.urlkey | slugify }}/overall/" tabindex="-1" aria-hidden="true"><path class="sg-map-county" d="{{ c.d }}" style="fill: var(--bs-{{ cScore | colorVar }})"><title>{{ c.name }}: {% if cScore >= 0 %}grade {{ cScore | gradify }}, {{ topicName }} score {{ cScore }}{% else %}not scanned, so not graded{% if c.status %} (status {{ c.status }}){% endif %}{% endif %}</title></path></a>
       {% else %}
         <path class="sg-map-county sg-map-county--none" d="{{ c.d }}">{% if c.name %}<title>{{ c.name }}: not scanned</title>{% endif %}</path>
       {% endif %}
