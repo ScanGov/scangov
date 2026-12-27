@@ -63,6 +63,7 @@ jobs:
             public/data/search.csv
             scripts/data/lastscan.json
             scripts/data/myscangov_changes.json
+            scripts/data/remote/
 
   build:
     needs: prepare
@@ -131,7 +132,7 @@ jobs:
           done
           cp -R prepared-data/. .
           rm -rf prepared-data
-          ls -l public/data/myscangov_homepage_audits.json public/data/search.csv scripts/data/lastscan.json scripts/data/myscangov_changes.json
+          ls -l public/data/myscangov_homepage_audits.json public/data/search.csv scripts/data/lastscan.json scripts/data/myscangov_changes.json scripts/data/remote/status.json scripts/data/remote/profilelinks.json scripts/data/remote/standards/audits.json
 
       - name: Build ${{ matrix.name }}
         # Node heap for the build is set in .npmrc (node-options); npm overrides NODE_OPTIONS.

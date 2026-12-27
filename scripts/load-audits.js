@@ -17,7 +17,7 @@
 // exports, which breaks pagination over that data.
 
 import * as fs from 'fs';
-import { getData } from './getdata.js';
+import { getData, DATA_REPO } from './getdata.js';
 
 export const AUDITS_URL = 'https://github.com/ScanGov/data/raw/refs/heads/main/standards/audits.json';
 const AUDITS_LOCAL = '../data/standards/audits.json';
@@ -42,7 +42,7 @@ export async function loadAudits() {
         // getData retries a dropped connection; one failed fetch on a runner
         // should not build a site with no topics.
         cached = await getData(AUDITS_URL);
-        console.log(`load-audits: got ${AUDITS_URL}`);
+        console.log(`load-audits: loaded ${AUDITS_URL.replace(DATA_REPO, "")}`);
         return cached;
     } catch (e) {
         console.warn(`load-audits: audits.json unavailable (${e.message})`);
