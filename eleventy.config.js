@@ -26,9 +26,12 @@ import { ordinal } from './scripts/counties.js';
 import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure, countNoun, singularNoun } from './scripts/narrative.js';
 import { readdirSync, statSync } from 'fs';
 import orgsData from './_data/orgs.js';
+import plainLanguage from './_config/plain-language.js'
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
+    // {% abbr %} and {% term %} shortcodes (WCAG 3.1.3, 3.1.4)
+    eleventyConfig.addPlugin(plainLanguage)
     eleventyConfig.addFilter('sitemapSection', (url) => sitemapSectionFor(url));
     // Same cached audits.json as the `audits` global and the data files
     // (scripts/load-audits.js): local file on the dev server or with

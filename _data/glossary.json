@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "alt-text",
+    "term": "alt text",
+    "match": ["alt text", "alternative text"],
+    "definition": "A short description of an image, written in the page code. Screen readers read it out, and it shows when the image does not load."
+  },
+  {
+    "slug": "botability",
+    "term": "botability",
+    "match": ["botability"],
+    "definition": "How easily search engines and AI tools can find, read and understand a website."
+  },
+  {
+    "slug": "canonical-url",
+    "term": "canonical URL",
+    "match": ["canonical URL", "canonical link", "canonical tag"],
+    "definition": "The main address of a page. It tells search engines which address to list when the same page can be reached in more than one way."
+  },
+  {
+    "slug": "color-contrast",
+    "term": "color contrast",
+    "match": ["color contrast", "contrast ratio"],
+    "definition": "How different the text color is from the background color. Text with too little contrast is hard to read."
+  },
+  {
+    "slug": "core-web-vitals",
+    "term": "Core Web Vitals",
+    "match": ["Core Web Vitals"],
+    "definition": "Three measures from Google of how fast a page loads, how quickly it responds, and how much it jumps around while it loads."
+  },
+  {
+    "slug": "crawler",
+    "term": "crawler",
+    "match": ["crawler", "crawlers", "web crawler"],
+    "definition": "A program that visits web pages on its own to read and save them. Search engines and AI tools use crawlers. Also called a bot."
+  },
+  {
+    "slug": "favicon",
+    "term": "favicon",
+    "match": ["favicon", "favicons"],
+    "definition": "The small icon that shows next to a page's name in a browser tab or bookmark."
+  },
+  {
+    "slug": "focus-indicator",
+    "term": "focus indicator",
+    "match": ["focus indicator", "focus ring", "focus outline"],
+    "definition": "The outline that shows which link, button or field is selected when someone moves through a page with the keyboard."
+  },
+  {
+    "slug": "indicator",
+    "term": "indicator",
+    "match": ["indicator", "indicators"],
+    "definition": "One thing ScanGov checks on a website, like whether it uses HTTPS or has a sitemap. Indicators are grouped into topics, such as accessibility and security."
+  },
+  {
+    "slug": "landmark",
+    "term": "landmark",
+    "match": ["landmark", "landmarks"],
+    "definition": "A labeled part of a page, like the header, navigation, main content or footer. Screen reader users jump between landmarks to find what they need."
+  },
+  {
+    "slug": "meta-description",
+    "term": "meta description",
+    "match": ["meta description", "meta descriptions"],
+    "definition": "A one- or two-sentence summary of a page, written in the page code. Search engines often show it under the page's name in results."
+  },
+  {
+    "slug": "open-graph",
+    "term": "Open Graph",
+    "match": ["Open Graph"],
+    "definition": "Tags in the page code that set the title, description and image shown when someone shares the page on social media or in a chat app."
+  },
+  {
+    "slug": "reading-level",
+    "term": "reading level",
+    "match": ["reading level", "reading grade level"],
+    "definition": "The U.S. school grade a reader needs to understand a text easily. ScanGov measures it with the Automated Readability Index (ARI)."
+  },
+  {
+    "slug": "robots-txt",
+    "term": "robots.txt",
+    "match": ["robots.txt"],
+    "definition": "A file at the top of a website that tells crawlers which pages they may and may not visit."
+  },
+  {
+    "slug": "screen-reader",
+    "term": "screen reader",
+    "match": ["screen reader", "screen readers"],
+    "definition": "Software that reads the screen out loud or shows it in braille. Many people who are blind or have low vision use one."
+  },
+  {
+    "slug": "security-headers",
+    "term": "security headers",
+    "match": ["security headers", "security header"],
+    "definition": "Settings a web server sends with each page that tell browsers how to protect visitors, for example to always use a secure connection."
+  },
+  {
+    "slug": "sitemap",
+    "term": "sitemap",
+    "match": ["sitemap", "sitemaps", "sitemap.xml"],
+    "definition": "A file that lists a website's pages so search engines can find them all."
+  },
+  {
+    "slug": "structured-data",
+    "term": "structured data",
+    "match": ["structured data", "schema markup"],
+    "definition": "Labels in the page code that describe what the page is about, like an event's date or an office's address, so search engines can understand it."
+  },
+  {
+    "slug": "uptime",
+    "term": "uptime",
+    "match": ["uptime"],
+    "definition": "How much of the time a website is up and working."
+  }
+]

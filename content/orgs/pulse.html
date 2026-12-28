@@ -35,7 +35,7 @@ eleventyComputed:
 
   <div class="border-bottom pb-4 mb-4">
     <h2>Grades</h2>
-    <p>Average scores across all domains for each indicator.</p>
+    <p>Average scores across all domains for each {% term "indicator" %}.</p>
     {% set scoresChart = org.domains | orgScores(topics.keys, topics.names, org.name | slugify, 3) %}
     {% if scoresChart %}{% chart scoresChart %}{% endif %}
     <div class="alert alert-info small mt-2" role="note">

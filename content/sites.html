@@ -171,7 +171,7 @@ keywords: websites, state websites, county websites, city websites, federal webs
     <li>{{ g.label }}: <a href="/data/rankings/{{ g.key }}.csv" download>CSV</a> or <a href="/data/rankings/{{ g.key }}.json" download>JSON</a></li>
     {% endfor %}
   </ul>
-  <p>Each row is one site. The columns are rank, site, organization, scanned, the overall score and grade, a score and grade for each indicator ({{ topics.names | join(", ") | lower }}), and a link to the site's report.</p>
+  <p>Each row is one site. The columns are rank, site, organization, scanned, the overall score and grade, a score and grade for each {% term "indicator" %} ({{ topics.names | join(", ") | lower }}), and a link to the site's report.</p>
   <p>To cite the data, follow the citation instructions on the <a href="https://data.scangov.org/datasets/homepage-audits/">Homepage Audits dataset</a> page of the ScanGov data site.</p>
 </section>
 

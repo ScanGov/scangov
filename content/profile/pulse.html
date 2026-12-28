@@ -29,7 +29,7 @@ eleventyComputed:
   {# Static charts from the build, like the Pulse pages: no chart script to load. #}
   <div class="border-bottom pb-4 mb-4">
     <h2>Grades</h2>
-    <p>Scores for each indicator.</p>
+    <p>Scores for each {% term "indicator" %}.</p>
     {% set scoresSpec = domain | domainScoresSpec(topics.keys, topics.names) | withHeading(3) %}
     {% if scoresSpec %}
     {% chart scoresSpec %}
