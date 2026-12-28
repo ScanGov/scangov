@@ -156,6 +156,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
+                    {% include "breadcrumb-default.html" %}
                     <h1 class="display-6" id="jumbotron-title">
                         <span id="site">{{ title }}</span>
                     </h1>
@@ -197,6 +198,7 @@
     </div>
     {% endif %}
     {% elif layout == "docs" %}
+    {% include "breadcrumb-default.html" %}
     {% if title %}
     <h1 class="display-6">{{ title }}</h1>
     {% endif %}
@@ -206,12 +208,14 @@
     {% else %}
     {# The row at the top of the page, full width like the domain pages' breadcrumb row: the
        breadcrumb on the left, last scan and Share on the right. #}
-    {% set hasHeaderRow = breadcrumbParent or breadcrumbCurrent or (showLastUpdated and not profile) %}
+    {# Same test as breadcrumb-default.html: every page but home and 404 has a breadcrumb. #}
+    {% set hasBreadcrumb = page.url != "/" and page.url != "/404.html" and not hideBreadcrumb and (breadcrumbCurrent or title or breadcrumbParent) %}
+    {% set hasHeaderRow = hasBreadcrumb or (showLastUpdated and not profile) %}
     {% if hasHeaderRow %}
     <div class="container-fluid">
         <div class="row">
             <div class="col-12 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                {% if breadcrumbParent or breadcrumbCurrent %}
+                {% if hasBreadcrumb %}
                 {% set breadcrumbFlush = true %}
                 {% include "breadcrumb-default.html" %}
                 {% endif %}
