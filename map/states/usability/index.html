@@ -55,6 +55,7 @@
 <a class="visually-hidden-focusable skip-link" href="#main-content">
 Skip to main content
 </a>
+<header>
 <nav class="d-none d-md-block" aria-label="ScanGov sites">
 <div class="d-flex justify-content-end border-bottom pt-1 pb-0">
 <ul class="nav nav-tabs topnav small mb-0">
@@ -135,12 +136,19 @@ Search
 </div>
 </div>
 </nav>
+</header>
 <main id="main-content">
 <div>
 <div class="pt-5 pb-4 mb-4 border-bottom">
 <div class="container-fluid">
 <div class="row">
 <div class="col-12">
+<nav aria-label="Breadcrumb" class="breadcrumb-default mb-3">
+<ol class="breadcrumb small font-monospace">
+<li class="breadcrumb-item"><a href="/">Home</a></li>
+<li class="breadcrumb-item active" aria-current="page">States Map</li>
+</ol>
+</nav>
 <h1 class="display-6" id="jumbotron-title">
 <span id="site">States Map</span>
 </h1>
@@ -168,25 +176,25 @@ Copy link
 </button>
 </li>
 <li class="small">
-<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F" class="dropdown-item" rel="nofollow" target="_blank">
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F" class="dropdown-item" rel="nofollow">
 <svg class="fa-brands fa-linkedin-in" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-linkedin-in" xlink:href="/assets/fa-sprite.svg#fab-fa-linkedin-in"></use></svg>
 LinkedIn
 </a>
 </li>
 <li class="small">
-<a href="https://bsky.app/intent/compose?text=States%20Map%20https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F" class="dropdown-item" rel="nofollow" target="_blank">
+<a href="https://bsky.app/intent/compose?text=States%20Map%20https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F" class="dropdown-item" rel="nofollow">
 <svg class="fa-brands fa-bluesky" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-bluesky" xlink:href="/assets/fa-sprite.svg#fab-fa-bluesky"></use></svg>
 Bluesky
 </a>
 </li>
 <li class="small">
-<a href="https://mastodon.social/share?text=States%20Map%20https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F" class="dropdown-item" rel="nofollow" target="_blank">
+<a href="https://mastodon.social/share?text=States%20Map%20https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F" class="dropdown-item" rel="nofollow">
 <svg class="fa-brands fa-mastodon" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-mastodon" xlink:href="/assets/fa-sprite.svg#fab-fa-mastodon"></use></svg>
 Mastodon
 </a>
 </li>
 <li class="small">
-<a href="https://x.com/intent/tweet?text=States%20Map&url=https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F&via=ScanGov" class="dropdown-item" rel="nofollow" target="_blank">
+<a href="https://x.com/intent/tweet?text=States%20Map&url=https%3A%2F%2Fscangov.org%2Fmap%2Fstates%2Fusability%2F&via=ScanGov" class="dropdown-item" rel="nofollow">
 <svg class="fa-brands fa-x-twitter" aria-hidden="true"><use href="/assets/fa-sprite.svg#fab-fa-x-twitter" xlink:href="/assets/fa-sprite.svg#fab-fa-x-twitter"></use></svg>
 X
 </a>
@@ -816,7 +824,7 @@ margin-bottom: 0;
 <div class="container-fluid py-4 mt-4 border-top">
 <div class="row">
 <div class="col-12 text-center">
-<p class="small">Built with <svg class="fa-solid fa-heart" aria-label="Heart" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-heart" xlink:href="/assets/fa-sprite.svg#fas-fa-heart"></use></svg> by
+<p class="small">Built with <svg class="fa-solid fa-heart" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-heart" xlink:href="/assets/fa-sprite.svg#fas-fa-heart"></use></svg><span class="visually-hidden">love</span> by
 <a href="https://scangov.com" rel="noopener noreferrer">ScanGov</a></p>
 </div>
 </div>
