@@ -13,8 +13,11 @@ import { normalizeAuditData } from './normalize-audit-data.js';
 import { default as domainData } from '../_data/domains.js';
 import { ciAnnotate } from './ci-annotate.js';
 import { saveDataFiles, DATA_FILES, SAVED_DIR } from './getdata.js';
+import { evaluateDistribution } from './distribution-guard.js';
+import { loadAudits } from './load-audits.js';
 
 export const DATA_FILE = './public/data/myscangov_homepage_audits.json';
+export const ATTRIBUTE_RATES_FILE = './scripts/data/attribute-rates.json';
 
 // Files a build job needs from this step (paths relative to the repo root).
 export const PREPARED_FILES = [
@@ -66,6 +69,32 @@ export async function prepareData({ serve = false } = {}) {
   const domainDataFilled = domainData();
   const olddata = JSON.parse(fs.readFileSync('./scripts/data/lastscan.json'));
   await appendChangelog(domainDataFilled, olddata);
+
+  // Attribute distribution & recent-cohort drift guard (Plan 12 Part A + Layer 3).
+  // Warns on run summaries rather than failing the deploy.
+  if (!serve) {
+    try {
+      let auditsDefinition = fs.existsSync('../data/standards/audits.json')
+        ? JSON.parse(fs.readFileSync('../data/standards/audits.json', 'utf8'))
+        : await loadAudits();
+      if (auditsDefinition && Object.keys(auditsDefinition).length === 0) auditsDefinition = null;
+      let previousSnapshot = null;
+      if (fs.existsSync(ATTRIBUTE_RATES_FILE)) {
+        try { previousSnapshot = JSON.parse(fs.readFileSync(ATTRIBUTE_RATES_FILE, 'utf8')); } catch { /* ignore */ }
+      }
+      const distReport = evaluateDistribution(domainDataFilled, { auditsDefinition, previousSnapshot });
+      fs.writeFileSync(ATTRIBUTE_RATES_FILE, JSON.stringify(distReport.snapshot, null, 2) + '\n', 'utf8');
+      if (distReport.findings.length > 0) {
+        ciAnnotate(
+          'warning',
+          `Attribute distribution guard flagged ${distReport.findings.length} item(s)`,
+          distReport.findings.map((f) => `[${f.kind}] ${f.message}`)
+        );
+      }
+    } catch (guardErr) {
+      console.warn(`prepare-data: distribution guard skipped (${guardErr.message})`);
+    }
+  }
 
   // domain,agency are the original two columns; score,status are appended so the
   // search page can render grades without a second fetch. Agency stays quoted (3k+
