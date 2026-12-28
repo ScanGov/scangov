@@ -21,13 +21,13 @@ const COLORS = {
     background: '#ffffff',
     issue: '#1c5cab',
     // .sg-map-issue--severe: the page's most severe stage (--bs-danger).
-    severe: '#e41d3d',
+    severe: '#a8102a',
     // Passing counties share the unlisted fill (see _includes/issue-county-map.html).
     pass: '#ececee',
     // .sg-map-county--marked: a passing site the page flags anyway, series-1 at 40% on white.
     marked: '#a4bedd',
     // .sg-map-county--skipped: looked at but not scored, --bs-warning at 45% on white.
-    skipped: '#fdeaae',
+    skipped: '#b9ab90',
     unscanned: '#6c757d',
     unlisted: '#ececee',
     stroke: '#ffffff',
