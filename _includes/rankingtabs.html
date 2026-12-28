@@ -8,7 +8,7 @@
 {% else %}
 {% set directory = "" %}
 {% endif %}
-{# Group pills shared with the homepage, Pulse, and the issue pages. #}
+{# Group pills shared with the homepage, Scores, and the issue pages. #}
 {% set pillsBase = "/rankings/" %}
 {% set pillsAllSegment = "" %}
 {% set pillsSuffix = (specificAttribute + "/") if specificAttribute else "" %}
@@ -39,8 +39,5 @@
     {% include "filter-pill.html" %}
     {% endfor %}
 </ul>
-{% if stateContext and st %}
-<p class="small text-muted mt-2 mb-0">Showing {{ st.name }} county sites. <a href="/rankings/counties/{{ specificAttribute }}{% if specificAttribute %}/{% endif %}">All U.S. county sites</a></p>
-{% elif groupContext and grp %}
-<p class="small text-muted mt-2 mb-0">Showing {{ grp.scopeNoun }}. <a href="/rankings/edu/{{ specificAttribute }}{% if specificAttribute %}/{% endif %}">All education sites</a></p>
-{% endif %}
+{# No "Showing ..." line under the pills: the breadcrumb names the state or group, as on
+   the other report pages, and "Rankings and issues" links to every state or group. #}

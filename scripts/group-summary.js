@@ -109,22 +109,27 @@ export function summarize(scored, attrIndex) {
 
 // Chart specs for a group hub: distribution curve, grade split, and the
 // most-failed checks per indicator. `groupText` names the population in
-// subtitles, e.g. "scanned U.S. county sites"; `groupTitle` names it
-// in titles, e.g. "U.S. county". An empty `groupTitle` (the whole list, which
+// subtitles, e.g. "scanned county sites"; `groupTitle` names it
+// in titles, e.g. "county". An empty `groupTitle` (the whole list, which
 // is not a group) drops that slot: "How overall scores are distributed",
 // "All sites by overall grade", "Most common usability failures".
 const numberFormat = new Intl.NumberFormat('en-US');
 const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-// Subtitle for a failures chart. Bars link the issue page listing the sites
-// failing that check (scripts/issues.js issueHrefFor) when one exists, else
-// the standard, and the subtitle says which.
-export function failuresSubtitle(respondingText, failures) {
+// Subtitle and caveat for a failures chart. The subtitle says what the bars
+// show; the caveat, under the bars, says how to read them. Bars link the issue
+// page listing the sites failing that check (scripts/issues.js issueHrefFor)
+// when one exists, else the standard, and the caveat says which.
+export function failuresSubtitle(respondingText) {
+    return `Share of the ${respondingText} that fail each check.`;
+}
+
+export function failuresCaveat(failures) {
     const anyIssue = (failures || []).some(f => f.issueUrl);
     const links = anyIssue
-        ? 'Each check links to the sites failing it, or to its standard when we have no list yet.'
+        ? 'Each check links to the sites that fail it, or to its standard.'
         : 'Each check links to its standard and how to fix it.';
-    return `Share of the ${respondingText} failing each check. A site can fail more than one check. ${links}`;
+    return `A site can fail more than one check. ${links}`;
 }
 
 // Adds `issueUrl` (or null) to every entry in summary.topFailures, from an
@@ -146,14 +151,14 @@ export function buildGroupCharts(summary, scored, audits, { idBase, groupTitle, 
         charts.area[topic] = areaSpec({
             id: `${idBase}-area-${topic}`,
             title: groupTitle ? `How ${groupTitle} ${label} scores are distributed` : `How ${label} scores are distributed`,
-            subtitle: `Smoothed distribution of the ${respondingText}, score 0 to 100. Height shows how many sites score near each value.`,
+            subtitle: `How the ${respondingText} score, from 0 to 100.`,
             points, bins: summary.histogram[topic],
             markers: [{ label: 'Average', value: summary.averages[topic] }],
         });
         charts.grades[topic] = gradeDistributionSpec({
             id: `${idBase}-grades-${topic}`,
             title: groupTitle ? capitalize(`${groupTitle} sites by ${label} grade`) : `All sites by ${label} grade`,
-            subtitle: `Share of the ${respondingText} in each grade band`,
+            subtitle: `Share of the ${respondingText} in each grade.`,
             groups: [{ key: idBase, label: `All ${groupText.replace(/^scanned /, '')}`, distribution: summary.gradeDistribution[topic], total: summary.scoredCount }],
         });
     }
@@ -162,7 +167,8 @@ export function buildGroupCharts(summary, scored, audits, { idBase, groupTitle, 
         charts.failures[topic] = topFailuresSpec({
             id: `${idBase}-fails-${topic}`,
             title: groupTitle ? `Most common ${label} failures among ${groupTitle} sites` : `Most common ${label} failures`,
-            subtitle: failuresSubtitle(respondingText, summary.topFailures[topic]),
+            subtitle: failuresSubtitle(respondingText),
+            caveat: failuresCaveat(summary.topFailures[topic]),
             headingLevel: failuresHeadingLevel,
             failures: summary.topFailures[topic],
             respondingCount: summary.scoredCount,

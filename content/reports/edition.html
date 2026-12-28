@@ -1,0 +1,110 @@
+---
+layout: layouts/page
+pagination:
+  data: reportEditions
+  size: 1
+  alias: ed
+  addAllPagesToCollections: true
+permalink: "{{ ed.url }}"
+noBorder: true
+showActions: true
+toc: true
+hideResultsPublished: true
+---
+{#
+  One quarterly "State of government websites" edition per snapshot file
+  (_data/reportEditions.js, from data/reports/{year}-q{n}.json). Every number,
+  chart and sentence comes from the snapshot, never from the live scan data, so
+  the page does not change after it is published; the live numbers are on
+  /scores/. The body is the shared report body, with the generated intro as
+  "The big picture", the groups compared, and the downloads.
+#}
+{% set s = ed.summary %}
+
+{% set noteBody %}
+<p>These are the results we published on {{ ed.resultsPublishedMs | longDate }}, kept as they were.</p>
+{% endset %}
+
+{% set compareHtml %}
+<section aria-labelledby="groups-compared" class="mt-5">
+  <h2 id="groups-compared">Groups compared</h2>
+  <p>Each group's scanned sites, by average overall score.</p>
+  {% chart ed.groupsChart %}
+  {% chart ed.groupsGrades %}
+  {# Focusable and named, so a keyboard can scroll the table when it is wider than the screen. #}
+  <div class="table-responsive" tabindex="0" role="region" aria-labelledby="groups-table-caption">
+    <table class="table">
+      <caption id="groups-table-caption">Groups in {{ ed.quarterName }}, by average overall score</caption>
+      <thead>
+        <tr>
+          <th scope="col">Group</th>
+          <th scope="col" class="text-end">Sites</th>
+          <th scope="col" class="text-end">Scanned</th>
+          <th scope="col" class="text-end">Average</th>
+          <th scope="col" class="text-center">Grade</th>
+          <th scope="col" class="text-end">Earning an A</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for g in ed.groups %}
+        <tr>
+          <th scope="row">{{ g.label }}</th>
+          <td class="text-end">{{ g.count | numberFormat }}</td>
+          <td class="text-end">{{ g.scoredCount | numberFormat }}</td>
+          <td class="text-end">{{ g.average }}</td>
+          <td class="text-center"><span class="badge text-bg-{{ g.average | colorify }}">{{ g.grade }}</span></td>
+          <td class="text-end">{{ g.aShare }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endset %}
+
+{% set tableHtml %}
+<section aria-labelledby="download-the-data" class="mt-5">
+  <h2 id="download-the-data">Download the data</h2>
+  <p>The figures on this page, for every group and indicator.</p>
+  <ul>
+    <li><a href="/reports/{{ ed.edition }}.csv" download>{{ ed.title }} (CSV)</a>: one row per group and indicator, with the average and the number of sites in each grade</li>
+    <li><a href="/reports/{{ ed.edition }}.json" download>{{ ed.title }} (JSON)</a>: everything on this page, including the most common failures and the highest and lowest scoring sites</li>
+  </ul>
+  <p>{% if ed.previous %}Earlier edition: <a href="{{ ed.previous.url }}">{{ ed.previous.title }}</a>. {% endif %}<a href="/reports/">All quarterly reports</a>.</p>
+</section>
+{% endset %}
+
+{% set aboutHtml %}
+<section aria-labelledby="what-we-scanned" class="mt-5">
+  <h2 id="what-we-scanned">What we scanned</h2>
+  <p>We scanned the homepage of every site on our list. That was {{ s.count | numberFormat }} sites in {{ ed.groups.length }} groups. Each scan checked the <a href="https://standards.scangov.org/">ScanGov standards</a> for {{ ed.indicatorSentence }}.</p>
+</section>
+{% endset %}
+
+{% set report = {
+  s: s,
+  topic: "overall",
+  topicName: "overall score",
+  noun: ed.noun,
+  isAll: true,
+  key: "",
+  summaryNote: { lead: ed.intro | join(" ") },
+  summaryNoteBody: noteBody,
+  dateline: { edition: ed.quarterName, publishedMs: ed.publishedMs },
+  rankingsCta: { href: "/scores/", label: "See the latest scores" },
+  avgLabel: "Average overall score",
+  groupsCard: true,
+  groupCount: ed.groups.length,
+  failTopics: ed.indicatorKeys,
+  failIntro: "These are the checks sites failed most often, by indicator.",
+  linksGroup: "",
+  linksRankingsBase: "/rankings/",
+  top: ed.top,
+  bottom: ed.bottom,
+  topCaption: "Highest overall scores in " + ed.quarterName,
+  bottomCaption: "Lowest overall scores in " + ed.quarterName,
+  noRankings: true,
+  scope: ed.scope,
+  slots: { compare: compareHtml, table: tableHtml, about: aboutHtml }
+} %}
+{% include "report-body.html" %}

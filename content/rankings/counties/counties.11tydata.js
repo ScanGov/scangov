@@ -8,8 +8,10 @@
 // characters before header.html appends the site name.
 
 import { rankingCrumbs } from '../../../scripts/ranking-nav.js';
-import { rankingsSchema, visibleCrumbs, toJsonLd } from '../../../scripts/profile-summary.js';
-import { pageMember, pageTitle, pageDescriptionHtml } from '../../../scripts/topic-rankings.js';
+import { reportSchema } from '../../../scripts/report-schema.js';
+import { rankingsPageSchema } from '../../../scripts/ranking-report.js';
+import { pageMember, pageTitle } from '../../../scripts/topic-rankings.js';
+import { countNoun } from '../../../scripts/narrative.js';
 import { topicSentence } from '../../../scripts/topics.js';
 
 const crumbs = [
@@ -25,23 +27,40 @@ function topicName(data) {
   return data.item ? data.item.topicInfo.displayName.toLowerCase() : null;
 }
 
+// The h1, like the other report pages: "Alaska county website scores",
+// "Alaska county website accessibility scores".
+function heading(st, topic) {
+  return `${st.name} county website ${topic ? `${topic} ` : ''}scores`;
+}
+
+// The scanned rows for the page's view, best first.
+function scoredRows(data) {
+  const st = stateOf(data);
+  const rows = data.item ? st.byTopic[data.item.topic] : st.counties;
+  return (rows || []).filter(d => Number.isFinite(d.score));
+}
+
 export default {
   eleventyComputed: {
     title: (data) => {
       const st = stateOf(data);
       if (!st) return pageTitle(data);
-      const topic = topicName(data);
-      return topic
-        ? `${st.name} county websites: ${topic} rankings`
-        : `${st.name} county websites ranked by digital experience`;
+      return heading(st, topicName(data));
+    },
+    // The browser title adds how many sites the page ranks.
+    seoTitle: (data) => {
+      const st = stateOf(data);
+      if (!st) return data.seoTitle;
+      const n = st.scoredCount;
+      return `${heading(st, topicName(data))}: how ${n.toLocaleString('en-US')} ${n === 1 ? 'site ranks' : 'sites rank'}`;
     },
     description: (data) => {
       const st = stateOf(data);
       if (!st) return data.description;
       const topic = topicName(data);
       return topic
-        ? `${topic[0].toUpperCase()}${topic.slice(1)} scores, grades, and the most common failures for ${st.count} ${st.name} county websites, from ScanGov homepage scans.`
-        : `Rankings, grades, and the most common failures for ${st.count} ${st.name} county websites across ${topicSentence(data.audits)}.`;
+        ? `${topic[0].toUpperCase()}${topic.slice(1)} scores, grades, and the most common failures for ${countNoun(st.count, `${st.name} county websites`)}, from ScanGov homepage scans.`
+        : `Rankings, grades, and the most common failures for ${countNoun(st.count, `${st.name} county websites`)} across ${topicSentence(data.audits)}.`;
     },
     breadcrumbParent: (data) => {
       const st = stateOf(data);
@@ -68,29 +87,43 @@ export default {
       if (data.st) return data.st.counties;
       return pageMember(data);
     },
-    // Same Dataset + ItemList JSON-LD as ../rankings.11tydata.js. Declared
-    // here too because the state pages' `member` and `title` are themselves
-    // computed above, and the parent's computed runs before they exist. State
-    // pages also get the nested breadcrumb they show (Rankings > Counties >
-    // state > topic) in place of the default Home > Rankings > title.
+    // State pages: the report structured data (scripts/report-schema.js), like Pulse
+    // and the indicator pages: the scan results as a Dataset for the state, the
+    // breadcrumb, and the highest-scoring sites. Other pages in this directory keep the
+    // rankings Dataset + ItemList from ../rankings.11tydata.js, declared here too
+    // because this file's computed values replace the parent's.
     schema: (data) => {
       const st = stateOf(data);
-      let member = pageMember(data);
-      let title = pageTitle(data);
-      let description = data.description || String(pageDescriptionHtml(data) || '').replace(/<[^>]+>/g, '');
-      let breadcrumbs = null;
       if (st) {
-        const parents = data.item ? [...crumbs, { title: st.name, url: `/rankings/counties/${st.slug}/` }] : crumbs;
-        const current = data.item ? data.item.topicInfo.displayName : st.name;
-        breadcrumbs = visibleCrumbs(parents, current, data.page.url);
-        member = data.item ? st.byTopic[data.item.topic] : st.counties;
         const topic = topicName(data);
-        title = topic
-          ? `${st.name} county websites: ${topic} rankings`
-          : `${st.name} county websites ranked by digital experience`;
+        const label = data.item ? data.item.topicInfo.displayName : null;
+        const crumbs = [
+          { name: data.site.title, path: '/' },
+          { name: 'Rankings', path: '/rankings/' },
+          { name: 'Counties', path: '/rankings/counties/' },
+          { name: st.name, path: `/rankings/counties/${st.slug}/` },
+        ];
+        if (data.item) crumbs.push({ name: label, path: data.page.url });
+        const variables = data.item
+          ? [`${label} score`, `${label} grade`]
+          : ['Overall score', 'Grade', ...((data.topics && data.topics.names) || []).map(v => `${v} score`)];
+        return reportSchema({
+          site: data.site,
+          updated: data.updatedTime && data.updatedTime.iso ? data.updatedTime.iso.slice(0, 10) : undefined,
+          name: `${heading(st, topic)}: how ${st.scoredCount.toLocaleString('en-US')} ${st.scoredCount === 1 ? 'site ranks' : 'sites rank'}`,
+          description: data.description,
+          path: data.page.url,
+          keywords: ['county websites', `${st.name} county websites`, 'website scores', ...(topic ? [topic, `website ${topic}`] : [])],
+          scanWindow: st.scanWindow,
+          variables: variables.map(v => ({ '@type': 'PropertyValue', name: v })),
+          measurementTechnique: data.item ? `https://standards.scangov.org/${data.item.topic}/` : 'https://standards.scangov.org/',
+          spatialCoverage: { '@type': 'Place', name: `${st.name}, United States` },
+          breadcrumbs: crumbs,
+          topRows: scoredRows(data),
+          listName: `Highest ${topic || 'overall'} scores among ${st.name} county sites`,
+        });
       }
-      if (!Array.isArray(member) || !title) return undefined;
-      return toJsonLd(rankingsSchema(member, title, description, data.site.url, data.page.url, data.updatedTime?.iso, data.audits, breadcrumbs));
+      return rankingsPageSchema(data);
     },
   },
 };

@@ -18,7 +18,9 @@
 		"deploy:grades": "npm run write:grades && npm run upload:grades",
 		"test:manual": "npx http-server _site",
 		"debug": "cross-env DEBUG=Eleventy* npx @11ty/eleventy",
-		"debugstart": "cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet"
+		"debugstart": "cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
+		"serve": "node scripts/serve-site.mjs",
+		"a11y": "ramp-check"
 	},
 	"devDependencies": {
 		"@11ty/eleventy": "^3.1.2",
@@ -26,10 +28,12 @@
 		"@11ty/eleventy-navigation": "^0.3.5",
 		"@11ty/eleventy-plugin-rss": "^2.0.2",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+		"@playwright/test": "1.63.0",
 		"cross-env": "^7.0.3",
 		"csv-parse": "^5.6.0",
 		"follow-redirects": "^1.15.6",
 		"luxon": "^3.5.0",
+		"ramp-check": "github:Mayor-s-Office-of-Innovation/ramp-check#ca23f40",
 		"readline-sync": "^1.4.10",
 		"sharp": "^0.35.3",
 		"zod": "^3.23.8",

@@ -1,0 +1,11 @@
+name: Message lint
+
+# The shared message check on pull requests (see the messages skill in
+# ScanGov/skills). The deploy workflow runs it again before every deploy.
+
+on:
+  pull_request:
+
+jobs:
+  message-lint:
+    uses: ScanGov/components/.github/workflows/message-lint.yml@message-lint-v1

@@ -4,9 +4,24 @@
     {% include "jumbotron.html" %}
     <div class="container">
         <div class="row">
+            {% if toc %}
+            {# "On this page" like docs and standards (components toc.html, toc-mobile.html):
+               a right column on wider screens, a list at the top on phones, built from
+               the h2 and h3 headings in #post. #}
+            <div class="col-12 col-md-10">
+                <div id="post">
+                    {% include "toc-mobile.html" %}
+                    {{ content | safe }}
+                </div>
+            </div>
+            <div class="col-12 col-md-2">
+                {% include "toc.html" %}
+            </div>
+            {% else %}
             <div class="col-12">
                 {{ content | safe }}
             </div>
+            {% endif %}
         </div>
     </div>
 </main>

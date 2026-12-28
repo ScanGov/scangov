@@ -1,0 +1,27 @@
+{#
+  A scan state message: the words come from status.json, the box and icon
+  from messages.json scanStates. See the messages skill in ScanGov/skills.
+  A state is page content: no live role, no focus. It keeps its status icon
+  (redirect, blocked) instead of the severity icon.
+
+  Set these before including:
+    scanKind          a status.json type (active, redirect, inaccessible) or
+                      a scan state kind (failed, redirected, scanning...)
+    scanTone          optional: success, info, warning, danger or secondary,
+                      in place of the kind's own color
+    scanHeading       optional heading text; the icon goes before it
+    scanHeadingClass  classes for the heading, such as "h5"
+    scanBody          the HTML inside, status.json words already in place.
+                      Links get alert-link, except buttons.
+    scanId            id for the box
+    scanClass         extra classes, such as "mt-3"
+
+  Clear them after, so the next include on the page starts fresh.
+#}
+{%- set scanDef = messages.scanStates.kinds[scanKind] or messages.scanStates.kinds.unknown -%}
+{%- set scanToneClass = messages.scanStates.tones[scanTone] or messages.scanStates.tones[scanDef.tone] -%}
+{%- set scanInner = (scanBody or "") | string | replace(r/<a (?![^>]*\bclass=)/g, '<a class="alert-link" ') | replace(r/<a ([^>]*?)class="(?![^"]*\b(?:alert-link|btn)\b)/g, '<a $1class="alert-link ') -%}
+<div class="alert {{ scanToneClass }}{% if scanClass %} {{ scanClass }}{% endif %}"{% if scanId %} id="{{ scanId }}"{% endif %}{% if scanKind %} data-kind="{{ scanKind }}"{% endif %}>
+  {% if scanHeading %}<h2{% if scanHeadingClass %} class="{{ scanHeadingClass }}"{% endif %}><i class="fa-solid {{ scanDef.icon }}" aria-hidden="true"></i> {{ scanHeading }}</h2>
+  {{ scanInner | safe }}{% else %}<i class="fa-solid {{ scanDef.icon }}" aria-hidden="true"></i> {{ scanInner | safe }}{% endif %}
+</div>

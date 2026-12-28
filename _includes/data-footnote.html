@@ -11,15 +11,14 @@
 #}
 <section class="alert alert-info small mt-4" role="note" aria-labelledby="about-this-data">
   <h2 id="about-this-data">About this data</h2>
-  <p>
-    Project ScanGov scans the homepage of {{ footnoteSubject if footnoteSubject else "each county site on our county list" }}{% if footnoteScope %} {{ footnoteScope }}{% endif %}.
-    Scores come from the checks in the <a href="https://standards.scangov.org/">ScanGov standards</a>.
-    {% if footnoteScanWindow %}Sites were scanned between {{ footnoteScanWindow.from | standardFormatDate }} and {{ footnoteScanWindow.to | standardFormatDate }}. Each site's report shows its own scan date.{% else %}The last scan finished on {{ updates }}.{% endif %}
-    A site counts as scanned when its homepage loaded and sent us its page content.
-    Averages, grade shares, failure rates, and ranks use scanned sites only.
-    {% if footnotePartialCount or footnoteNoResponseCount %}We could not scan {{ (footnotePartialCount + footnoteNoResponseCount) | numberFormat }} sites. They did not respond, blocked the scanner, or sent no page content. They appear in the table without grades, with their <a href="/status/">scan status</a>, and are left out of every figure.{% endif %}
-    {% if specificAttribute and audits[specificAttribute] %}What the {{ audits[specificAttribute].displayName | lower }} checks measure, and why they matter, is on the <a href="/{{ specificAttribute }}/">{{ audits[specificAttribute].displayName | lower }} page</a>.{% endif %}
-    Grades follow the <a href="https://docs.scangov.org/grades/">ScanGov grade scale</a>. Rank follows the <a href="https://docs.scangov.org/rankings">ScanGov ranking method</a>.
-    The full dataset, with every county's raw results, is in the <a href="https://data.scangov.org/">ScanGov data repository</a>.
-  </p>
+  <ul class="mb-0">
+    <li>We scan the homepage of {{ footnoteSubject if footnoteSubject else "each county site on our county list" }}{% if footnoteScope %} {{ footnoteScope }}{% endif %}.</li>
+    <li>Scores come from the checks in the <a href="https://standards.scangov.org/">ScanGov standards</a>.</li>
+    {% if footnoteScanWindow %}<li>Scan dates: {{ footnoteScanWindow.from | dateRange(footnoteScanWindow.to) }}. Each site's report shows its own scan date.</li>{% else %}<li>The last scan finished on {{ updates }}.</li>{% endif %}
+    <li>A site counts as scanned when its homepage loads and sends us its content. Averages, grades, failure rates, and ranks use scanned sites only.</li>
+    {% if footnotePartialCount or footnoteNoResponseCount %}<li>We could not scan {{ (footnotePartialCount + footnoteNoResponseCount) | numberFormat }} sites. They did not respond, blocked the scanner, or sent no content. They show in the rankings without grades, with their <a href="/status/">scan status</a>.</li>{% endif %}
+    {% if specificAttribute and audits[specificAttribute] %}<li>The <a href="/{{ specificAttribute }}/">{{ audits[specificAttribute].displayName | lower }} page</a> explains what these checks measure and why they matter.</li>{% endif %}
+    <li>Grades follow the <a href="https://docs.scangov.org/grades/">ScanGov grade scale</a>. Ranks follow the <a href="https://docs.scangov.org/rankings">ScanGov ranking method</a>.</li>
+    <li>The <a href="https://data.scangov.org/">ScanGov data repository</a> has every site's raw results.</li>
+  </ul>
 </section>

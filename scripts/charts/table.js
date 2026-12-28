@@ -61,10 +61,11 @@ export function renderTable(spec) {
     }
     const label = spec.tableSummary || 'Data table';
     const base = `${spec.id}-table`;
+    const th = spec.tableHeadingLevel || 2;
     return `<div class="accordion"><div class="accordion-item">`
-        + `<h2 class="accordion-header" id="${esc(base)}-heading">`
+        + `<h${th} class="accordion-header" id="${esc(base)}-heading">`
         + `<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${esc(base)}-collapse" aria-expanded="false" aria-controls="${esc(base)}-collapse">`
-        + `<i class="fa-solid fa-table me-2" aria-hidden="true"></i>${esc(label)}</button></h2>`
+        + `<i class="fa-solid fa-table me-2" aria-hidden="true"></i>${esc(label)}</button></h${th}>`
         + `<div id="${esc(base)}-collapse" class="accordion-collapse collapse" aria-labelledby="${esc(base)}-heading"><div class="accordion-body">`
         + `<div class="table-responsive"><table class="table table-sm table-bordered small">`
         + `<caption class="visually-hidden">${esc(spec.title)}</caption>`

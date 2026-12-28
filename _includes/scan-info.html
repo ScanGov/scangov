@@ -4,6 +4,9 @@
   pages that set `showLastUpdated`. The count follows the page's group (from the URL),
   or `siteCountOverride` for pages scoped below a group, such as /rankings/counties/tx/
   and the status code pages; the whole list otherwise.
+  Then the date the results were published (the dataset's refresh time, not a scan date).
+  Pages that list their own dates under the h1 (report-dateline.html) set
+  `hideResultsPublished` to show the site count alone.
 #}
 {% if showLastUpdated and not profile %}
 {% set urlParts = page.url.split('/') %}
@@ -12,8 +15,9 @@
 {% set sitesHref = ("/sites/#" + urlParts[2]) if filterCounts[urlParts[2]] else "/sites/" %}
 <p class="small text-body-secondary font-monospace mb-0">
     <i class="fa-solid fa-window-maximize" aria-hidden="true"></i> Sites: {% if page.url == "/sites/" %}{{ siteCount | numberFormat }}{% else %}<a href="{{ sitesHref }}">{{ siteCount | numberFormat }}</a>{% endif %}
+    {% if not hideResultsPublished %}
     &middot;
-    {% set lastScanDate = updates %}
-    {% include "last-scan.html" %}
+    <i class="fa-solid fa-calendar" aria-hidden="true"></i> Results published: {% if updatedTime.ms %}<time datetime="{{ updatedTime.ms | isoDay }}">{{ updatedTime.ms | longDate }}</time>{% else %}{{ updates }}{% endif %}
+    {% endif %}
 </p>
 {% endif %}

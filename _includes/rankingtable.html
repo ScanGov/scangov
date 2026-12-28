@@ -2,13 +2,14 @@
   One row of a rankings table. Expects `d` (a domain record, or a state-page
   copy carrying `score`, `partial`, `nationalRank`), `specificAttribute` ("" or
   a topic key), and optionally:
-    stateContext  per-state county page (adds the U.S. rank line)
-    groupContext  education group page (same U.S. rank line, among education sites)
+    stateContext  per-state county page (adds the national rank line)
+    groupContext  education group page (an Education rank line, among education sites)
     compactTable  replaces the per-check status icons (about 64 per row) with
                   one grade badge per indicator, or one pass meter on topic
                   pages; state pages are always compact
   A site that was not scanned shows no grade and a plain statement of
-  why, the same state as its profile page.
+  why, the same state as its profile page. The org link's top padding keeps it
+  24px from the site link above it, the minimum target spacing.
 #}
 {% set compact = stateContext or compactTable %}
 {% if stateContext %}{% set rowScore = d.score %}{% elif specificAttribute %}{% set rowScore = d.scores[specificAttribute].score if d.scores else null %}{% else %}{% set rowScore = d.overallScore %}{% endif %}
@@ -18,8 +19,8 @@
   <td data-sort="{{ d.urlkey }}">
         <a href="/profile/{{d.urlkey | slugify }}/{% if specificAttribute %}details/?attr={{ specificAttribute }}{% else %}overall/{% endif %}">{{ d.urlkey }}</a>
     <br>
-    {% set orgHref = d.name | orgUrl %}{% if orgHref %}<a class="small text-muted" href="{{ orgHref }}">{{ d.name }}</a>{% else %}<span class="small text-muted">{{ d.name }}</span>{% endif %}
-    {% if (stateContext or groupContext) and d.nationalRank %}<span class="small text-muted d-block">U.S. rank {{ d.nationalRank }}</span>{% endif %}
+    {% set orgHref = d.name | orgUrl %}{% if orgHref %}<a class="small text-muted d-inline-block pt-1" href="{{ orgHref }}">{{ d.name }}</a>{% else %}<span class="small text-muted">{{ d.name }}</span>{% endif %}
+    {% if (stateContext or groupContext) and d.nationalRank %}<span class="small text-muted d-block">{% if stateContext %}National rank{% else %}Education rank{% endif %} {{ d.nationalRank }}</span>{% endif %}
   </td>
 {% set hideStatusColumn = not (stateContext or compactTable) or (compactTable and not stateContext and not groupContext and not specificAttribute) %}
 {% if not hideStatusColumn %}

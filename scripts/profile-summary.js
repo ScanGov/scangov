@@ -6,7 +6,7 @@
 // that names topics takes the `audits` object, and falls back to the four
 // long-standing topics when it is not given.
 
-import { topicKeysFrom, topicSentence } from './topics.js';
+import { topicKeysFrom, topicSentence, topicName } from './topics.js';
 
 const DATASET_URL = 'https://data.scangov.org/datasets/homepage-audits/';
 const CATALOG = { '@type': 'DataCatalog', name: 'ScanGov Data', url: 'https://data.scangov.org/' };
@@ -59,7 +59,7 @@ function topicGrade(domain, topic) {
 
 // One sentence per profile view so the three indexable subpages are not
 // near-duplicates of each other.
-export function describeProfile(domain, view, audits) {
+export function describeProfile(domain, view, audits, stateNames = {}) {
   const name = domain.urlkey || domain.url;
   const date = formatDate(domain.time);
   const when = date ? ` Homepage scanned ${date}.` : '';
@@ -84,7 +84,8 @@ export function describeProfile(domain, view, audits) {
     case 'report':
       return `Printable Project ScanGov report card for ${name}: ${overall} overall, ${grades}.${when}`;
     default:
-      return `${name} scores ${overall} overall on Project ScanGov: ${grades}.${when}`;
+      // Matches the first sentence of the summary box on the page.
+      return `${leadSentence(domain, stateNames)} on Project ScanGov.${when}`;
   }
 }
 
@@ -109,8 +110,9 @@ export function medianScore(domains) {
   return scores.length % 2 ? scores[mid] : Math.round((scores[mid - 1] + scores[mid]) / 2);
 }
 
-// Up to `limit` failing standards, in topic order, with display names from
-// audits.json and a link to the standard's page.
+// Up to `limit` failing standards, highest impact first (topic order breaks
+// ties), with display names and plain descriptions from audits.json and a
+// link to the standard's page.
 export function failingStandards(domain, audits, limit = 3) {
   const out = [];
   for (const topic of topicKeysFrom(audits)) {
@@ -118,38 +120,105 @@ export function failingStandards(domain, audits, limit = 3) {
     for (const [key, passed] of Object.entries(attrs)) {
       if (passed) continue;
       const def = (audits?.[topic]?.attributes || []).find((a) => a.key === key || a.scorekey === key);
-      out.push({ key, topic, name: def?.displayName || key, url: `https://standards.scangov.org/${slugify(key)}/` });
-      if (out.length >= limit) return out;
+      out.push({
+        key,
+        topic,
+        name: def?.displayName || key,
+        description: def?.description || '',
+        impact: def?.impact || 0,
+        url: `https://standards.scangov.org/${slugify(key)}/`,
+      });
     }
   }
-  return out;
+  // Array.prototype.sort is stable, so equal impacts keep topic order.
+  return out.sort((a, b) => b.impact - a.impact).slice(0, limit);
 }
 
 export function compareWord(score, median) {
   if (median === null || median === undefined) return '';
-  if (score > median) return 'above';
-  if (score < median) return 'below';
-  return 'level with';
+  if (score > median) return 'higher than';
+  if (score < median) return 'lower than';
+  return 'the same as';
 }
 
-// Data for the summary paragraph on the profile overview page.
-export function summarizeProfile(domain, audits, medians, category) {
+// "the typical county website": the site's ranking group, in plain words.
+const GROUP_SITE = { states: 'state website', cities: 'city website', counties: 'county website', edu: 'college website', federal: 'federal website' };
+
+// The organization name without a trailing state ("Santa Cruz County, CA" and
+// "Johnson County, Kansas" both lose the state). `stateNames` is
+// _data/stateNames.json; without it only two-letter codes are dropped.
+export function orgName(domain, stateNames = {}) {
+  const name = String(domain?.name || '').trim();
+  const m = name.match(/^(.+),\s*([^,]+)$/);
+  if (!m) return name;
+  const states = Object.values(stateNames || {}).map((s) => s.name);
+  return /^[A-Z]{2}$/.test(m[2]) || states.includes(m[2]) ? m[1].trim() : name;
+}
+
+// "County's", "Courts'", "Texas's": a plain s on a word ending in a
+// consonant or e reads as a plural and takes only the apostrophe.
+export function possessive(name) {
+  return /[^aiosu]s$/i.test(name) ? `${name}'` : `${name}'s`;
+}
+
+// "Santa Cruz County's website, santacruzcountyca.gov, gets a B, with a score
+// of 81 out of 100", or "example.gov gets a B, ..." when there is no org name.
+// The lead sentence in parts, so the page can link the domain:
+// orgPrefix ("Santa Cruz County's website, " or ""), key, and rest
+// ("gets a B, with a score of 81 out of 100"). rest starts with a comma
+// when there is an org name, closing the phrase around the domain.
+export function leadParts(domain, stateNames = {}) {
+  const key = String(domain.urlkey || domain.url);
+  const org = orgName(domain, stateNames);
+  const hasOrg = !!org && org.toLowerCase() !== key.toLowerCase();
+  const grade = gradeThis(domain.overallScore);
+  return {
+    orgPrefix: hasOrg ? `${possessive(org)} website, ` : '',
+    key,
+    rest: `${hasOrg ? ',' : ''} gets ${grade === 'A' || grade === 'F' ? 'an' : 'a'} ${grade}, with a score of ${domain.overallScore} out of 100`,
+  };
+}
+
+export function leadSentence(domain, stateNames = {}) {
+  const p = leadParts(domain, stateNames);
+  return `${p.orgPrefix}${p.key}${p.rest}`;
+}
+
+// Data for the summary box on the profile overview page. Text comes back as
+// plain strings (the template escapes them); links stay in the template.
+export function summarizeProfile(domain, audits, medians, category, stateNames = {}) {
   if (!scanned(domain)) return null;
-  const topics = topicKeysFrom(audits);
+  // Only the topics this record was graded on, in topic order.
+  const topics = topicKeysFrom(audits).filter((t) => typeof domain.scores?.[t]?.score === 'number');
   const passed = topics.reduce((n, t) => n + (domain.scores?.[t]?.correct || 0), 0);
   const total = topics.reduce((n, t) => n + (domain.scores?.[t]?.all || 0), 0);
+  const score = domain.overallScore;
+  const categoryMedian = medians?.[category] ?? null;
+  const nationalMedian = medians?.all ?? null;
+  const parts = [];
+  if (categoryMedian !== null) parts.push(`${compareWord(score, categoryMedian)} the typical ${GROUP_SITE[category] || 'website in its group'} (${categoryMedian})`);
+  if (nationalMedian !== null) parts.push(`${compareWord(score, nationalMedian)} the typical site on Project ScanGov (${nationalMedian})`);
+  const date = formatDate(domain.time);
+  const standards = `${passed} of ${total} standards for ${topicSentence(audits, topics)}`;
+  const passes = `It passes ${passed} of ${total} standards for`;
   return {
-    grade: gradeThis(domain.overallScore),
-    score: domain.overallScore,
+    // Linked versions of `lead` and `checked`: the template links the domain
+    // and each topic (to its standards.scangov.org page).
+    leadParts: { ...leadParts(domain, stateNames), url: `https://${domain.urlkey || domain.url}/` },
+    checkedIntro: date ? `We checked its homepage on ${date}. ${passes}` : `Its homepage passes ${passed} of ${total} standards for`,
+    topicLinks: topics.map((t) => ({ name: topicName(audits, t).toLowerCase(), url: `https://standards.scangov.org/${t}/` })),
+    grade: gradeThis(score),
+    score,
     passed,
     total,
     category,
-    categoryMedian: medians?.[category] ?? null,
-    categoryCompare: compareWord(domain.overallScore, medians?.[category]),
-    nationalMedian: medians?.all ?? null,
-    nationalCompare: compareWord(domain.overallScore, medians?.all),
+    categoryMedian,
+    nationalMedian,
+    lead: `${leadSentence(domain, stateNames)}.`,
+    compare: parts.length ? `That is ${parts.join(' and ')}.` : '',
+    checked: date ? `We checked its homepage on ${date}. It passes ${standards}.` : `Its homepage passes ${standards}.`,
     failing: failingStandards(domain, audits, 3),
-    date: formatDate(domain.time),
+    date,
   };
 }
 

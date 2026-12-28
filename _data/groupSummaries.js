@@ -12,9 +12,9 @@ import { buildGroupSummary } from '../scripts/group-summary.js';
 import { issueHrefFor } from '../scripts/issues.js';
 
 const GROUPS = [
-    { key: 'states', cardTitle: 'State', label: 'States', singular: 'state', hub: '/rankings/states/', data: stateData, groupTitle: 'U.S. state', groupText: 'scanned U.S. state sites' },
-    { key: 'counties', cardTitle: 'County', label: 'Counties', singular: 'county', hub: '/rankings/counties/', data: countyData, groupTitle: 'U.S. county', groupText: 'scanned U.S. county sites' },
-    { key: 'cities', cardTitle: 'City', label: 'Cities', singular: 'city', hub: '/rankings/cities/', data: cityData, groupTitle: 'U.S. city', groupText: 'scanned U.S. city sites' },
+    { key: 'states', cardTitle: 'State', label: 'States', singular: 'state', hub: '/rankings/states/', data: stateData, groupTitle: 'state', groupText: 'scanned state sites' },
+    { key: 'counties', cardTitle: 'County', label: 'Counties', singular: 'county', hub: '/rankings/counties/', data: countyData, groupTitle: 'county', groupText: 'scanned county sites' },
+    { key: 'cities', cardTitle: 'City', label: 'Cities', singular: 'city', hub: '/rankings/cities/', data: cityData, groupTitle: 'city', groupText: 'scanned city sites' },
     { key: 'federal', cardTitle: 'Federal', label: 'Federal', singular: 'federal', hub: '/rankings/federal/', data: federalData, groupTitle: 'federal', groupText: 'scanned federal sites' },
     { key: 'edu', cardTitle: 'Education', label: 'Education', singular: 'education', hub: '/rankings/edu/', data: eduData, groupTitle: 'education', groupText: 'scanned education sites' },
 ];

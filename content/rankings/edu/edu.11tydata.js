@@ -8,8 +8,9 @@
 // title past 60 characters, and the name cannot be cut.
 
 import { rankingCrumbs } from '../../../scripts/ranking-nav.js';
-import { rankingsSchema, visibleCrumbs, toJsonLd } from '../../../scripts/profile-summary.js';
-import { pageMember, pageTitle, pageDescriptionHtml } from '../../../scripts/topic-rankings.js';
+import { reportSchema } from '../../../scripts/report-schema.js';
+import { rankingsPageSchema } from '../../../scripts/ranking-report.js';
+import { pageMember, pageTitle } from '../../../scripts/topic-rankings.js';
 
 const crumbs = [
   { title: 'Rankings', url: '/rankings/' },
@@ -26,8 +27,8 @@ function topicName(data) {
   return data.gp && data.gp.topicInfo ? data.gp.topicInfo.displayName.toLowerCase() : null;
 }
 
-function groupTitle(g, topic) {
-  const base = {
+function titleBase(g) {
+  return {
     state: `${g.name} college websites`,
     system: `${g.name} websites`,
     metro: `${g.shortName} research university websites`,
@@ -35,11 +36,26 @@ function groupTitle(g, topic) {
     list: g.titleBase || `${g.name} websites`,
     conference: `${g.name} websites`,
   }[g.kind] || `${g.name} websites`;
-  // The long form fits under 60 characters for every state and list; a long
-  // system or conference name drops "websites" and the tagline instead.
-  const long = `${base} ranked by digital experience`;
-  if (long.length <= 60) return topic ? `${base}: ${topic} rankings` : long;
-  return topic ? `${g.name}: ${topic} rankings` : `${g.name}: website rankings`;
+}
+
+// The h1, like the other report pages: "Alabama college website scores",
+// "HBCU website accessibility scores".
+function groupTitle(g, topic) {
+  const base = titleBase(g).replace(/websites$/, 'website');
+  return `${base} ${topic ? `${topic} ` : ''}scores`;
+}
+
+// The browser title adds how many sites the page ranks.
+function groupSeoTitle(g, topic) {
+  const n = g.scoredCount;
+  return `${groupTitle(g, topic)}: how ${fmt.format(n)} ${n === 1 ? 'site ranks' : 'sites rank'}`;
+}
+
+// Groups that are places get spatialCoverage in the structured data.
+function placeOf(g) {
+  if (g.kind === 'state' || g.kind === 'research') return `${g.shortName}, United States`;
+  if (g.kind === 'metro') return g.shortName;
+  return null;
 }
 
 function groupDescription(g, topic, data) {
@@ -61,6 +77,10 @@ export default {
     title: (data) => {
       const g = groupOf(data);
       return g ? groupTitle(g, topicName(data)) : pageTitle(data);
+    },
+    seoTitle: (data) => {
+      const g = groupOf(data);
+      return g ? groupSeoTitle(g, topicName(data)) : data.seoTitle;
     },
     description: (data) => {
       const g = groupOf(data);
@@ -84,27 +104,45 @@ export default {
       const g = groupOf(data);
       return g ? groupMember(g, data.gp.topic) : pageMember(data);
     },
-    // Same Dataset + ItemList JSON-LD as ../rankings.11tydata.js, declared
-    // here too because the group pages' `member` and `title` are computed
-    // above and the parent's computed runs before they exist. Group pages
-    // carry the nested breadcrumb they show.
+    // Group pages: the report structured data (scripts/report-schema.js), like Pulse
+    // and the indicator pages: the scan results as a Dataset, the breadcrumb, and the
+    // highest-scoring headline sites. Other pages in this directory keep the rankings
+    // Dataset + ItemList from ../rankings.11tydata.js, declared here too because this
+    // file's computed values replace the parent's.
     schema: (data) => {
       const g = groupOf(data);
-      let member = pageMember(data);
-      let title = pageTitle(data);
-      let description = data.description || String(pageDescriptionHtml(data) || '').replace(/<[^>]+>/g, '');
-      let breadcrumbs = null;
       if (g) {
         const topic = topicName(data);
-        member = groupMember(g, data.gp.topic);
-        title = groupTitle(g, topic);
-        description = groupDescription(g, topic, data);
-        const parents = data.gp.topic ? [...crumbs, { title: g.name, url: g.url }] : crumbs;
-        const current = data.gp.topic ? data.gp.topicInfo.displayName : g.name;
-        breadcrumbs = visibleCrumbs(parents, current, data.page.url);
+        const label = data.gp.topic ? data.gp.topicInfo.displayName : null;
+        const crumbs2 = [
+          { name: data.site.title, path: '/' },
+          { name: 'Rankings', path: '/rankings/' },
+          { name: 'Education', path: '/rankings/edu/' },
+          { name: g.name, path: g.url },
+        ];
+        if (data.gp.topic) crumbs2.push({ name: label, path: data.page.url });
+        const variables = data.gp.topic
+          ? [`${label} score`, `${label} grade`]
+          : ['Overall score', 'Grade', ...((data.topics && data.topics.names) || []).map(v => `${v} score`)];
+        const place = placeOf(g);
+        const rows = groupMember(g, data.gp.topic).filter(d => Number.isFinite(d.score)).sort((a, b) => b.score - a.score);
+        return reportSchema({
+          site: data.site,
+          updated: data.updatedTime && data.updatedTime.iso ? data.updatedTime.iso.slice(0, 10) : undefined,
+          name: groupSeoTitle(g, topic),
+          description: groupDescription(g, topic, data),
+          path: data.page.url,
+          keywords: ['college websites', 'university websites', `${g.shortName} websites`, 'website scores', ...(topic ? [topic, `website ${topic}`] : [])],
+          scanWindow: g.scanWindow,
+          variables: variables.map(v => ({ '@type': 'PropertyValue', name: v })),
+          measurementTechnique: data.gp.topic ? `https://standards.scangov.org/${data.gp.topic}/` : 'https://standards.scangov.org/',
+          spatialCoverage: place ? { '@type': 'Place', name: place } : undefined,
+          breadcrumbs: crumbs2,
+          topRows: rows,
+          listName: `Highest ${topic || 'overall'} scores among ${g.headlineNoun}`,
+        });
       }
-      if (!Array.isArray(member) || !title) return undefined;
-      return toJsonLd(rankingsSchema(member, title, description, data.site.url, data.page.url, data.updatedTime?.iso, data.audits, breadcrumbs));
+      return rankingsPageSchema(data);
     },
   },
 };

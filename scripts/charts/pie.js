@@ -62,7 +62,7 @@ export function renderPie(spec) {
 
     const summary = spec.rows.map(r => `${r.label} ${percent(r.value, total)}%`).join(', ');
     return `<div class="d-flex flex-wrap align-items-center gap-4">`
-        + `<svg viewBox="-1.02 -1.02 2.04 2.04" role="img" aria-labelledby="${esc(spec.id)}-title" aria-describedby="${esc(spec.id)}-pie-text" focusable="false" style="width:12rem;height:12rem;flex:none" stroke="var(--bs-body-bg)" stroke-width=".015">${slices}</svg>`
+        + `<svg viewBox="-1.02 -1.02 2.04 2.04" role="img" aria-labelledby="${esc(spec.id)}-title" aria-describedby="${esc(spec.id)}-pie-text" focusable="false" class="sg-pie" stroke="var(--bs-body-bg)" stroke-width=".015">${slices}</svg>`
         + `<span class="visually-hidden" id="${esc(spec.id)}-pie-text">${esc(summary)}</span>`
         + `<ul class="sg-legend" style="flex-direction:column;margin:0">${legend}</ul>`
         + `</div>`;

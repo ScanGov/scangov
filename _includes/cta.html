@@ -24,7 +24,7 @@
     margin-bottom: 0;
   }
 </style>
-<div id="cta-band" class="cta-band border-top" role="region" aria-label="Get started and schedule a demo">
+<div id="cta-band" class="cta-band border-top is-hidden" role="region" aria-label="Get started and schedule a demo">
   <div class="container d-flex align-items-center justify-content-center gap-2">
     <a href="https://scangov.com/plans/" class="btn btn-primary" aria-label="Get started">
       <i class="fa-solid fa-crown" aria-hidden="true"></i><span class="d-none d-md-inline">Get started</span></a>
@@ -35,7 +35,9 @@
 <script>
   (function() {
     // Show the band only between the hero and the footer. This script sits above
-    // the footer in the page, so wait until the whole page is parsed.
+    // the footer in the page, so wait until the whole page is parsed. The band
+    // starts hidden, so it never flashes over the page before the first check
+    // or covers links in the meantime (WCAG 2.5.8).
     function watchHeroAndFooter() {
       var band = document.getElementById('cta-band');
       var h1 = document.querySelector('h1');

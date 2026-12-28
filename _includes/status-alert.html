@@ -1,15 +1,13 @@
 {#
-  The scan-status message, as on my.scangov.com's Status page: a colored alert with
-  the scan status, what it means, the problem, and what to do. Set before including:
+  The scan-status message, as on my.scangov.com's Status page: a scan state
+  box (scan-state.html) with the scan status, what it means, the problem, and
+  what to do. Set before including:
     statusDef   one entry of status.json (code, label, type, scangovStatus, ...)
     statusSite  optional domain, listed under Details
 #}
-{% if statusDef.type == "active" %}{% set statusColor = "success" %}{% set statusIcon = "fa-circle-check" %}
-{% elif statusDef.type == "redirect" %}{% set statusColor = "warning" %}{% set statusIcon = "fa-diamond-turn-right" %}
-{% elif statusDef.type == "inaccessible" %}{% set statusColor = "danger" %}{% set statusIcon = "fa-circle-xmark" %}
-{% else %}{% set statusColor = "secondary" %}{% set statusIcon = "fa-circle-question" %}{% endif %}
-<div class="alert alert-{{ statusColor }}" role="alert">
-  <h2>{{ statusDef.scangovStatus }} <i class="fa-solid {{ statusIcon }}" aria-hidden="true"></i></h2>
+{% set scanKind = statusDef.type %}
+{% set scanHeading = statusDef.scangovStatus %}
+{% set scanBody %}
   {# status.json is shared with my.scangov.com, which scans whole sites. Here only the homepage is scanned. #}
   <p>{{ statusDef.statusDescription | replace("fully scan", "scan") }}</p>
 
@@ -39,4 +37,6 @@
   <h3>ScanGovBot</h3>
   <p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="font-monospace">https://scangov.com/bot</a></p>
   {% endif %}
-</div>
+{% endset %}
+{% include "scan-state.html" %}
+{% set scanKind = "" %}{% set scanHeading = "" %}{% set scanBody = "" %}

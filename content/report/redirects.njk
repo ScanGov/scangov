@@ -1,0 +1,17 @@
+---
+layout: false
+pagination:
+  data: pulsePages
+  size: 1
+  alias: moved
+permalink: "/pulse/{% if not moved.isAll %}{{ moved.key }}/{% endif %}"
+sitemap: false
+eleventyExcludeFromCollections: true
+---
+{#- The Scores pages were called Pulse, at /pulse/ and /pulse/{group}/. Each old address
+    sends readers to its page at /scores/, like the pages in content/rankings/redirects/. -#}
+<!DOCTYPE html>
+<html>
+<head><meta http-equiv="refresh" content="0;url={{ moved.permalink }}"><link rel="canonical" href="{{ site.url }}{{ moved.permalink }}"></head>
+<body><p>Redirecting to <a href="{{ moved.permalink }}">{{ moved.permalink }}</a></p></body>
+</html>

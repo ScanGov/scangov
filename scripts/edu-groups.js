@@ -23,7 +23,7 @@
 
 import { isResponding, isPartial, scoreOf, rankDense, domainKey, mean } from './counties.js';
 import { topicKeysFrom, allTopicKeysFrom } from './topics.js';
-import { isScored, attributeIndex, summarize, scanWindow, topicLabel, failuresSubtitle, linkFailuresToIssues } from './group-summary.js';
+import { isScored, attributeIndex, summarize, scanWindow, topicLabel, failuresSubtitle, failuresCaveat, linkFailuresToIssues } from './group-summary.js';
 import { gradeDistributionSpec, topicAveragesSpec, topFailuresSpec, areaSpec } from './charts/specs.js';
 import { rankedCopies } from './county-states.js';
 import { eduMetaOf } from './edu-meta.js';
@@ -129,7 +129,8 @@ function buildCharts(group, national, audits) {
         charts.failures[topic] = topFailuresSpec({
             id: `${idBase}-fails-${topic}`,
             title: `Most common ${label} failures among ${group.headlineNoun}`,
-            subtitle: failuresSubtitle(respondingText, group.topFailures[topic]),
+            subtitle: failuresSubtitle(respondingText),
+            caveat: failuresCaveat(group.topFailures[topic]),
             headingLevel: 2,
             failures: group.topFailures[topic],
             respondingCount: group.scoredCount,

@@ -49,9 +49,7 @@
         </li>
         </ul>
         {% else %}
-        <div class="alert alert-info" role="alert">
-            <i class="fa-solid fa-broom"></i> We cleaned up our scans and reset the changelog. This will update on the next scan.
-        </div>
+        {% set msgKey = "changelog.reset.notice" %}{% include "message.html" %}{% set msgKey = "" %}
         {% endif %}
     </section>
 </div>

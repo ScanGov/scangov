@@ -5,12 +5,12 @@ title: Sites
 permalink: /sites/
 showLastUpdated: true
 dataDownloadKey: all
-keywords: U.S. websites, state websites, county websites, city websites, federal websites, college websites
+keywords: websites, state websites, county websites, city websites, federal websites, college websites
 ---
 {#
   The list itself: how many websites ScanGov scans, in which groups, who runs them, and why some
   have no grade. Numbers come from _data/sitesPage.js (scripts/sites-page.js), the same summaries
-  the rankings and Pulse pages use. The group rows carry ids (#counties and so on) that the site
+  the rankings and Scores pages use. The group rows carry ids (#counties and so on) that the site
   count in the row above every data page links to (_includes/scan-info.html).
 #}
 {% set p = sitesPage %}
@@ -45,7 +45,7 @@ keywords: U.S. websites, state websites, county websites, city websites, federal
 
 <section aria-labelledby="how-many" class="border-top pt-4 mt-5">
   <h2 id="how-many">How many websites does Project ScanGov scan?</h2>
-  <p>Project ScanGov scans {{ p.total | numberFormat }} U.S. websites: state, county, city, federal, and public college and university sites. {{ p.scored | numberFormat }} of them ({{ p.scoredShare }}%) have a grade from the latest scan. Each scan checks the homepage for {{ topics.sentence }}.</p>
+  <p>Project ScanGov scans {{ p.total | numberFormat }} websites: state, county, city, federal, and public college and university sites. {{ p.scored | numberFormat }} of them ({{ p.scoredShare }}%) have a grade from the latest scan. Each scan checks the homepage for {{ topics.sentence }}.</p>
 </section>
 
 <section aria-labelledby="by-type" class="border-top pt-4 mt-5">
@@ -71,7 +71,7 @@ keywords: U.S. websites, state websites, county websites, city websites, federal
           <td class="text-end">{{ g.count | numberFormat }}</td>
           <td class="text-end">{{ g.scored | numberFormat }}</td>
           <td class="text-center">{% if g.average !== null %}<span class="badge text-bg-{{ g.average | colorify }}">{{ g.average | gradify }}</span> {{ g.average }}{% else %}&ndash;{% endif %}</td>
-          <td><a href="{{ g.rankings }}">Rankings</a> &middot; <a href="{{ g.pulse }}">Pulse</a></td>
+          <td><a href="{{ g.rankings }}">Rankings</a> &middot; <a href="{{ g.scores }}">Scores</a></td>
         </tr>
         {% endfor %}
       </tbody>
@@ -193,7 +193,7 @@ keywords: U.S. websites, state websites, county websites, city websites, federal
   <h2 id="where-to-go">Browse the sites</h2>
   <ul>
     <li><a href="/rankings/">Rankings</a>: every site, with filters by type and indicator.</li>
-    <li><a href="/pulse/">Pulse</a>: how the sites score and where they fail.</li>
+    <li><a href="/scores/">Scores</a>: how the sites score and where they fail.</li>
     {% for key in topics.keys %}
     <li><a href="/{{ key }}/">{{ audits[key].displayName }}</a>: what it measures and how sites score.</li>
     {% endfor %}

@@ -1,0 +1,25 @@
+{#
+  The words of a catalog message, with its placeholders filled in. Used by
+  message.html and confirm-dialog.html; see the messages skill in ScanGov/skills.
+  Every value is escaped. Domains and emails go in <code>.
+
+    {% from "message-words.html" import words %}
+    {{ words(entry.text, { domain: "example.gov" }) }}
+#}
+{%- macro words(text, vars) -%}
+{%- set v = vars or {} -%}
+{%- set t = text | escape | string -%}
+{%- set t = (t | replace("{domain}", "<code>" + (v.domain | string | escape) + "</code>")) if v.domain is defined else t -%}
+{%- set t = (t | replace("{email}", "<code>" + (v.email | string | escape) + "</code>")) if v.email is defined else t -%}
+{%- set t = (t | replace("{count}", v.count | string | escape)) if v.count is defined else t -%}
+{%- set t = (t | replace("{file}", v.file | string | escape)) if v.file is defined else t -%}
+{%- set t = (t | replace("{format}", v.format | string | escape)) if v.format is defined else t -%}
+{%- set t = (t | replace("{list}", v.list | string | escape)) if v.list is defined else t -%}
+{%- set t = (t | replace("{term}", v.term | string | escape)) if v.term is defined else t -%}
+{%- set t = (t | replace("{topic}", v.topic | string | escape)) if v.topic is defined else t -%}
+{%- set t = (t | replace("{section}", v.section | string | escape)) if v.section is defined else t -%}
+{%- set t = (t | replace("{slug}", v.slug | string | escape)) if v.slug is defined else t -%}
+{%- set t = (t | replace("{total}", v.total | string | escape)) if v.total is defined else t -%}
+{%- set t = (t | replace("{filter}", v.filter | string | escape)) if v.filter is defined else t -%}
+{{- t | safe -}}
+{%- endmacro -%}

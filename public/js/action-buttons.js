@@ -15,8 +15,42 @@
   if (window.sgActions) return;
 
   // ---- Messages ----
-  // Instant actions: the button shows a check for 2 seconds and a live region
-  // announces it. Failures show a toast, which stays visible for 6 seconds.
+  // See the messages skill in ScanGov/skills. Instant actions: the button shows
+  // a check for 2 seconds and a live region announces it. A toast that reports
+  // a problem (danger, warning) stays until it is closed; any other toast
+  // closes itself after 6 seconds.
+  //
+  // The words come from the catalog (_data/messages.json) through
+  // public/js/messages.js when the page loads it. These copies keep the buttons
+  // working on a page without it, and must match the catalog word for word.
+  const WORDS = {
+    'general.action.failed': ['toast', 'danger', "We couldn't finish that. Try again."],
+    'copy.link.done': ['instant', 'success', 'Link copied'],
+    'copy.link.failed': ['toast', 'danger', "We couldn't copy the link. Copy it from the address bar."],
+    'copy.text.done': ['instant', 'success', 'Copied'],
+    'copy.text.failed': ['toast', 'danger', "We couldn't copy the text. Select it and copy it yourself."],
+    'copy.format.done': ['instant', 'success', '{format} copied'],
+    'copy.format.failed': ['toast', 'danger', "We couldn't copy the {format}. Select it and copy it yourself."],
+    'download.file.done': ['instant', 'success', 'Downloaded {file}'],
+    'download.file.failed': ['toast', 'danger', "We couldn't download the file. Try again."]
+  };
+  function message(key, vars) {
+    if (window.sgMessages && window.sgMessages.catalog.entries[key]) return window.sgMessages.get(key, vars);
+    const known = WORDS[key];
+    if (!known) console.warn('sgActions: no message for "' + key + '"');
+    const entry = known || WORDS['general.action.failed'];
+    const text = entry[2].replace(/\{(\w+)\}/g, function (match, name) {
+      return vars && vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : match;
+    });
+    return { key: key, type: entry[0], severity: entry[1], title: '', text: text };
+  }
+  // Show a catalog message: an instant check on the button, or a toast.
+  function say(key, vars, button) {
+    const msg = message(key, vars);
+    if (msg.type === 'instant') succeed(button, msg.text);
+    else if (msg.type === 'toast') toast(msg.severity, msg.text, msg.title);
+    else console.warn('sgActions.say: "' + key + '" is a ' + msg.type + ' message. Use sgMessages.render or sgFieldErrors.');
+  }
   const timers = new WeakMap();
   function icons(button) { return button ? button.querySelectorAll('svg, i') : []; }
 
@@ -49,9 +83,12 @@
     window.clearTimeout(timers.get(button));
     timers.set(button, window.setTimeout(function () { setState(button, 'default'); }, 2000));
   }
-  // A toast: a failure (danger) or the result of a long action (success). An
-  // optional title goes on the first line.
+  // A toast: a problem (danger, warning) or the result of a long action
+  // (success, info). An optional title goes on the first line. A problem toast
+  // has a close button and stays until it is closed, so there is time to read it.
   function toast(type, text, title) {
+    const severity = ['danger', 'warning', 'info', 'success'].indexOf(type) === -1 ? 'success' : type;
+    const stays = severity === 'danger' || severity === 'warning';
     let holder = document.getElementById('action-toasts');
     if (!holder) {
       holder = document.createElement('div');
@@ -59,9 +96,14 @@
       holder.className = 'toast-container position-fixed bottom-0 start-50 translate-middle-x p-3';
       document.body.appendChild(holder);
     }
+    // The same words twice do not stack: the older toast goes.
+    for (const old of holder.querySelectorAll('.toast')) if (old.dataset.text === text) old.remove();
     const item = document.createElement('div');
-    item.className = 'toast show border-0 text-bg-' + (type === 'danger' ? 'danger' : 'success');
-    item.setAttribute('role', type === 'danger' ? 'alert' : 'status');
+    item.className = 'toast show border-0 text-bg-' + severity;
+    item.dataset.text = text;
+    item.setAttribute('role', stays ? 'alert' : 'status');
+    const row = document.createElement('div');
+    row.className = 'd-flex align-items-start';
     const body = document.createElement('div');
     body.className = 'toast-body';
     if (title) {
@@ -73,9 +115,20 @@
     if (title) line.className = 'small';
     line.textContent = text;
     body.appendChild(line);
-    item.appendChild(body);
+    row.appendChild(body);
+    if (stays) {
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'btn-close me-2 mt-2';
+      // A white X on the red toast, in light mode too.
+      if (severity === 'danger') close.setAttribute('data-bs-theme', 'dark');
+      close.setAttribute('aria-label', 'Close');
+      close.addEventListener('click', function () { item.remove(); });
+      row.appendChild(close);
+    }
+    item.appendChild(row);
     holder.appendChild(item);
-    window.setTimeout(function () { item.remove(); }, 6000);
+    if (!stays) window.setTimeout(function () { item.remove(); }, 6000);
   }
   function fail(text) { toast('danger', text); }
   // The button that opened a menu shows the check, not the menu item.
@@ -303,8 +356,8 @@
       // A value that starts with a slash is an address on this site.
       const value = button.dataset.copyValue;
       await navigator.clipboard.writeText(value ? (value.charAt(0) === '/' ? location.origin + value : value) : location.href);
-      succeed(owner(button), 'Link copied');
-    } catch (error) { fail('Could not copy the link. Select the address bar and copy it.'); }
+      say('copy.link.done', null, owner(button));
+    } catch (error) { say('copy.link.failed'); }
   }
   // The page itself, for the call-to-action band: the canonical link, and the
   // title, description and link, ready to paste into email, Teams, Slack, or a post.
@@ -317,11 +370,11 @@
     const description = document.querySelector('meta[name="description"]');
     return [h1 ? h1.textContent.trim().replace(/\s+/g, ' ') : document.title, description ? description.content.trim() : '', pageLink()].filter(Boolean).join('\n');
   }
-  async function copyPage(button, value, done) {
+  async function copyPage(button, value, done, failed) {
     try {
       await navigator.clipboard.writeText(value());
-      succeed(owner(button), done);
-    } catch (error) { fail('Could not copy. Select the address bar and copy it.'); }
+      say(done, null, owner(button));
+    } catch (error) { say(failed); }
   }
   // The text of the element a button points at: <button data-action="copy-text" data-copy-target="#id">,
   // for a code example on a page.
@@ -330,8 +383,8 @@
     try {
       if (!source) throw new Error('No text to copy');
       await navigator.clipboard.writeText(source.textContent);
-      succeed(button, 'Copied');
-    } catch (error) { fail('Could not copy. Select the text and copy it yourself.'); }
+      say('copy.text.done', null, button);
+    } catch (error) { say('copy.text.failed'); }
   }
   async function copyDocument(button) {
     const name = button.dataset.copy;
@@ -347,8 +400,8 @@
       } else {
         await navigator.clipboard.writeText(format.build(ctx));
       }
-      succeed(owner(button), format.label + ' copied');
-    } catch (error) { fail('Could not copy the ' + format.label.toLowerCase() + '. Select it and copy it yourself.'); }
+      say('copy.format.done', { format: format.label }, owner(button));
+    } catch (error) { say('copy.format.failed', { format: format.label.toLowerCase() }); }
   }
   function download(button) {
     const format = formats[button.dataset.download];
@@ -361,8 +414,8 @@
       link.download = ctx.filename + '-' + new Date().toISOString().slice(0, 10) + '.' + format.extension;
       link.click();
       URL.revokeObjectURL(link.href);
-      succeed(owner(button), 'Downloaded ' + link.download);
-    } catch (error) { fail('Could not download the file. Try again.'); }
+      say('download.file.done', { file: link.download }, owner(button));
+    } catch (error) { say('download.file.failed'); }
   }
 
   document.addEventListener('click', function (event) {
@@ -372,8 +425,8 @@
     else if (target.dataset.download) download(target);
     else if (target.dataset.action === 'copy-link') copyLink(target);
     else if (target.dataset.action === 'copy-text') copyText(target);
-    else if (target.dataset.action === 'copy-page-link') copyPage(target, pageLink, 'Link copied');
-    else if (target.dataset.action === 'copy-page') copyPage(target, pageText, 'Copied');
+    else if (target.dataset.action === 'copy-page-link') copyPage(target, pageLink, 'copy.link.done', 'copy.link.failed');
+    else if (target.dataset.action === 'copy-page') copyPage(target, pageText, 'copy.text.done', 'copy.text.failed');
     else if (target.dataset.action === 'print') window.print();
     else if (target.dataset.action === 'email') location.href = 'mailto:?subject=' + encodeURIComponent(document.title) + '&body=' + encodeURIComponent(location.href);
   });
@@ -414,6 +467,7 @@
 
   window.sgActions = {
     register: function (name, definition) { formats[name] = definition; },
+    say: say,
     succeed: succeed,
     fail: fail,
     toast: toast,
