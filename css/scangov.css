@@ -666,6 +666,11 @@ html {
 .breadcrumb-item {
     display: flex;
     align-items: center;
+    /* An item can hold several crumbs (org / domain); let them wrap, and let a
+       long domain such as co.clinton.oh.us break, so the trail fits a 320px
+       screen without scrolling sideways (WCAG 1.4.10). */
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Checkboxes and radios: the label is the target, so it gets the height. */
