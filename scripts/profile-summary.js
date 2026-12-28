@@ -7,6 +7,7 @@
 // long-standing topics when it is not given.
 
 import { topicKeysFrom, topicSentence, topicName } from './topics.js';
+import { shortName } from './standard-name.js';
 
 const DATASET_URL = 'https://data.scangov.org/datasets/homepage-audits/';
 const CATALOG = { '@type': 'DataCatalog', name: 'ScanGov Data', url: 'https://data.scangov.org/' };
@@ -123,7 +124,7 @@ export function failingStandards(domain, audits, limit = 3) {
       out.push({
         key,
         topic,
-        name: def?.displayName || key,
+        name: shortName(def) || key,
         description: def?.description || '',
         impact: def?.impact || 0,
         url: `https://standards.scangov.org/${slugify(key)}/`,

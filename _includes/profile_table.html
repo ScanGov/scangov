@@ -27,11 +27,11 @@
                 {% endif %}
               {% endif %}
             </td>
-            <td data-sort="{{ attrInfo.displayName if attrInfo else attrKey }}">
+            <td data-sort="{{ attrInfo | shortName if attrInfo else attrKey }}">
               {% if attrInfo %}
-                {{ attrInfo.displayName }}
+                {{ attrInfo | shortName }}
                 {% set infoHref = "https://standards.scangov.org/" + attrInfo.key %}
-                {% set infoLabel = attrInfo.displayName %}
+                {% set infoLabel = attrInfo | shortName %}
                 {% set infoDescription = attrInfo.description %}
                 {% include "info-icon.html" %}<br>
                 <small class="text-body-secondary font-monospace">{{ attrInfo.description }}</small>

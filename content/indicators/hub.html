@@ -51,9 +51,9 @@ permalink: "{{ ip.permalink }}"
         </tr>
       </thead>
       <tbody>
-        {% for attr in catInfo.attributes | sort(false, false, "displayName") %}
+        {% for attr in catInfo.attributes | byShortName %}
         <tr>
-          <td data-sort="{{ attr.displayName }}"><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr.displayName }}</a></td>
+          <td data-sort="{{ attr | shortName }}"><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr | shortName }}</a></td>
           <td>{{ attr.description }}</td>
           {% set wcagInfo = attr.wcag | directWcag %}
           {% include "wcag-cell.html" %}
@@ -64,8 +64,8 @@ permalink: "{{ ip.permalink }}"
   </div>
   {% else %}
   <ul>
-    {% for attr in catInfo.attributes | sort(false, false, "displayName") %}
-    <li><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr.displayName }}</a>: {{ attr.description }}</li>
+    {% for attr in catInfo.attributes | byShortName %}
+    <li><a href="https://standards.scangov.org/{{ attr.key }}">{{ attr | shortName }}</a>: {{ attr.description }}</li>
     {% endfor %}
   </ul>
   {% endif %}

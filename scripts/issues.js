@@ -15,6 +15,7 @@ import { topicKeysFrom } from './topics.js';
 import { isScored, attributeIndex, scanWindow } from './group-summary.js';
 import { joinCounties } from './county-geo.js';
 import { slugify, formatCount } from './charts/format.js';
+import { shortName } from './standard-name.js';
 
 // ARI scores map to U.S. school grades (9.2 reads as 9th grade). Failing
 // sites start at 8.5, which rounds to 9th; 13 and up is college, 17 and up
@@ -396,7 +397,7 @@ function checkCopy(key, attrIndex, topicInfo) {
     const attr = attrIndex.get(key) || {};
     return {
         key: attr.key || key,
-        label: attr.displayName || key,
+        label: shortName(attr) || key,
         description: attr.description || '',
         why: attr.why || '',
         risk: attr.risk || '',

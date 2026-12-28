@@ -22,6 +22,7 @@ import { renderIssueOgMaps } from './scripts/og-issue-map.js';
 import { renderChart } from './scripts/charts/render.js';
 import { domainScoresSpec, pieFromGradeBar, groupsPieSpec, orgGradesPieSpec, orgScoresSpec, orgFailuresSpec, statusTypesPieSpec, statusCodesBarsSpec, statusByGroupSpec, statusCodeFocusSpec } from './scripts/charts/specs.js';
 import { humanizeLabel } from './scripts/charts/format.js';
+import { shortName, byShortName } from './scripts/standard-name.js';
 import { ordinal } from './scripts/counties.js';
 import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure, countNoun, singularNoun } from './scripts/narrative.js';
 import { readdirSync, statSync } from 'fs';
@@ -152,6 +153,10 @@ export default async function(eleventyConfig) {
     // 4105 -> "4,105"; leaves non-numbers untouched.
     eleventyConfig.addFilter('numberFormat', (n) => (Number.isFinite(n) ? new Intl.NumberFormat('en-US').format(n) : n))
     eleventyConfig.addFilter('humanizeLabel', (label) => humanizeLabel(label))
+    // A standard's plain-language name (audits.json shortName, else displayName),
+    // and a list of standards sorted by it (scripts/standard-name.js).
+    eleventyConfig.addFilter('shortName', (attr) => shortName(attr))
+    eleventyConfig.addFilter('byShortName', (attrs) => byShortName(attrs))
     // Data-driven prose for Pulse (scripts/narrative.js).
     eleventyConfig.addFilter('gradeSentence', (summary, topicName, topic) => gradeSentence(summary, topicName, topic))
     eleventyConfig.addFilter('groupsSentence', (groups, topic) => groupsSentence(groups, topic))

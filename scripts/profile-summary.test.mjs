@@ -7,13 +7,13 @@ const audits = {
     displayName: 'Botability',
     attributes: [
       { key: 'link-text', displayName: 'Link text', description: 'Links use descriptive text.', impact: 1 },
-      { key: 'schema-government-organization', displayName: 'GovernmentOrganization Schema.org type', description: 'Homepage is marked up as an official government organization.', impact: 2 },
+      { key: 'schema-government-organization', displayName: 'GovernmentOrganization Schema.org type', shortName: 'Government schema', description: 'Homepage is marked up as an official government organization.', impact: 2 },
     ],
   },
   security: {
     displayName: 'Security',
     attributes: [
-      { key: 'x-content-type-options', scorekey: 'xcontenttypeoptions', displayName: 'X-Content-Type-Options', description: 'The site tells browsers not to guess the type of files it serves.', impact: 3 },
+      { key: 'x-content-type-options', scorekey: 'xcontenttypeoptions', displayName: 'X-Content-Type-Options', shortName: 'File type protection', description: 'The site tells browsers not to guess the type of files it serves.', impact: 3 },
       { key: 'https', displayName: 'HTTPS', description: 'Uses HTTPS.', impact: 3 },
     ],
   },
@@ -65,9 +65,9 @@ test('leadSentence names the org, or falls back to the domain', () => {
   assert.equal(leadSentence(site({ overallScore: 40 }), stateNames), "Santa Cruz County's website, santacruzcountyca.gov, gets an F, with a score of 40 out of 100");
 });
 
-test('failingStandards sorts by impact, then topic order, and carries descriptions', () => {
+test('failingStandards sorts by impact, then topic order, names each by its short name, and carries descriptions', () => {
   const list = failingStandards(site(), audits, 3);
-  assert.deepEqual(list.map((f) => f.name), ['X-Content-Type-Options', 'GovernmentOrganization Schema.org type', 'Link text']);
+  assert.deepEqual(list.map((f) => f.name), ['File type protection', 'Government schema', 'Link text']);
   assert.equal(list[0].description, 'The site tells browsers not to guess the type of files it serves.');
   assert.equal(list[0].url, 'https://standards.scangov.org/xcontenttypeoptions/');
   assert.equal(failingStandards(site(), audits, 1).length, 1);

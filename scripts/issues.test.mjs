@@ -9,7 +9,7 @@ import { ISSUES, buildIssuePage, buildGroups, gradeLevelOf, formatGrade, issueHr
 const GROUPS = [buildGroups({ cities: new Set(), states: new Set(), edu: new Set() }).find(g => g.key === 'counties')];
 
 const audits = {
-  botability: { displayName: 'Botability', attributes: [{ key: 'text-content', displayName: 'Content available in document', description: 'The page\'s main content loads without requiring JavaScript.' }] },
+  botability: { displayName: 'Botability', attributes: [{ key: 'text-content', displayName: 'Content available in document', shortName: 'Content without JavaScript', description: 'The page\'s main content loads without requiring JavaScript.' }] },
   readability: { displayName: 'Readability', attributes: [{ key: 'reading-level', displayName: 'Reading level', description: 'Page text reads at or below a 7th grade level so most users can understand it.', why: 'standard why' }] },
 };
 const stateNames = { OH: { name: 'Ohio', slug: 'ohio' } };
@@ -38,6 +38,7 @@ test('needs-javascript: a site fails only when text-content is false; a record w
   assert.deepEqual(page.failing.map(s => s.urlkey), ['a.gov']);
   assert.equal(page.states[0].tested, 3);
   assert.match(page.check.note, /counts as passing/);
+  assert.equal(page.check.label, 'Content without JavaScript', 'the check is named by its short name');
   assert.equal(page.breakdown, null);
 });
 
