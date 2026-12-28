@@ -11,7 +11,7 @@ showLastUpdated: true
 #}
 {% set s = statusSummary %}
 
-<p>Project ScanGov scans the homepage of {{ s.total | numberFormat }} websites. Each site gets a scan status: whether our scanner could load the page, and if not, why. A status other than 200 usually means search engines and AI crawlers hit the same problem. Find the status code of a site below to see what it means and how to fix it.</p>
+<p>Project ScanGov scans the homepage of {{ s.total | numberFormat }} websites. Each site gets a scan status: whether our scanner could load the page, and if not, why. A status other than 200 usually means search engines and AI {% term "crawler", "crawlers" %} hit the same problem. Find the status code of a site below to see what it means and how to fix it.</p>
 
 <div class="row g-3">
   {% set statLabel = "Sites" %}
@@ -118,7 +118,7 @@ showLastUpdated: true
   <p>Most scans that fail come down to three fixes.</p>
   <ul>
     <li>Allow ScanGovBot through your firewall or bot protection. This clears most 403, 429, and challenge page statuses. <a href="https://scangov.com/bot">Learn about ScanGovBot</a>.</li>
-    <li>Point links, menus, and your sitemap at the final address, not at a redirect. This clears 301 and 302 statuses.</li>
+    <li>Point links, menus, and your {% term "sitemap" %} at the final address, not at a redirect. This clears 301 and 302 statuses.</li>
     <li>Fix or restore pages that return an error. This clears 404, 410, 500, 502, and 503 statuses.</li>
   </ul>
   <p>Each status code page lists the sites with that status and the fix in more detail. The <a href="https://docs.scangov.org/status">status documentation</a> covers the same codes for technical teams.</p>

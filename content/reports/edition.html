@@ -65,7 +65,7 @@ hideResultsPublished: true
 {% set tableHtml %}
 <section aria-labelledby="download-the-data" class="mt-5">
   <h2 id="download-the-data">Download the data</h2>
-  <p>The figures on this page, for every group and indicator.</p>
+  <p>The figures on this page, for every group and {% term "indicator" %}.</p>
   <ul>
     <li><a href="/reports/{{ ed.edition }}.csv" download>{{ ed.title }} (CSV)</a>: one row per group and indicator, with the average and the number of sites in each grade</li>
     <li><a href="/reports/{{ ed.edition }}.json" download>{{ ed.title }} (JSON)</a>: everything on this page, including the most common failures and the highest and lowest scoring sites</li>
