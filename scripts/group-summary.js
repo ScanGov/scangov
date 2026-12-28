@@ -9,6 +9,7 @@
 import { isResponding, isPartial, scoreOf, gradeOf, mean } from './counties.js';
 import { topicKeysFrom, allTopicKeysFrom } from './topics.js';
 import { gradeDistributionSpec, topFailuresSpec, areaSpec } from './charts/specs.js';
+import { shortName } from './standard-name.js';
 
 // Topics come from audits.json (scripts/topics.js); "overall" leads the
 // all-topics list. Every function here takes the audits object or an
@@ -90,7 +91,7 @@ export function summarize(scored, attrIndex) {
             const attr = attrIndex[topic].get(key) || {};
             list.push({
                 key,
-                label: attr.displayName || key.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '),
+                label: shortName(attr) || key.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '),
                 standardsUrl: `https://standards.scangov.org/${attr.key || key}`,
                 description: attr.description || '',
                 why: attr.why || '',

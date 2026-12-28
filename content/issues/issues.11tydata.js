@@ -5,7 +5,6 @@
 // characters before header.html appends the site name.
 
 import { reportSchema } from '../../scripts/report-schema.js';
-import { humanizeLabel } from '../../scripts/charts/format.js';
 
 const fmt = new Intl.NumberFormat('en-US');
 
@@ -36,7 +35,7 @@ export default {
     schema: (data) => {
       const it = data.item;
       if (!it) return data.schema;
-      const checkName = it.issue.isFeature ? it.check.label : humanizeLabel(it.check.label);
+      const checkName = it.check.label;
       return reportSchema({
         site: data.site,
         updated: data.updatedTime && data.updatedTime.iso ? data.updatedTime.iso.slice(0, 10) : undefined,

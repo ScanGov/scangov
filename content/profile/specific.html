@@ -61,8 +61,8 @@ eleventyComputed:
     {% for t in profileLinks.topics %}
     <select class="form-select js-subfilters d-none" id="subfilter-select-{{ t.key }}" data-topic-key="{{ t.key }}" aria-label="All {{ t.title }} standards">
       <option value="{{ t.key }}">All {{ t.title }} standards</option>
-      {% for attr in audits[t.key].attributes | sort(false, false, "displayName") %}
-      <option value="{{ t.key }}:{{ attr.scorekey or attr.key }}">{{ attr.displayName }}</option>
+      {% for attr in audits[t.key].attributes | byShortName %}
+      <option value="{{ t.key }}:{{ attr.scorekey or attr.key }}">{{ attr | shortName }}</option>
       {% endfor %}
     </select>
     {% endfor %}

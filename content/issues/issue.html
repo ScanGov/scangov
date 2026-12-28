@@ -36,7 +36,7 @@ permalink: "issues/{{ item.issue.slug }}/{{ item.group.key }}/"
 {% set rankingsLabel = (group.hubLabel + " " + (check.topicLabel | lower) + " rankings") | trim | capitalize %}
 
 {% set checkWord = "checks" if issue.isFeature else "check" %}
-{% set checkName = check.label if issue.isFeature else (check.label | humanizeLabel) %}
+{% set checkName = check.label %}
 {% set summaryNote = { lead: sharePct + "% of " + group.noun + " fail the " + checkName + " " + checkWord + "." } %}
 {% set summaryNoteBody %}
 <p>Of the {{ item.testedCount | numberFormat }} scanned {{ group.noun }} we tested, {{ item.failCount | numberFormat }} ({{ sharePct }}%) {{ issue.failPhrase }}.
@@ -44,7 +44,7 @@ permalink: "issues/{{ item.issue.slug }}/{{ item.group.key }}/"
 {% if item.markCount %}Another {{ item.markCount | numberFormat }} ({{ (item.markCount / item.testedCount * 100) | round }}%) {{ item.mark.phrase }}. No check fails for that, so they count as passing here{% if item.map %}, and the map shows them in their own color{% endif %}.{% endif %}
 {% if item.skippedCount %}Another {{ item.skippedCount | numberFormat }} {{ item.skipped.phrase }}. They get no pass or fail{% if item.map %}, and the map shows them in their own color{% endif %}.{% endif %}
 {% if item.byState and item.highestState and item.lowestState and item.highestState.code != item.lowestState.code %}Among states with at least {{ item.minStateSites }} tested sites, {{ item.highestState.name }} has the highest share ({{ (item.highestState.share * 100) | round }}%). {{ item.lowestState.name }} has the lowest ({{ (item.lowestState.share * 100) | round }}%).{% endif %}</p>
-<p>{% if issue.isFeature %}{{ check.description }} A site fails if it fails any of these checks: {% for c in item.checks %}<a href="{{ c.standardsUrl }}">{{ c.label | humanizeLabel }}</a>{% if loop.length > 2 and not loop.last %}, {% endif %}{% if loop.revindex == 2 %}and {% endif %}{% endfor %}.{% else %}This page uses the <a href="{{ check.standardsUrl }}">{{ check.label | humanizeLabel }}</a> check. It passes when {{ check.description[0] | lower }}{{ check.description.slice(1) }}{% if check.note %} {{ check.note }}{% endif %}{% endif %}</p>
+<p>{% if issue.isFeature %}{{ check.description }} A site fails if it fails any of these checks: {% for c in item.checks %}<a href="{{ c.standardsUrl }}">{{ c.label }}</a>{% if loop.length > 2 and not loop.last %}, {% endif %}{% if loop.revindex == 2 %}and {% endif %}{% endfor %}.{% else %}This page uses the <a href="{{ check.standardsUrl }}">{{ check.label }}</a> check. It passes when {{ check.description[0] | lower }}{{ check.description.slice(1) }}{% if check.note %} {{ check.note }}{% endif %}{% endif %}</p>
 {% endset %}
 {% set summaryRankings = { href: group.hub + issue.topic + "/", label: "Find out how each " + group.oneSite + " ranks for " + (check.topicLabel | lower) } %}
 {% set datelineWindow = item.scanWindow %}
@@ -100,7 +100,7 @@ permalink: "issues/{{ item.issue.slug }}/{{ item.group.key }}/"
     <p>The share of tested {{ group.noun }} in each state that {{ issue.failPhrase }}.{% if group.hasStatePages %} Select a state for its {{ check.topicLabel | lower }} rankings.{% endif %}</p>
     <div class="table-responsive">
       <table class="table table-sm" data-sortable>
-        <caption class="visually-hidden">States by share of {{ group.noun }} failing the {{ check.label if issue.isFeature else (check.label | humanizeLabel) }} {{ "checks" if issue.isFeature else "check" }}</caption>
+        <caption class="visually-hidden">States by share of {{ group.noun }} failing the {{ check.label }} {{ "checks" if issue.isFeature else "check" }}</caption>
         <thead>
           <tr>
             <th scope="col">State</th>
@@ -172,24 +172,24 @@ permalink: "issues/{{ item.issue.slug }}/{{ item.group.key }}/"
   <p><i class="fa-solid fa-{{ check.topicIcon }}" aria-hidden="true"></i> {{ check.description }} These <a href="{{ check.standardsUrl }}">{{ check.topicLabel | lower }} checks</a> test each part of that.{% if check.note %} {{ check.note }}{% endif %}</p>
   <ul class="sg-failures">
     {% for c in item.checks %}
-    <li><a href="{{ c.standardsUrl }}">{{ c.label | humanizeLabel }}</a>. {{ c.description }} {{ c.risk }}</li>
+    <li><a href="{{ c.standardsUrl }}">{{ c.label }}</a>. {{ c.description }} {{ c.risk }}</li>
     {% endfor %}
   </ul>
   <h3>Guidance</h3>
   <ul>
-    {% for c in item.checks %}<li><a href="{{ c.standardsUrl }}">{{ c.label | humanizeLabel }} standard</a>, with how to fix it</li>{% endfor %}
+    {% for c in item.checks %}<li><a href="{{ c.standardsUrl }}">{{ c.label }} standard</a>, with how to fix it</li>{% endfor %}
     {% set seen = [] %}
     {% for c in item.checks %}{% for g in c.guidance %}{% if g.url not in seen %}{% set seen = (seen.push(g.url), seen) %}<li><a href="https://standards.scangov.org{{ g.url }}">{{ g.displayName }}</a></li>{% endif %}{% endfor %}{% endfor %}
     <li><a href="{{ group.hub }}{{ issue.topic }}/">{{ rankingsLabel }}</a></li>
   </ul>
   {% else %}
   <h2 id="about-check">About this check</h2>
-  <p><a href="{{ check.standardsUrl }}"><i class="fa-solid fa-{{ check.topicIcon }}" aria-hidden="true"></i> {{ check.label | humanizeLabel }}</a> is one of the {{ check.topicLabel | lower }} checks. {{ check.description }}</p>
+  <p><a href="{{ check.standardsUrl }}"><i class="fa-solid fa-{{ check.topicIcon }}" aria-hidden="true"></i> {{ check.label }}</a> is one of the {{ check.topicLabel | lower }} checks. {{ check.description }}</p>
   {% if check.why %}<h3>Why it matters</h3><p>{{ check.why }}</p>{% endif %}
   {% if check.risk %}<h3>Risk</h3><p>{{ check.risk }}</p>{% endif %}
   <h3>Guidance</h3>
   <ul>
-    <li><a href="{{ check.standardsUrl }}">{{ check.label | humanizeLabel }} standard</a>, with how to fix it</li>
+    <li><a href="{{ check.standardsUrl }}">{{ check.label }} standard</a>, with how to fix it</li>
     {% for g in check.guidance %}<li><a href="https://standards.scangov.org{{ g.url }}">{{ g.displayName }}</a></li>{% endfor %}
     <li><a href="{{ group.hub }}{{ issue.topic }}/">{{ rankingsLabel }}</a></li>
   </ul>
