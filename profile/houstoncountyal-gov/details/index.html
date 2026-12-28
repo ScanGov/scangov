@@ -380,80 +380,80 @@ Email
 </ul>
 <select class="form-select js-subfilters d-none" id="subfilter-select-accessibility" data-topic-key="accessibility" aria-label="All Accessibility standards">
 <option value="accessibility">All Accessibility standards</option>
-<option value="accessibility:definition-list">&lt;dl&gt;&#39;s contain only properly-ordered &lt;dt&gt; and &lt;dd&gt; groups, &lt;script&gt;, &lt;template&gt; or &lt;div&gt; elements</option>
-<option value="accessibility:frame-title">&lt;frame&gt; or &lt;iframe&gt; elements have a title</option>
-<option value="accessibility:html-has-lang">&lt;html&gt; element has a [lang] attribute</option>
-<option value="accessibility:html-lang-valid">&lt;html&gt; element has a valid value for its [lang] attribute</option>
-<option value="accessibility:html-xml-lang-mismatch">&lt;html&gt; element has an [xml:lang] attribute with the same base language as the [lang] attribute</option>
-<option value="accessibility:input-image-alt">&lt;input type=&quot;image&quot;&gt; elements have [alt] text</option>
-<option value="accessibility:object-alt">&lt;object&gt; elements have alternate text</option>
-<option value="accessibility:td-has-header">&lt;td&gt; elements in a large &lt;table&gt; have one or more table headers</option>
-<option value="accessibility:th-has-data-cells">&lt;th&gt; elements and elements with [role=&quot;columnheader&quot;/&quot;rowheader&quot;] have data cells they describe</option>
-<option value="accessibility:video-caption">&lt;video&gt; elements contain a &lt;track&gt; element with [kind=&quot;captions&quot;]</option>
-<option value="accessibility:accesskeys">[accesskey] values are unique</option>
-<option value="accessibility:aria-valid-attr">[aria-*] attributes are valid and not misspelled</option>
-<option value="accessibility:aria-valid-attr-value">[aria-*] attributes have valid values</option>
-<option value="accessibility:aria-allowed-attr">[aria-*] attributes match their roles</option>
-<option value="accessibility:aria-hidden-focus">[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents</option>
-<option value="accessibility:aria-hidden-body">[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;</option>
-<option value="accessibility:valid-lang">[lang] attributes have a valid value</option>
-<option value="accessibility:aria-roles">[role] values are valid</option>
-<option value="accessibility:aria-required-parent">[role]s are contained by their required parent element</option>
-<option value="accessibility:aria-required-attr">[role]s have all required [aria-*] attributes</option>
-<option value="accessibility:meta-viewport">[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5</option>
-<option value="accessibility:empty-heading">All heading elements contain content</option>
-<option value="accessibility:aria-conditional-attr">ARIA attributes are used as specified for the element&#39;s role</option>
-<option value="accessibility:duplicate-id-aria">ARIA IDs are unique</option>
-<option value="accessibility:aria-input-field-name">ARIA input fields have accessible names</option>
-<option value="accessibility:aria-meter-name">ARIA meter elements have accessible names</option>
-<option value="accessibility:aria-progressbar-name">ARIA progressbar elements have accessible names</option>
-<option value="accessibility:aria-toggle-field-name">ARIA toggle fields have accessible names</option>
-<option value="accessibility:aria-tooltip-name">ARIA tooltip elements have accessible names</option>
-<option value="accessibility:aria-treeitem-name">ARIA treeitem elements have accessible names</option>
-<option value="accessibility:color-contrast">Background and foreground colors have a sufficient contrast ratio</option>
-<option value="accessibility:aria-command-name">button, link, and menuitem elements have accessible names</option>
-<option value="accessibility:button-name">Buttons have an accessible name</option>
-<option value="accessibility:td-headers-attr">Cells in a &lt;table&gt; element that use the [headers] attribute refer to table cells within the same table</option>
+<option value="accessibility:aria-allowed-attr">Allowed ARIA attributes</option>
+<option value="accessibility:aria-allowed-role">Allowed ARIA roles</option>
+<option value="accessibility:image-redundant-alt">Alt text not repeated</option>
+<option value="accessibility:aria-conditional-attr">ARIA attributes fit the role</option>
+<option value="accessibility:button-name">Button names</option>
+<option value="accessibility:aria-command-name">Button, link and menu names</option>
 <option value="accessibility:charset">Character encoding</option>
-<option value="accessibility:dlitem">Definition list items are wrapped in &lt;dl&gt; elements</option>
-<option value="accessibility:aria-deprecated-role">Deprecated ARIA roles were not used</option>
-<option value="accessibility:document-title">Document has a &lt;title&gt; element</option>
-<option value="accessibility:landmark-one-main">Document has a main landmark</option>
-<option value="accessibility:aria-prohibited-attr">Elements use only permitted ARIA attributes</option>
-<option value="accessibility:aria-required-children">Elements with an ARIA [role] that require children to contain a specific [role] have all required children</option>
-<option value="accessibility:aria-dialog-name">Elements with role=&quot;dialog&quot; or role=&quot;alertdialog&quot; have accessible names</option>
-<option value="accessibility:aria-text">Elements with the role=text attribute do not have focusable descendents</option>
-<option value="accessibility:label-content-name-mismatch">Elements with visible text labels have matching accessible names</option>
-<option value="accessibility:label">Form elements have associated labels</option>
-<option value="accessibility:heading-order">Heading elements appear in a sequentially-descending order</option>
-<option value="accessibility:identical-links-same-purpose">Identical links have the same purpose</option>
+<option value="accessibility:color-contrast">Color contrast</option>
+<option value="accessibility:identical-links-same-purpose">Consistent link text</option>
+<option value="accessibility:aria-deprecated-role">Current ARIA roles</option>
+<option value="accessibility:dlitem">Definition list items</option>
+<option value="accessibility:definition-list">Definition list structure</option>
+<option value="accessibility:aria-dialog-name">Dialog names</option>
+<option value="accessibility:table-duplicate-name">Distinct table caption and summary</option>
+<option value="accessibility:document-title">Document title</option>
+<option value="accessibility:select-name">Dropdown labels</option>
+<option value="accessibility:object-alt">Embedded object alt text</option>
+<option value="accessibility:label">Form labels</option>
+<option value="accessibility:frame-title">Frame titles</option>
+<option value="accessibility:heading-order">Heading order</option>
+<option value="accessibility:aria-hidden-focus">Hidden content not focusable</option>
+<option value="accessibility:image-alt">Image alt text</option>
 <option value="accessibility:image-aspect-ratio">Image aspect ratio</option>
-<option value="accessibility:image-redundant-alt">Image elements do not have [alt] attributes that are redundant text</option>
-<option value="accessibility:image-alt">Image elements have [alt] attributes</option>
-<option value="accessibility:input-button-name">Input buttons have discernible text</option>
-<option value="accessibility:link-in-text-block">Links are distinguishable without relying on color</option>
-<option value="accessibility:link-name">Links have a discernible name</option>
-<option value="accessibility:listitem">List items (&lt;li&gt;) are contained within &lt;ul&gt;, &lt;ol&gt; or &lt;menu&gt; parent elements</option>
-<option value="accessibility:list">Lists contain only &lt;li&gt; elements and script supporting elements (&lt;script&gt; and &lt;template&gt;)</option>
-<option value="accessibility:tabindex">No element has a [tabindex] value greater than 0</option>
-<option value="accessibility:form-field-multiple-labels">No form fields have multiple labels</option>
-<option value="accessibility:select-name">Select elements have associated label elements</option>
-<option value="accessibility:skip-link">Skip links are focusable</option>
-<option value="accessibility:table-duplicate-name">Tables have different content in the summary attribute and &lt;caption&gt;</option>
-<option value="accessibility:table-fake-caption">Tables use &lt;caption&gt; instead of cells with the [colspan] attribute to indicate a caption</option>
-<option value="accessibility:meta-refresh">The document does not use &lt;meta http-equiv=&quot;refresh&quot;&gt;</option>
-<option value="accessibility:bypass">The page contains a heading, skip link, or landmark region</option>
-<option value="accessibility:target-size">Touch targets have sufficient size and spacing</option>
-<option value="accessibility:aria-allowed-role">Uses ARIA roles only on compatible elements</option>
+<option value="accessibility:input-image-alt">Image button alt text</option>
+<option value="accessibility:input-button-name">Input button names</option>
+<option value="accessibility:aria-input-field-name">Input field names</option>
+<option value="accessibility:td-has-header">Large table headers</option>
+<option value="accessibility:link-name">Link names</option>
+<option value="accessibility:link-in-text-block">Links stand out without color</option>
+<option value="accessibility:listitem">List items in lists</option>
+<option value="accessibility:list">List structure</option>
+<option value="accessibility:landmark-one-main">Main landmark</option>
+<option value="accessibility:html-xml-lang-mismatch">Matching language settings</option>
+<option value="accessibility:aria-meter-name">Meter names</option>
+<option value="accessibility:tabindex">Natural tab order</option>
+<option value="accessibility:meta-refresh">No automatic refresh</option>
+<option value="accessibility:empty-heading">No empty headings</option>
+<option value="accessibility:aria-prohibited-attr">No prohibited ARIA attributes</option>
+<option value="accessibility:form-field-multiple-labels">One label per form field</option>
+<option value="accessibility:html-has-lang">Page language</option>
+<option value="accessibility:aria-hidden-body">Page not hidden from screen readers</option>
+<option value="accessibility:aria-progressbar-name">Progress bar names</option>
+<option value="accessibility:aria-required-attr">Required ARIA attributes</option>
+<option value="accessibility:aria-required-children">Required child roles</option>
+<option value="accessibility:aria-required-parent">Required parent roles</option>
+<option value="accessibility:bypass">Skip repeated content</option>
+<option value="accessibility:table-fake-caption">Table captions</option>
+<option value="accessibility:td-headers-attr">Table cell headers</option>
+<option value="accessibility:th-has-data-cells">Table headers have data</option>
+<option value="accessibility:aria-text">Text roles not focusable</option>
+<option value="accessibility:aria-toggle-field-name">Toggle names</option>
+<option value="accessibility:aria-tooltip-name">Tooltip names</option>
+<option value="accessibility:target-size">Touch target size</option>
+<option value="accessibility:aria-treeitem-name">Tree item names</option>
+<option value="accessibility:accesskeys">Unique access keys</option>
+<option value="accessibility:duplicate-id-aria">Unique ARIA IDs</option>
+<option value="accessibility:aria-valid-attr">Valid ARIA attribute names</option>
+<option value="accessibility:aria-roles">Valid ARIA roles</option>
+<option value="accessibility:aria-valid-attr-value">Valid ARIA values</option>
 <option value="accessibility:doctype">Valid doctype</option>
+<option value="accessibility:valid-lang">Valid language codes</option>
+<option value="accessibility:html-lang-valid">Valid page language</option>
+<option value="accessibility:video-caption">Video captions</option>
+<option value="accessibility:label-content-name-mismatch">Visible label matches name</option>
+<option value="accessibility:skip-link">Working skip links</option>
+<option value="accessibility:meta-viewport">Zoom allowed</option>
 </select>
 <select class="form-select js-subfilters d-none" id="subfilter-select-botability" data-topic-key="botability" aria-label="All Botability standards">
 <option value="botability">All Botability standards</option>
 <option value="botability:canonical">Canonical</option>
-<option value="botability:text-content">Content available in document</option>
+<option value="botability:text-content">Content without JavaScript</option>
 <option value="botability:crawlable">Crawlable</option>
-<option value="botability:schema-government-organization">GovernmentOrganization Schema.org type</option>
-<option value="botability:hreflang">hreflang</option>
+<option value="botability:schema-government-organization">Government schema</option>
+<option value="botability:hreflang">Language versions</option>
 <option value="botability:link-text">Link text</option>
 <option value="botability:allowed">Robots allowed</option>
 <option value="botability:valid">Robots valid</option>
@@ -467,22 +467,22 @@ Email
 </select>
 <select class="form-select js-subfilters d-none" id="subfilter-select-security" data-topic-key="security" aria-label="All Security standards">
 <option value="security">All Security standards</option>
-<option value="security:clickjacking-mitigation">Clickjacking mitigation</option>
-<option value="security:csp">Content security policy (CSP)</option>
-<option value="security:errors-in-console">Errors in the console</option>
-<option value="security:hsts">HTTP Strict Transport Security (HSTS)</option>
-<option value="security:https">Hypertext Transfer Protocol Secure (HTTPS)</option>
-<option value="security:paste-preventing-inputs">Paste preventing inputs</option>
+<option value="security:clickjacking-mitigation">Clickjacking protection</option>
+<option value="security:errors-in-console">Console errors</option>
+<option value="security:csp">Content security policy</option>
+<option value="security:xcontenttypeoptions">File type protection</option>
+<option value="security:dotgov">Government domain</option>
+<option value="security:https">HTTPS</option>
+<option value="security:paste-preventing-inputs">Pasting allowed</option>
 <option value="security:securitytxt">security.txt</option>
-<option value="security:dotgov">Sponsored top-level domain (sTLD)</option>
-<option value="security:xcontenttypeoptions">X-Content-Type-Options</option>
+<option value="security:hsts">Strict HTTPS</option>
 </select>
 <select class="form-select js-subfilters d-none" id="subfilter-select-usability" data-topic-key="usability" aria-label="All Usability standards">
 <option value="usability">All Usability standards</option>
-<option value="usability:cls">Cumulative Layout Shift (CLS)</option>
-<option value="usability:fcp">First Contentful Paint (FCP)</option>
-<option value="usability:inp">Interaction to Next Paint (INP)</option>
-<option value="usability:lcp">Largest Contentful Paint (LCP)</option>
+<option value="usability:fcp">First content shown</option>
+<option value="usability:cls">Layout stability</option>
+<option value="usability:lcp">Main content shown</option>
+<option value="usability:viewport">Mobile scaling</option>
 <option value="usability:ogdescription">Open Graph description</option>
 <option value="usability:ogimage">Open Graph image</option>
 <option value="usability:ogimagealt">Open Graph image alt</option>
@@ -492,9 +492,9 @@ Email
 <option value="usability:ogurl">Open Graph URL</option>
 <option value="usability:description">Page description</option>
 <option value="usability:title">Page title</option>
-<option value="usability:ttfb">Time to First Byte (TTFB)</option>
-<option value="usability:viewport">Viewport meta tag</option>
-<option value="usability:www">www resolution</option>
+<option value="usability:inp">Response to input</option>
+<option value="usability:ttfb">Server response time</option>
+<option value="usability:www">www and non-www</option>
 </select>
 <div class="table-responsive">
 <table class="table" id="pages-table">
@@ -600,9 +600,9 @@ Out of 17 automated Web Content Accessibility Guidelines (WCAG) Level A and AA c
 Active
 </span>
 </td>
-<td data-sort="[aria-*] attributes match their roles">
-[aria-*] attributes match their roles
-<a href="https://standards.scangov.org/aria-allowed-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about [aria-*] attributes match their roles" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes are only used where they are supported. <a href=&quot;https://standards.scangov.org/aria-allowed-attr&quot;>Learn more</a>">
+<td data-sort="Allowed ARIA attributes">
+Allowed ARIA attributes
+<a href="https://standards.scangov.org/aria-allowed-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Allowed ARIA attributes" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes are only used where they are supported. <a href=&quot;https://standards.scangov.org/aria-allowed-attr&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -619,9 +619,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="ARIA attributes are used as specified for the element&#39;s role">
-ARIA attributes are used as specified for the element&#39;s role
-<a href="https://standards.scangov.org/aria-conditional-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about ARIA attributes are used as specified for the element&#39;s role" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes are only used when the element&#39;s role allows them. <a href=&quot;https://standards.scangov.org/aria-conditional-attr&quot;>Learn more</a>">
+<td data-sort="ARIA attributes fit the role">
+ARIA attributes fit the role
+<a href="https://standards.scangov.org/aria-conditional-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about ARIA attributes fit the role" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes are only used when the element&#39;s role allows them. <a href=&quot;https://standards.scangov.org/aria-conditional-attr&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -638,9 +638,9 @@ ARIA attributes are used as specified for the element&#39;s role
 Active
 </span>
 </td>
-<td data-sort="[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;">
-[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;
-<a href="https://standards.scangov.org/aria-hidden-body" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about [aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page body is not hidden from screen readers. <a href=&quot;https://standards.scangov.org/aria-hidden-body&quot;>Learn more</a>">
+<td data-sort="Page not hidden from screen readers">
+Page not hidden from screen readers
+<a href="https://standards.scangov.org/aria-hidden-body" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Page not hidden from screen readers" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page body is not hidden from screen readers. <a href=&quot;https://standards.scangov.org/aria-hidden-body&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -657,9 +657,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents">
-[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents
-<a href="https://standards.scangov.org/aria-hidden-focus" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about [aria-hidden=&quot;true&quot;] elements do not contain focusable descendents" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Interactive elements are not hidden from screen reader users. <a href=&quot;https://standards.scangov.org/aria-hidden-focus&quot;>Learn more</a>">
+<td data-sort="Hidden content not focusable">
+Hidden content not focusable
+<a href="https://standards.scangov.org/aria-hidden-focus" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Hidden content not focusable" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Interactive elements are not hidden from screen reader users. <a href=&quot;https://standards.scangov.org/aria-hidden-focus&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -676,9 +676,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="Elements use only permitted ARIA attributes">
-Elements use only permitted ARIA attributes
-<a href="https://standards.scangov.org/aria-prohibited-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Elements use only permitted ARIA attributes" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes are not used where they are prohibited. <a href=&quot;https://standards.scangov.org/aria-prohibited-attr&quot;>Learn more</a>">
+<td data-sort="No prohibited ARIA attributes">
+No prohibited ARIA attributes
+<a href="https://standards.scangov.org/aria-prohibited-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about No prohibited ARIA attributes" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes are not used where they are prohibited. <a href=&quot;https://standards.scangov.org/aria-prohibited-attr&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -695,9 +695,9 @@ Elements use only permitted ARIA attributes
 Active
 </span>
 </td>
-<td data-sort="[aria-*] attributes have valid values">
-[aria-*] attributes have valid values
-<a href="https://standards.scangov.org/aria-valid-attr-value" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about [aria-*] attributes have valid values" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes use valid values so screen readers can interpret them. <a href=&quot;https://standards.scangov.org/aria-valid-attr-value&quot;>Learn more</a>">
+<td data-sort="Valid ARIA values">
+Valid ARIA values
+<a href="https://standards.scangov.org/aria-valid-attr-value" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Valid ARIA values" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes use valid values so screen readers can interpret them. <a href=&quot;https://standards.scangov.org/aria-valid-attr-value&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -714,9 +714,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="[aria-*] attributes are valid and not misspelled">
-[aria-*] attributes are valid and not misspelled
-<a href="https://standards.scangov.org/aria-valid-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about [aria-*] attributes are valid and not misspelled" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes use valid, recognized names. <a href=&quot;https://standards.scangov.org/aria-valid-attr&quot;>Learn more</a>">
+<td data-sort="Valid ARIA attribute names">
+Valid ARIA attribute names
+<a href="https://standards.scangov.org/aria-valid-attr" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Valid ARIA attribute names" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Accessibility attributes use valid, recognized names. <a href=&quot;https://standards.scangov.org/aria-valid-attr&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -733,9 +733,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="Buttons have an accessible name">
-Buttons have an accessible name
-<a href="https://standards.scangov.org/button-name" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Buttons have an accessible name" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Buttons have labels so screen readers can describe their action. <a href=&quot;https://standards.scangov.org/button-name&quot;>Learn more</a>">
+<td data-sort="Button names">
+Button names
+<a href="https://standards.scangov.org/button-name" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Button names" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Buttons have labels so screen readers can describe their action. <a href=&quot;https://standards.scangov.org/button-name&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -752,9 +752,9 @@ Buttons have an accessible name
 Active
 </span>
 </td>
-<td data-sort="Background and foreground colors have a sufficient contrast ratio">
-Background and foreground colors have a sufficient contrast ratio
-<a href="https://standards.scangov.org/color-contrast" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Background and foreground colors have a sufficient contrast ratio" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Text and background colors meet minimum contrast ratios. <a href=&quot;https://standards.scangov.org/color-contrast&quot;>Learn more</a>">
+<td data-sort="Color contrast">
+Color contrast
+<a href="https://standards.scangov.org/color-contrast" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Color contrast" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Text and background colors meet minimum contrast ratios. <a href=&quot;https://standards.scangov.org/color-contrast&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -771,9 +771,9 @@ Background and foreground colors have a sufficient contrast ratio
 Active
 </span>
 </td>
-<td data-sort="Document has a &lt;title&gt; element">
-Document has a &lt;title&gt; element
-<a href="https://standards.scangov.org/document-title" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Document has a &lt;title&gt; element" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page has a descriptive title visible in browser tabs and search results. <a href=&quot;https://standards.scangov.org/document-title&quot;>Learn more</a>">
+<td data-sort="Document title">
+Document title
+<a href="https://standards.scangov.org/document-title" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Document title" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page has a descriptive title visible in browser tabs and search results. <a href=&quot;https://standards.scangov.org/document-title&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -790,9 +790,9 @@ Document has a &lt;title&gt; element
 Active
 </span>
 </td>
-<td data-sort="&lt;frame&gt; or &lt;iframe&gt; elements have a title">
-&lt;frame&gt; or &lt;iframe&gt; elements have a title
-<a href="https://standards.scangov.org/frame-title" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about &lt;frame&gt; or &lt;iframe&gt; elements have a title" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Embedded frames have titles so screen readers can describe their content. <a href=&quot;https://standards.scangov.org/frame-title&quot;>Learn more</a>">
+<td data-sort="Frame titles">
+Frame titles
+<a href="https://standards.scangov.org/frame-title" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Frame titles" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Embedded frames have titles so screen readers can describe their content. <a href=&quot;https://standards.scangov.org/frame-title&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -809,9 +809,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="Heading elements appear in a sequentially-descending order">
-Heading elements appear in a sequentially-descending order
-<a href="https://standards.scangov.org/heading-order" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Heading elements appear in a sequentially-descending order" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Page headings follow a logical order without skipping levels. <a href=&quot;https://standards.scangov.org/heading-order&quot;>Learn more</a>">
+<td data-sort="Heading order">
+Heading order
+<a href="https://standards.scangov.org/heading-order" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Heading order" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Page headings follow a logical order without skipping levels. <a href=&quot;https://standards.scangov.org/heading-order&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -826,9 +826,9 @@ Heading elements appear in a sequentially-descending order
 Active
 </span>
 </td>
-<td data-sort="&lt;html&gt; element has a [lang] attribute">
-&lt;html&gt; element has a [lang] attribute
-<a href="https://standards.scangov.org/html-has-lang" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about &lt;html&gt; element has a [lang] attribute" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page declares its language so screen readers use the correct voice. <a href=&quot;https://standards.scangov.org/html-has-lang&quot;>Learn more</a>">
+<td data-sort="Page language">
+Page language
+<a href="https://standards.scangov.org/html-has-lang" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Page language" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page declares its language so screen readers use the correct voice. <a href=&quot;https://standards.scangov.org/html-has-lang&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -845,9 +845,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="&lt;html&gt; element has a valid value for its [lang] attribute">
-&lt;html&gt; element has a valid value for its [lang] attribute
-<a href="https://standards.scangov.org/html-lang-valid" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about &lt;html&gt; element has a valid value for its [lang] attribute" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page has a valid language code so screen readers pronounce content correctly. <a href=&quot;https://standards.scangov.org/html-lang-valid&quot;>Learn more</a>">
+<td data-sort="Valid page language">
+Valid page language
+<a href="https://standards.scangov.org/html-lang-valid" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Valid page language" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page has a valid language code so screen readers pronounce content correctly. <a href=&quot;https://standards.scangov.org/html-lang-valid&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -864,9 +864,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="Image elements have [alt] attributes">
-Image elements have [alt] attributes
-<a href="https://standards.scangov.org/image-alt" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Image elements have [alt] attributes" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Images have descriptive alt text or are marked as decorative. <a href=&quot;https://standards.scangov.org/image-alt&quot;>Learn more</a>">
+<td data-sort="Image alt text">
+Image alt text
+<a href="https://standards.scangov.org/image-alt" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Image alt text" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Images have descriptive alt text or are marked as decorative. <a href=&quot;https://standards.scangov.org/image-alt&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -883,9 +883,9 @@ Image elements have [alt] attributes
 Missing
 </span>
 </td>
-<td data-sort="Links have a discernible name">
-Links have a discernible name
-<a href="https://standards.scangov.org/link-name" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Links have a discernible name" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Links have unique, descriptive text so users know where they go. <a href=&quot;https://standards.scangov.org/link-name&quot;>Learn more</a>">
+<td data-sort="Link names">
+Link names
+<a href="https://standards.scangov.org/link-name" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Link names" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Links have unique, descriptive text so users know where they go. <a href=&quot;https://standards.scangov.org/link-name&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -902,9 +902,9 @@ Links have a discernible name
 Active
 </span>
 </td>
-<td data-sort="[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5">
-[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5
-<a href="https://standards.scangov.org/meta-viewport" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about [user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page allows users to zoom in on mobile devices. <a href=&quot;https://standards.scangov.org/meta-viewport&quot;>Learn more</a>">
+<td data-sort="Zoom allowed">
+Zoom allowed
+<a href="https://standards.scangov.org/meta-viewport" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Zoom allowed" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page allows users to zoom in on mobile devices. <a href=&quot;https://standards.scangov.org/meta-viewport&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -921,9 +921,9 @@ Active
 Active
 </span>
 </td>
-<td data-sort="Skip links are focusable">
-Skip links are focusable
-<a href="https://standards.scangov.org/skip-link" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Skip links are focusable" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Skip links are visible and reachable by keyboard so users can bypass navigation. <a href=&quot;https://standards.scangov.org/skip-link&quot;>Learn more</a>">
+<td data-sort="Working skip links">
+Working skip links
+<a href="https://standards.scangov.org/skip-link" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Working skip links" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Skip links are visible and reachable by keyboard so users can bypass navigation. <a href=&quot;https://standards.scangov.org/skip-link&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -938,9 +938,9 @@ Skip links are focusable
 Active
 </span>
 </td>
-<td data-sort="Touch targets have sufficient size and spacing">
-Touch targets have sufficient size and spacing
-<a href="https://standards.scangov.org/target-size" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Touch targets have sufficient size and spacing" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Buttons and interactive elements are large enough to tap easily on touch screens. <a href=&quot;https://standards.scangov.org/target-size&quot;>Learn more</a>">
+<td data-sort="Touch target size">
+Touch target size
+<a href="https://standards.scangov.org/target-size" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Touch target size" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Buttons and interactive elements are large enough to tap easily on touch screens. <a href=&quot;https://standards.scangov.org/target-size&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -957,9 +957,9 @@ Touch targets have sufficient size and spacing
 Active
 </span>
 </td>
-<td data-sort="Document has a main landmark">
-Document has a main landmark
-<a href="https://standards.scangov.org/landmark-one-main" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Document has a main landmark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page has exactly one main content area so screen readers can navigate to it. <a href=&quot;https://standards.scangov.org/landmark-one-main&quot;>Learn more</a>">
+<td data-sort="Main landmark">
+Main landmark
+<a href="https://standards.scangov.org/landmark-one-main" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Main landmark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page has exactly one main content area so screen readers can navigate to it. <a href=&quot;https://standards.scangov.org/landmark-one-main&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1157,9 +1157,9 @@ Link text
 Active
 </span>
 </td>
-<td data-sort="hreflang">
-hreflang
-<a href="https://standards.scangov.org/hreflang" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about hreflang" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Pages declare their language and region for international users. <a href=&quot;https://standards.scangov.org/hreflang&quot;>Learn more</a>">
+<td data-sort="Language versions">
+Language versions
+<a href="https://standards.scangov.org/hreflang" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Language versions" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Pages declare their language and region for international users. <a href=&quot;https://standards.scangov.org/hreflang&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1189,9 +1189,9 @@ Crawlable
 Active
 </span>
 </td>
-<td data-sort="Content available in document">
-Content available in document
-<a href="https://standards.scangov.org/text-content" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Content available in document" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page&#39;s main content loads without requiring JavaScript. <a href=&quot;https://standards.scangov.org/text-content&quot;>Learn more</a>">
+<td data-sort="Content without JavaScript">
+Content without JavaScript
+<a href="https://standards.scangov.org/text-content" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Content without JavaScript" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page&#39;s main content loads without requiring JavaScript. <a href=&quot;https://standards.scangov.org/text-content&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1205,9 +1205,9 @@ Content available in document
 Missing
 </span>
 </td>
-<td data-sort="GovernmentOrganization Schema.org type">
-GovernmentOrganization Schema.org type
-<a href="https://standards.scangov.org/schema-government-organization" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about GovernmentOrganization Schema.org type" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Homepage is marked up as an official government organization. <a href=&quot;https://standards.scangov.org/schema-government-organization&quot;>Learn more</a>">
+<td data-sort="Government schema">
+Government schema
+<a href="https://standards.scangov.org/schema-government-organization" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Government schema" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Homepage is marked up as an official government organization. <a href=&quot;https://standards.scangov.org/schema-government-organization&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1370,9 +1370,9 @@ Score
 Active
 </span>
 </td>
-<td data-sort="Content security policy (CSP)">
-Content security policy (CSP)
-<a href="https://standards.scangov.org/csp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Content security policy (CSP)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site has a policy that limits what external content can load on its pages. <a href=&quot;https://standards.scangov.org/csp&quot;>Learn more</a>">
+<td data-sort="Content security policy">
+Content security policy
+<a href="https://standards.scangov.org/csp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Content security policy" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site has a policy that limits what external content can load on its pages. <a href=&quot;https://standards.scangov.org/csp&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1386,9 +1386,9 @@ Content security policy (CSP)
 Active
 </span>
 </td>
-<td data-sort="HTTP Strict Transport Security (HSTS)">
-HTTP Strict Transport Security (HSTS)
-<a href="https://standards.scangov.org/hsts" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about HTTP Strict Transport Security (HSTS)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site forces an encrypted HTTPS connection for all users. <a href=&quot;https://standards.scangov.org/hsts&quot;>Learn more</a>">
+<td data-sort="Strict HTTPS">
+Strict HTTPS
+<a href="https://standards.scangov.org/hsts" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Strict HTTPS" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site forces an encrypted HTTPS connection for all users. <a href=&quot;https://standards.scangov.org/hsts&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1402,9 +1402,9 @@ HTTP Strict Transport Security (HSTS)
 Active
 </span>
 </td>
-<td data-sort="Errors in the console">
-Errors in the console
-<a href="https://standards.scangov.org/errors-in-console" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Errors in the console" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page loads without JavaScript or network errors. <a href=&quot;https://standards.scangov.org/errors-in-console&quot;>Learn more</a>">
+<td data-sort="Console errors">
+Console errors
+<a href="https://standards.scangov.org/errors-in-console" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Console errors" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page loads without JavaScript or network errors. <a href=&quot;https://standards.scangov.org/errors-in-console&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1418,9 +1418,9 @@ Errors in the console
 Active
 </span>
 </td>
-<td data-sort="Clickjacking mitigation">
-Clickjacking mitigation
-<a href="https://standards.scangov.org/clickjacking-mitigation" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Clickjacking mitigation" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site prevents other websites from embedding its pages to trick users into clicking. <a href=&quot;https://standards.scangov.org/clickjacking-mitigation&quot;>Learn more</a>">
+<td data-sort="Clickjacking protection">
+Clickjacking protection
+<a href="https://standards.scangov.org/clickjacking-mitigation" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Clickjacking protection" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site prevents other websites from embedding its pages to trick users into clicking. <a href=&quot;https://standards.scangov.org/clickjacking-mitigation&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1434,9 +1434,9 @@ Clickjacking mitigation
 Active
 </span>
 </td>
-<td data-sort="Paste preventing inputs">
-Paste preventing inputs
-<a href="https://standards.scangov.org/paste-preventing-inputs" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Paste preventing inputs" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page lets users paste content into form fields. <a href=&quot;https://standards.scangov.org/paste-preventing-inputs&quot;>Learn more</a>">
+<td data-sort="Pasting allowed">
+Pasting allowed
+<a href="https://standards.scangov.org/paste-preventing-inputs" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Pasting allowed" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page lets users paste content into form fields. <a href=&quot;https://standards.scangov.org/paste-preventing-inputs&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1450,9 +1450,9 @@ Paste preventing inputs
 Active
 </span>
 </td>
-<td data-sort="Hypertext Transfer Protocol Secure (HTTPS)">
-Hypertext Transfer Protocol Secure (HTTPS)
-<a href="https://standards.scangov.org/https" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Hypertext Transfer Protocol Secure (HTTPS)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site uses HTTPS to encrypt data between the server and users. <a href=&quot;https://standards.scangov.org/https&quot;>Learn more</a>">
+<td data-sort="HTTPS">
+HTTPS
+<a href="https://standards.scangov.org/https" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about HTTPS" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site uses HTTPS to encrypt data between the server and users. <a href=&quot;https://standards.scangov.org/https&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1466,9 +1466,9 @@ Hypertext Transfer Protocol Secure (HTTPS)
 Active
 </span>
 </td>
-<td data-sort="Sponsored top-level domain (sTLD)">
-Sponsored top-level domain (sTLD)
-<a href="https://standards.scangov.org/dotgov" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Sponsored top-level domain (sTLD)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site uses a government-issued domain (.gov, .edu, or .mil). <a href=&quot;https://standards.scangov.org/dotgov&quot;>Learn more</a>">
+<td data-sort="Government domain">
+Government domain
+<a href="https://standards.scangov.org/dotgov" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Government domain" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site uses a government-issued domain (.gov, .edu, or .mil). <a href=&quot;https://standards.scangov.org/dotgov&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1482,9 +1482,9 @@ Sponsored top-level domain (sTLD)
 Missing
 </span>
 </td>
-<td data-sort="X-Content-Type-Options">
-X-Content-Type-Options
-<a href="https://standards.scangov.org/xcontenttypeoptions" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about X-Content-Type-Options" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site tells browsers not to guess the type of files it serves. <a href=&quot;https://standards.scangov.org/xcontenttypeoptions&quot;>Learn more</a>">
+<td data-sort="File type protection">
+File type protection
+<a href="https://standards.scangov.org/xcontenttypeoptions" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about File type protection" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site tells browsers not to guess the type of files it serves. <a href=&quot;https://standards.scangov.org/xcontenttypeoptions&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1632,9 +1632,9 @@ Page description
 Active
 </span>
 </td>
-<td data-sort="Viewport meta tag">
-Viewport meta tag
-<a href="https://standards.scangov.org/viewport" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Viewport meta tag" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page scales correctly on mobile devices and tablets. <a href=&quot;https://standards.scangov.org/viewport&quot;>Learn more</a>">
+<td data-sort="Mobile scaling">
+Mobile scaling
+<a href="https://standards.scangov.org/viewport" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Mobile scaling" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page scales correctly on mobile devices and tablets. <a href=&quot;https://standards.scangov.org/viewport&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1760,9 +1760,9 @@ Open Graph image alt
 Missing
 </span>
 </td>
-<td data-sort="First Contentful Paint (FCP)">
-First Contentful Paint (FCP)
-<a href="https://standards.scangov.org/fcp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about First Contentful Paint (FCP)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page starts displaying content within 1.8 seconds. <a href=&quot;https://standards.scangov.org/fcp&quot;>Learn more</a>">
+<td data-sort="First content shown">
+First content shown
+<a href="https://standards.scangov.org/fcp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about First content shown" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page starts displaying content within 1.8 seconds. <a href=&quot;https://standards.scangov.org/fcp&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1776,9 +1776,9 @@ First Contentful Paint (FCP)
 Missing
 </span>
 </td>
-<td data-sort="Largest Contentful Paint (LCP)">
-Largest Contentful Paint (LCP)
-<a href="https://standards.scangov.org/lcp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Largest Contentful Paint (LCP)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page&#39;s main content loads within 2.5 seconds. <a href=&quot;https://standards.scangov.org/lcp&quot;>Learn more</a>">
+<td data-sort="Main content shown">
+Main content shown
+<a href="https://standards.scangov.org/lcp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Main content shown" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page&#39;s main content loads within 2.5 seconds. <a href=&quot;https://standards.scangov.org/lcp&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1792,9 +1792,9 @@ Largest Contentful Paint (LCP)
 Missing
 </span>
 </td>
-<td data-sort="Cumulative Layout Shift (CLS)">
-Cumulative Layout Shift (CLS)
-<a href="https://standards.scangov.org/cls" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Cumulative Layout Shift (CLS)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Page content stays in place as the page loads. <a href=&quot;https://standards.scangov.org/cls&quot;>Learn more</a>">
+<td data-sort="Layout stability">
+Layout stability
+<a href="https://standards.scangov.org/cls" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Layout stability" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Page content stays in place as the page loads. <a href=&quot;https://standards.scangov.org/cls&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1808,9 +1808,9 @@ Cumulative Layout Shift (CLS)
 Missing
 </span>
 </td>
-<td data-sort="Time to First Byte (TTFB)">
-Time to First Byte (TTFB)
-<a href="https://standards.scangov.org/ttfb" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Time to First Byte (TTFB)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The server sends the first byte of content within 0.8 seconds. <a href=&quot;https://standards.scangov.org/ttfb&quot;>Learn more</a>">
+<td data-sort="Server response time">
+Server response time
+<a href="https://standards.scangov.org/ttfb" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Server response time" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The server sends the first byte of content within 0.8 seconds. <a href=&quot;https://standards.scangov.org/ttfb&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1824,9 +1824,9 @@ Time to First Byte (TTFB)
 Active
 </span>
 </td>
-<td data-sort="Interaction to Next Paint (INP)">
-Interaction to Next Paint (INP)
-<a href="https://standards.scangov.org/inp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Interaction to Next Paint (INP)" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page responds to user interactions in under 0.2 seconds. <a href=&quot;https://standards.scangov.org/inp&quot;>Learn more</a>">
+<td data-sort="Response to input">
+Response to input
+<a href="https://standards.scangov.org/inp" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Response to input" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The page responds to user interactions in under 0.2 seconds. <a href=&quot;https://standards.scangov.org/inp&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>
@@ -1840,9 +1840,9 @@ Interaction to Next Paint (INP)
 Active
 </span>
 </td>
-<td data-sort="www resolution">
-www resolution
-<a href="https://standards.scangov.org/www" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about www resolution" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site works whether users type www or not. <a href=&quot;https://standards.scangov.org/www&quot;>Learn more</a>">
+<td data-sort="www and non-www">
+www and non-www
+<a href="https://standards.scangov.org/www" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about www and non-www" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="The site works whether users type www or not. <a href=&quot;https://standards.scangov.org/www&quot;>Learn more</a>">
 <svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
 </a>
 <br>

@@ -383,80 +383,80 @@ Email
 </ul>
 <select class="form-select js-subfilters d-none" id="subfilter-select-accessibility" data-topic-key="accessibility" aria-label="All Accessibility standards">
 <option value="accessibility">All Accessibility standards</option>
-<option value="accessibility:definition-list">&lt;dl&gt;&#39;s contain only properly-ordered &lt;dt&gt; and &lt;dd&gt; groups, &lt;script&gt;, &lt;template&gt; or &lt;div&gt; elements</option>
-<option value="accessibility:frame-title">&lt;frame&gt; or &lt;iframe&gt; elements have a title</option>
-<option value="accessibility:html-has-lang">&lt;html&gt; element has a [lang] attribute</option>
-<option value="accessibility:html-lang-valid">&lt;html&gt; element has a valid value for its [lang] attribute</option>
-<option value="accessibility:html-xml-lang-mismatch">&lt;html&gt; element has an [xml:lang] attribute with the same base language as the [lang] attribute</option>
-<option value="accessibility:input-image-alt">&lt;input type=&quot;image&quot;&gt; elements have [alt] text</option>
-<option value="accessibility:object-alt">&lt;object&gt; elements have alternate text</option>
-<option value="accessibility:td-has-header">&lt;td&gt; elements in a large &lt;table&gt; have one or more table headers</option>
-<option value="accessibility:th-has-data-cells">&lt;th&gt; elements and elements with [role=&quot;columnheader&quot;/&quot;rowheader&quot;] have data cells they describe</option>
-<option value="accessibility:video-caption">&lt;video&gt; elements contain a &lt;track&gt; element with [kind=&quot;captions&quot;]</option>
-<option value="accessibility:accesskeys">[accesskey] values are unique</option>
-<option value="accessibility:aria-valid-attr">[aria-*] attributes are valid and not misspelled</option>
-<option value="accessibility:aria-valid-attr-value">[aria-*] attributes have valid values</option>
-<option value="accessibility:aria-allowed-attr">[aria-*] attributes match their roles</option>
-<option value="accessibility:aria-hidden-focus">[aria-hidden=&quot;true&quot;] elements do not contain focusable descendents</option>
-<option value="accessibility:aria-hidden-body">[aria-hidden=&quot;true&quot;] is not present on the document &lt;body&gt;</option>
-<option value="accessibility:valid-lang">[lang] attributes have a valid value</option>
-<option value="accessibility:aria-roles">[role] values are valid</option>
-<option value="accessibility:aria-required-parent">[role]s are contained by their required parent element</option>
-<option value="accessibility:aria-required-attr">[role]s have all required [aria-*] attributes</option>
-<option value="accessibility:meta-viewport">[user-scalable=&quot;no&quot;] is not used in the &lt;meta name=&quot;viewport&quot;&gt; element and the [maximum-scale] attribute is not less than 5</option>
-<option value="accessibility:empty-heading">All heading elements contain content</option>
-<option value="accessibility:aria-conditional-attr">ARIA attributes are used as specified for the element&#39;s role</option>
-<option value="accessibility:duplicate-id-aria">ARIA IDs are unique</option>
-<option value="accessibility:aria-input-field-name">ARIA input fields have accessible names</option>
-<option value="accessibility:aria-meter-name">ARIA meter elements have accessible names</option>
-<option value="accessibility:aria-progressbar-name">ARIA progressbar elements have accessible names</option>
-<option value="accessibility:aria-toggle-field-name">ARIA toggle fields have accessible names</option>
-<option value="accessibility:aria-tooltip-name">ARIA tooltip elements have accessible names</option>
-<option value="accessibility:aria-treeitem-name">ARIA treeitem elements have accessible names</option>
-<option value="accessibility:color-contrast">Background and foreground colors have a sufficient contrast ratio</option>
-<option value="accessibility:aria-command-name">button, link, and menuitem elements have accessible names</option>
-<option value="accessibility:button-name">Buttons have an accessible name</option>
-<option value="accessibility:td-headers-attr">Cells in a &lt;table&gt; element that use the [headers] attribute refer to table cells within the same table</option>
+<option value="accessibility:aria-allowed-attr">Allowed ARIA attributes</option>
+<option value="accessibility:aria-allowed-role">Allowed ARIA roles</option>
+<option value="accessibility:image-redundant-alt">Alt text not repeated</option>
+<option value="accessibility:aria-conditional-attr">ARIA attributes fit the role</option>
+<option value="accessibility:button-name">Button names</option>
+<option value="accessibility:aria-command-name">Button, link and menu names</option>
 <option value="accessibility:charset">Character encoding</option>
-<option value="accessibility:dlitem">Definition list items are wrapped in &lt;dl&gt; elements</option>
-<option value="accessibility:aria-deprecated-role">Deprecated ARIA roles were not used</option>
-<option value="accessibility:document-title">Document has a &lt;title&gt; element</option>
-<option value="accessibility:landmark-one-main">Document has a main landmark</option>
-<option value="accessibility:aria-prohibited-attr">Elements use only permitted ARIA attributes</option>
-<option value="accessibility:aria-required-children">Elements with an ARIA [role] that require children to contain a specific [role] have all required children</option>
-<option value="accessibility:aria-dialog-name">Elements with role=&quot;dialog&quot; or role=&quot;alertdialog&quot; have accessible names</option>
-<option value="accessibility:aria-text">Elements with the role=text attribute do not have focusable descendents</option>
-<option value="accessibility:label-content-name-mismatch">Elements with visible text labels have matching accessible names</option>
-<option value="accessibility:label">Form elements have associated labels</option>
-<option value="accessibility:heading-order">Heading elements appear in a sequentially-descending order</option>
-<option value="accessibility:identical-links-same-purpose">Identical links have the same purpose</option>
+<option value="accessibility:color-contrast">Color contrast</option>
+<option value="accessibility:identical-links-same-purpose">Consistent link text</option>
+<option value="accessibility:aria-deprecated-role">Current ARIA roles</option>
+<option value="accessibility:dlitem">Definition list items</option>
+<option value="accessibility:definition-list">Definition list structure</option>
+<option value="accessibility:aria-dialog-name">Dialog names</option>
+<option value="accessibility:table-duplicate-name">Distinct table caption and summary</option>
+<option value="accessibility:document-title">Document title</option>
+<option value="accessibility:select-name">Dropdown labels</option>
+<option value="accessibility:object-alt">Embedded object alt text</option>
+<option value="accessibility:label">Form labels</option>
+<option value="accessibility:frame-title">Frame titles</option>
+<option value="accessibility:heading-order">Heading order</option>
+<option value="accessibility:aria-hidden-focus">Hidden content not focusable</option>
+<option value="accessibility:image-alt">Image alt text</option>
 <option value="accessibility:image-aspect-ratio">Image aspect ratio</option>
-<option value="accessibility:image-redundant-alt">Image elements do not have [alt] attributes that are redundant text</option>
-<option value="accessibility:image-alt">Image elements have [alt] attributes</option>
-<option value="accessibility:input-button-name">Input buttons have discernible text</option>
-<option value="accessibility:link-in-text-block">Links are distinguishable without relying on color</option>
-<option value="accessibility:link-name">Links have a discernible name</option>
-<option value="accessibility:listitem">List items (&lt;li&gt;) are contained within &lt;ul&gt;, &lt;ol&gt; or &lt;menu&gt; parent elements</option>
-<option value="accessibility:list">Lists contain only &lt;li&gt; elements and script supporting elements (&lt;script&gt; and &lt;template&gt;)</option>
-<option value="accessibility:tabindex">No element has a [tabindex] value greater than 0</option>
-<option value="accessibility:form-field-multiple-labels">No form fields have multiple labels</option>
-<option value="accessibility:select-name">Select elements have associated label elements</option>
-<option value="accessibility:skip-link">Skip links are focusable</option>
-<option value="accessibility:table-duplicate-name">Tables have different content in the summary attribute and &lt;caption&gt;</option>
-<option value="accessibility:table-fake-caption">Tables use &lt;caption&gt; instead of cells with the [colspan] attribute to indicate a caption</option>
-<option value="accessibility:meta-refresh">The document does not use &lt;meta http-equiv=&quot;refresh&quot;&gt;</option>
-<option value="accessibility:bypass">The page contains a heading, skip link, or landmark region</option>
-<option value="accessibility:target-size">Touch targets have sufficient size and spacing</option>
-<option value="accessibility:aria-allowed-role">Uses ARIA roles only on compatible elements</option>
+<option value="accessibility:input-image-alt">Image button alt text</option>
+<option value="accessibility:input-button-name">Input button names</option>
+<option value="accessibility:aria-input-field-name">Input field names</option>
+<option value="accessibility:td-has-header">Large table headers</option>
+<option value="accessibility:link-name">Link names</option>
+<option value="accessibility:link-in-text-block">Links stand out without color</option>
+<option value="accessibility:listitem">List items in lists</option>
+<option value="accessibility:list">List structure</option>
+<option value="accessibility:landmark-one-main">Main landmark</option>
+<option value="accessibility:html-xml-lang-mismatch">Matching language settings</option>
+<option value="accessibility:aria-meter-name">Meter names</option>
+<option value="accessibility:tabindex">Natural tab order</option>
+<option value="accessibility:meta-refresh">No automatic refresh</option>
+<option value="accessibility:empty-heading">No empty headings</option>
+<option value="accessibility:aria-prohibited-attr">No prohibited ARIA attributes</option>
+<option value="accessibility:form-field-multiple-labels">One label per form field</option>
+<option value="accessibility:html-has-lang">Page language</option>
+<option value="accessibility:aria-hidden-body">Page not hidden from screen readers</option>
+<option value="accessibility:aria-progressbar-name">Progress bar names</option>
+<option value="accessibility:aria-required-attr">Required ARIA attributes</option>
+<option value="accessibility:aria-required-children">Required child roles</option>
+<option value="accessibility:aria-required-parent">Required parent roles</option>
+<option value="accessibility:bypass">Skip repeated content</option>
+<option value="accessibility:table-fake-caption">Table captions</option>
+<option value="accessibility:td-headers-attr">Table cell headers</option>
+<option value="accessibility:th-has-data-cells">Table headers have data</option>
+<option value="accessibility:aria-text">Text roles not focusable</option>
+<option value="accessibility:aria-toggle-field-name">Toggle names</option>
+<option value="accessibility:aria-tooltip-name">Tooltip names</option>
+<option value="accessibility:target-size">Touch target size</option>
+<option value="accessibility:aria-treeitem-name">Tree item names</option>
+<option value="accessibility:accesskeys">Unique access keys</option>
+<option value="accessibility:duplicate-id-aria">Unique ARIA IDs</option>
+<option value="accessibility:aria-valid-attr">Valid ARIA attribute names</option>
+<option value="accessibility:aria-roles">Valid ARIA roles</option>
+<option value="accessibility:aria-valid-attr-value">Valid ARIA values</option>
 <option value="accessibility:doctype">Valid doctype</option>
+<option value="accessibility:valid-lang">Valid language codes</option>
+<option value="accessibility:html-lang-valid">Valid page language</option>
+<option value="accessibility:video-caption">Video captions</option>
+<option value="accessibility:label-content-name-mismatch">Visible label matches name</option>
+<option value="accessibility:skip-link">Working skip links</option>
+<option value="accessibility:meta-viewport">Zoom allowed</option>
 </select>
 <select class="form-select js-subfilters d-none" id="subfilter-select-botability" data-topic-key="botability" aria-label="All Botability standards">
 <option value="botability">All Botability standards</option>
 <option value="botability:canonical">Canonical</option>
-<option value="botability:text-content">Content available in document</option>
+<option value="botability:text-content">Content without JavaScript</option>
 <option value="botability:crawlable">Crawlable</option>
-<option value="botability:schema-government-organization">GovernmentOrganization Schema.org type</option>
-<option value="botability:hreflang">hreflang</option>
+<option value="botability:schema-government-organization">Government schema</option>
+<option value="botability:hreflang">Language versions</option>
 <option value="botability:link-text">Link text</option>
 <option value="botability:allowed">Robots allowed</option>
 <option value="botability:valid">Robots valid</option>
@@ -470,22 +470,22 @@ Email
 </select>
 <select class="form-select js-subfilters d-none" id="subfilter-select-security" data-topic-key="security" aria-label="All Security standards">
 <option value="security">All Security standards</option>
-<option value="security:clickjacking-mitigation">Clickjacking mitigation</option>
-<option value="security:csp">Content security policy (CSP)</option>
-<option value="security:errors-in-console">Errors in the console</option>
-<option value="security:hsts">HTTP Strict Transport Security (HSTS)</option>
-<option value="security:https">Hypertext Transfer Protocol Secure (HTTPS)</option>
-<option value="security:paste-preventing-inputs">Paste preventing inputs</option>
+<option value="security:clickjacking-mitigation">Clickjacking protection</option>
+<option value="security:errors-in-console">Console errors</option>
+<option value="security:csp">Content security policy</option>
+<option value="security:xcontenttypeoptions">File type protection</option>
+<option value="security:dotgov">Government domain</option>
+<option value="security:https">HTTPS</option>
+<option value="security:paste-preventing-inputs">Pasting allowed</option>
 <option value="security:securitytxt">security.txt</option>
-<option value="security:dotgov">Sponsored top-level domain (sTLD)</option>
-<option value="security:xcontenttypeoptions">X-Content-Type-Options</option>
+<option value="security:hsts">Strict HTTPS</option>
 </select>
 <select class="form-select js-subfilters d-none" id="subfilter-select-usability" data-topic-key="usability" aria-label="All Usability standards">
 <option value="usability">All Usability standards</option>
-<option value="usability:cls">Cumulative Layout Shift (CLS)</option>
-<option value="usability:fcp">First Contentful Paint (FCP)</option>
-<option value="usability:inp">Interaction to Next Paint (INP)</option>
-<option value="usability:lcp">Largest Contentful Paint (LCP)</option>
+<option value="usability:fcp">First content shown</option>
+<option value="usability:cls">Layout stability</option>
+<option value="usability:lcp">Main content shown</option>
+<option value="usability:viewport">Mobile scaling</option>
 <option value="usability:ogdescription">Open Graph description</option>
 <option value="usability:ogimage">Open Graph image</option>
 <option value="usability:ogimagealt">Open Graph image alt</option>
@@ -495,9 +495,9 @@ Email
 <option value="usability:ogurl">Open Graph URL</option>
 <option value="usability:description">Page description</option>
 <option value="usability:title">Page title</option>
-<option value="usability:ttfb">Time to First Byte (TTFB)</option>
-<option value="usability:viewport">Viewport meta tag</option>
-<option value="usability:www">www resolution</option>
+<option value="usability:inp">Response to input</option>
+<option value="usability:ttfb">Server response time</option>
+<option value="usability:www">www and non-www</option>
 </select>
 <div class="table-responsive">
 <table class="table" id="pages-table">
