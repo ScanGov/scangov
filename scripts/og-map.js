@@ -32,9 +32,9 @@ const MAP_HEIGHT = 593;
 // Light theme values of --bs-success, --bs-warning, --bs-danger,
 // --bs-inaccessible, --bs-body-bg and --sg-chart-series-1.
 const COLORS = {
-    success: '#7fb135',
-    warning: '#face00',
-    danger: '#e41d3d',
+    success: '#165e2a',
+    warning: '#684c00',
+    danger: '#a8102a',
     inaccessible: '#6c757d',
     background: '#ffffff',
     series1: '#1c5cab',

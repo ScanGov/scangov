@@ -16,9 +16,9 @@
 
   // ---- Messages ----
   // See the messages skill in ScanGov/skills. Instant actions: the button shows
-  // a check for 2 seconds and a live region announces it. A toast that reports
-  // a problem (danger, warning) stays until it is closed; any other toast
-  // closes itself after 6 seconds.
+  // a check for 2 seconds and a live region announces it. Every toast has a
+  // Close button and stays until it is closed, so there is time to read it
+  // (WCAG AAA 2.2.3 no timing).
   //
   // The words come from the catalog (_data/messages.json) through
   // public/js/messages.js when the page loads it. These copies keep the buttons
@@ -84,11 +84,11 @@
     timers.set(button, window.setTimeout(function () { setState(button, 'default'); }, 2000));
   }
   // A toast: a problem (danger, warning) or the result of a long action
-  // (success, info). An optional title goes on the first line. A problem toast
-  // has a close button and stays until it is closed, so there is time to read it.
+  // (success, info). An optional title goes on the first line. A problem has
+  // role="alert", any other toast role="status".
   function toast(type, text, title) {
     const severity = ['danger', 'warning', 'info', 'success'].indexOf(type) === -1 ? 'success' : type;
-    const stays = severity === 'danger' || severity === 'warning';
+    const problem = severity === 'danger' || severity === 'warning';
     let holder = document.getElementById('action-toasts');
     if (!holder) {
       holder = document.createElement('div');
@@ -101,7 +101,7 @@
     const item = document.createElement('div');
     item.className = 'toast show border-0 text-bg-' + severity;
     item.dataset.text = text;
-    item.setAttribute('role', stays ? 'alert' : 'status');
+    item.setAttribute('role', problem ? 'alert' : 'status');
     const row = document.createElement('div');
     row.className = 'd-flex align-items-start';
     const body = document.createElement('div');
@@ -116,19 +116,15 @@
     line.textContent = text;
     body.appendChild(line);
     row.appendChild(body);
-    if (stays) {
-      const close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'btn-close me-2 mt-2';
-      // A white X on the red toast, in light mode too.
-      if (severity === 'danger') close.setAttribute('data-bs-theme', 'dark');
-      close.setAttribute('aria-label', 'Close');
-      close.addEventListener('click', function () { item.remove(); });
-      row.appendChild(close);
-    }
+    // The X takes the toast's text color from scangov.css.
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'btn-close me-2 mt-2';
+    close.setAttribute('aria-label', 'Close');
+    close.addEventListener('click', function () { item.remove(); });
+    row.appendChild(close);
     item.appendChild(row);
     holder.appendChild(item);
-    if (!stays) window.setTimeout(function () { item.remove(); }, 6000);
   }
   function fail(text) { toast('danger', text); }
   // The button that opened a menu shows the check, not the menu item.
