@@ -63,6 +63,8 @@
     --bs-body-bg-rgb: 26, 27, 46;
     --bs-body-secondary-bg: #13141f;
     --bs-link-color: #4FB8F0;
+    /* Inline code: 7:1 or better on the page and card fills (WCAG 1.4.6). */
+    --bs-code-color: #ee9fc6;
     --bs-link-color-rgb: 79, 184, 240;
     --bs-link-hover-color: var(--bs-link-color);
     --bs-link-hover-color-rgb: 79, 184, 240;
@@ -189,6 +191,8 @@
     --bs-body-secondary-bg: #f4f6f9;
     /* WCAG 2.2 AA: #2563eb on #fff = 4.66:1 ✓ */
     --bs-link-color: #2563eb;
+    /* Inline code: 7:1 or better on the page and card fills (WCAG 1.4.6). */
+    --bs-code-color: #9c1c5a;
     --bs-link-color-rgb: 37, 99, 235;
     --bs-link-hover-color: var(--bs-link-color);
     --bs-link-hover-color-rgb: 37, 99, 235;
@@ -494,6 +498,15 @@ html {
     border-radius: 2px;
 }
 
+/* Bootstrap's .nav-link:focus-visible swaps the outline for a faint 25% box
+   shadow, which outranks the rule above. Keep the shared outline on nav links
+   too (WCAG 2.4.7). */
+.nav-link:focus-visible {
+    outline: 3px solid var(--bs-link-color);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
 /* Remove outline on mouse/touch click, keep for keyboard (WCAG 2.4.7) */
 :focus:not(:focus-visible) {
     outline: none;
@@ -506,12 +519,23 @@ button:not(.card *) {
     min-width: 24px;
 }
 
-/* Reduced motion (WCAG 2.3.3) */
+/* Stacked links in a table cell list sit one small line apart, just under
+   the 24px spacing targets need; a little space between items clears it
+   (WCAG 2.5.8). */
+td ul > li + li,
+td ol > li + li {
+    margin-top: 0.375rem;
+}
+
+/* Reduced motion (WCAG 2.3.3). Transitions get 0s, not 0.01ms: any tiny
+   duration turns every style change into a transition, so text resized by
+   the reader's font-size setting (1.4.4) reports its old size until it ends. */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
         scroll-behavior: auto !important;
     }
 }
@@ -1850,6 +1874,9 @@ svg.fa-circle-right {
 a.heading-anchor-text {
     color: inherit !important;
     text-decoration: none;
+    /* A heading line is about 21px tall; the padding makes the link at least
+       24px tall without moving the text (WCAG 2.5.8). */
+    padding-block: 0.125rem;
 }
 
 h2 a#heading-hashtag,
@@ -3620,6 +3647,12 @@ blockquote .lead {
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
+/* A label line is about 19px tall; the padding makes its link at least 24px
+   tall without moving the text (WCAG 2.5.8). Rows sit .5rem apart, so the
+   padded links do not overlap. */
+.sg-label a {
+  padding-block: 0.2rem;
+}
 .sg-plot {
   position: relative;
   display: flex;
@@ -3828,7 +3861,11 @@ blockquote .lead {
   margin-top: .75rem;
 }
 
-/* Entrance motion: bars grow from the baseline once, values fade in after. */
+/* Entrance motion: bars grow from the baseline once, values fade in after.
+   Only when the reader allows motion (WCAG 2.3.3). With reduced motion the
+   charts draw at full size and no animation is created at all: shortened
+   animations with a stagger delay could report "finished" in Chrome without
+   ever resolving, which stalled the accessibility audit on long charts. */
 @keyframes sg-grow-x {
   from { transform: scaleX(0); }
 }
@@ -3838,19 +3875,21 @@ blockquote .lead {
 @keyframes sg-fade {
   from { opacity: 0; }
 }
-.sg-fill,
-.sg-seg {
-  animation: sg-grow-x .5s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
-}
-.sg-col-fill {
-  animation: sg-grow-y .5s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
-}
-.sg-value,
-.sg-col-count {
-  animation: sg-fade .3s ease-out both;
-  animation-delay: calc(var(--i, 0) * 40ms + .35s);
+@media (prefers-reduced-motion: no-preference) {
+  .sg-fill,
+  .sg-seg {
+    animation: sg-grow-x .5s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  .sg-col-fill {
+    animation: sg-grow-y .5s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  .sg-value,
+  .sg-col-count {
+    animation: sg-fade .3s ease-out both;
+    animation-delay: calc(var(--i, 0) * 40ms + .35s);
+  }
 }
 
 @container (max-width: 480px) {

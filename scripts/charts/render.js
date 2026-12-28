@@ -86,7 +86,9 @@ export function renderChart(spec) {
         + `</figcaption>`;
     const legend = renderLegend(autoLegend(withIds));
     const caveat = spec.caveat ? `<p class="sg-chart-caveat">${esc(spec.caveat)}</p>` : '';
-    const table = renderTable(withIds);
+    // The Data table toggle is a heading one level below the chart title, so
+    // the page outline never skips a level after it.
+    const table = renderTable({ ...withIds, tableHeadingLevel: Math.min(h + 1, 6) });
 
     return `<figure class="sg-chart sg-chart--${type}" id="${esc(spec.id)}" aria-labelledby="${titleId}">`
         + caption + marks + legend + caveat + table + `</figure>`;
