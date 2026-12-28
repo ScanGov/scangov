@@ -657,6 +657,17 @@ html {
     display: flex;
 }
 
+/* The 44px breadcrumb links are taller than the current page's text and the
+   separators, so center every item on the line. */
+.breadcrumb {
+    align-items: center;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+}
+
 /* Checkboxes and radios: the label is the target, so it gets the height. */
 .form-check {
     display: flex;
