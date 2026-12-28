@@ -1,12 +1,20 @@
+{#- Shows where the page sits in the site (success criterion 2.4.8): Home, then any
+    breadcrumbParent links, then the current page (breadcrumbCurrent, or the
+    title). Every page but the home page and the 404 page gets one; set
+    hideBreadcrumb to leave it out. -#}
+{%- set crumbCurrent = breadcrumbCurrent or title -%}
+{%- if page.url != "/" and page.url != "/404.html" and not hideBreadcrumb and (crumbCurrent or breadcrumbParent) %}
 <nav aria-label="Breadcrumb" class="breadcrumb-default{% if not breadcrumbFlush %} mb-3{% endif %}">
   <ol class="breadcrumb small font-monospace{% if breadcrumbFlush %} mb-0{% endif %}">
-    {% if breadcrumbParent %}
-      {% for crumb in breadcrumbParent %}
-        <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.title }}</a></li>
-      {% endfor %}
+    {% if not breadcrumbParent or breadcrumbParent[0].url != "/" %}
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
     {% endif %}
-    {% if breadcrumbCurrent %}
-      <li class="breadcrumb-item active" aria-current="page">{{ breadcrumbCurrent }}</li>
+    {% for crumb in breadcrumbParent %}
+      <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.title }}</a></li>
+    {% endfor %}
+    {% if crumbCurrent %}
+      <li class="breadcrumb-item active" aria-current="page">{{ crumbCurrent | striptags }}</li>
     {% endif %}
   </ol>
 </nav>
+{%- endif %}
