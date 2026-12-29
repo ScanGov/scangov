@@ -399,7 +399,8 @@
 /* Status fills and their text reach 7:1 in both themes (AAA 1.4.6; values
    and ratios beside the tokens above). background-color pulls from the
    theme's --bs-*-rgb (the same source .bg-success uses) so the plain and text
-   utilities never drift apart across themes. */
+   utilities never drift apart across themes. !important: these replace
+   Bootstrap's .text-bg-* utilities, which set both with !important. */
 .text-bg-success {
     color: var(--bs-text-success) !important;
     background-color: rgba(var(--bs-success-rgb), var(--bs-bg-opacity, 1)) !important;
@@ -453,6 +454,7 @@
     --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
 }
 
+/* !important: replaces Bootstrap's .text-bg-primary utility. */
 .text-bg-primary {
     background-color: var(--bs-text-bg-primary) !important;
     color: var(--bs-body-bg) !important;
@@ -460,6 +462,8 @@
 
 /* Footer */
 
+/* !important: footer links carry Bootstrap's .text-body-secondary utility,
+   which sets color with !important. */
 footer a:hover {
     color: var(--bs-link-color) !important;
     text-decoration: underline;
@@ -498,7 +502,8 @@ footer p.small a:hover {
 }
 
 /* Secondary text: the 7:1 secondary gray, never a faded body color (half
-   opacity fell to about 3.5:1). */
+   opacity fell to about 3.5:1). !important: replaces Bootstrap's .text-secondary
+   utility. */
 
 .text-secondary {
     color: var(--bs-secondary-color) !important;
@@ -513,13 +518,14 @@ blockquote {
     font-size: 1.25rem;
 }
 
+/* !important: replaces Bootstrap's .text-muted utility. */
 .text-muted {
     color: var(--bs-body-color) !important;
 }
 
 body {
     color: var(--bs-body-color);
-    background-color: var(--bs-body-bg) !important;
+    background-color: var(--bs-body-bg);
     font-family: var(--bs-font-sans-serif);
     line-height: 1.5;
     display: flex;
@@ -614,7 +620,7 @@ body.default h6 {
 /* Lead */
 
 .lead {
-    font-family: var(--bs-font-regular) !important;
+    font-family: var(--bs-font-regular);
     font-size: 1.25rem;
     font-weight: 300;
     color: var(--bs-body-color);
@@ -820,7 +826,9 @@ td ol > li + li {
 
 /* Reduced motion (WCAG 2.3.3). Transitions get 0s, not 0.01ms: any tiny
    duration turns every style change into a transition, so text resized by
-   the reader's font-size setting (1.4.4) reports its old size until it ends. */
+   the reader's font-size setting (1.4.4) reports its old size until it ends.
+   !important: it must stop every transition and animation, including
+   Bootstrap's own and those set by its utilities. */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -869,25 +877,27 @@ td ol > li + li {
     --bs-nav-link-font-size: 1.1em;
 }
 
-.navbar-brand {
+/* .navbar in front out-ranks Bootstrap's .navbar-brand:hover and :focus. */
+.navbar .navbar-brand,
+.navbar .navbar-brand:focus {
     font-family: var(--bs-font-bold);
-    color: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
     display: flex;
     align-items: center;
     gap: 0.25rem;
     margin-right: 0;
 }
 
-.navbar-brand>svg {
-    fill: var(--bs-body-color) !important;
+.navbar .navbar-brand>svg {
+    fill: var(--bs-body-color);
 }
 
-.navbar-brand:hover {
-    color: var(--bs-link-color) !important;
+.navbar .navbar-brand:hover {
+    color: var(--bs-link-color);
 }
 
-.navbar-brand:hover>svg {
-    fill: var(--bs-link-color) !important;
+.navbar .navbar-brand:hover>svg {
+    fill: var(--bs-link-color);
 }
 
 .navbar-brand-container {
@@ -896,8 +906,8 @@ td ol > li + li {
 }
 
 .navbar-org {
-    font-family: "JetBrains Mono ExtraBold", monospace !important;
-    color: var(--bs-body-color) !important;
+    font-family: "JetBrains Mono ExtraBold", monospace;
+    color: var(--bs-body-color);
     text-decoration: none;
     margin-left: 1.25rem;
     padding-left: 1.25rem;
@@ -905,25 +915,25 @@ td ol > li + li {
 }
 
 .navbar-org:hover {
-    color: var(--bs-link-color) !important;
+    color: var(--bs-link-color);
 }
 
 .navbar-toggler-icon {
-    color: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
 }
 
 .navbar-nav,
 .navbar-nav .nav-link:not(.active) {
-    color: var(--bs-body-color) !important;
-    font-family: "Public Sans Regular", sans-serif !important;
+    color: var(--bs-body-color);
+    font-family: "Public Sans Regular", sans-serif;
     padding-top: 0.65rem;
     padding-bottom: 0.65rem;
 }
 
 /* Small text, 44px tall (AAA 2.5.5) */
 a.list-group-item {
-    color: var(--bs-body-color) !important;
-    font-family: "Public Sans Regular", sans-serif !important;
+    color: var(--bs-body-color);
+    font-family: "Public Sans Regular", sans-serif;
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
 }
@@ -931,20 +941,20 @@ a.list-group-item {
 .navbar-nav .nav-link.active {
     padding-top: 0.65rem;
     padding-bottom: 0.65rem;
-    color: var(--bs-link-color) !important;
+    color: var(--bs-link-color);
     text-decoration: none;
 }
 
 .nav-link {
-    font-family: "Public Sans Regular", sans-serif !important;
+    font-family: "Public Sans Regular", sans-serif;
 }
 
 .navbar-nav .nav-link:not(.active):hover {
-    color: var(--bs-link-color) !important;
+    color: var(--bs-link-color);
 }
 
 a.list-group-item:hover {
-    color: var(--bs-link-color) !important;
+    color: var(--bs-link-color);
     background-color: var(--bs-body-secondary-bg);
 }
 
@@ -981,7 +991,7 @@ a.list-group-item:hover {
 }
 
 .social a::after {
-    display: none !important;
+    display: none;
 }
 
 /* Breadcrumb */
@@ -993,7 +1003,7 @@ a.list-group-item:hover {
 }
 
 .bc-domain-name {
-    font-family: "JetBrains Mono ExtraBold", monospace !important;
+    font-family: "JetBrains Mono ExtraBold", monospace;
 }
 
 .breadcrumb-profile .breadcrumb-item,
@@ -1030,7 +1040,7 @@ a.list-group-item:hover {
 
 .breadcrumb-item a.bc-domain:hover,
 [data-bs-theme=light] .breadcrumb-item a.bc-domain:hover {
-    color: var(--bs-link-color) !important;
+    color: var(--bs-link-color);
     text-decoration: none;
 }
 
@@ -1183,8 +1193,8 @@ a:hover {
    to out-rank the per-icon colors and the light-mode icon reset further down, so
    no icon needs its own exception inside a button. */
 [data-bs-theme] .btn.btn :is(i, svg) {
-    color: inherit !important;
-    fill: currentColor !important;
+    color: inherit;
+    fill: currentColor;
 }
 
 .btn[download] {
@@ -1250,7 +1260,7 @@ a:hover {
 
 .nav-pills .nav-link {
     border: 1px solid var(--bs-border-color);
-    font-family: "Public Sans Regular", sans-serif !important;
+    font-family: "Public Sans Regular", sans-serif;
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);
     box-shadow: var(--bs-shadow);
@@ -1260,7 +1270,7 @@ a:hover {
     padding-bottom: 0.6875rem;
     margin-top: 0.35rem;
     margin-bottom: 0.35rem;
-    display: inline-flex !important;
+    display: inline-flex;
     align-items: center;
     width: auto;
     flex-shrink: 0;
@@ -1279,7 +1289,7 @@ a:hover {
 .nav-pills .nav-link.active:hover i,
 .nav-pills .nav-link.active svg,
 .nav-pills .nav-link.active:hover svg {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 /* Nav pills active — var(--bs-primary-text) on var(--bs-primary) (both themes) */
@@ -1287,43 +1297,43 @@ a:hover {
 .nav-pills .nav-link.active:focus,
 [data-bs-theme=light] .nav-pills .nav-link.active,
 [data-bs-theme=light] .nav-pills .nav-link.active:focus {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
     box-shadow: var(--bs-shadow);
 }
 .nav-pills .nav-link.active:hover {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
     filter: brightness(1.3);
     box-shadow: var(--bs-box-shadow-hover);
 }
 
 .nav-pills .fa-bars-progress {
-    color: var(--bs-primary) !important;
+    color: var(--bs-primary);
 }
 
 .nav-pills .fa-certificate {
-    color: var(--sg-icon-amber) !important;
+    color: var(--sg-icon-amber);
 }
 
 .nav-pills .fa-diagram-project {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .nav-pills .fa-file-lines {
-    color: var(--sg-icon-cyan) !important;
+    color: var(--sg-icon-cyan);
 }
 
 .nav-pills .fa-database {
-    color: var(--sg-icon-mint) !important;
+    color: var(--sg-icon-mint);
 }
 .nav-pills .nav-link.active i,
 .nav-pills .nav-link.active svg,
 [data-bs-theme=light] .nav-pills .nav-link.active i,
 [data-bs-theme=light] .nav-pills .nav-link.active svg {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 .nav-pills .active {
@@ -1333,15 +1343,16 @@ a:hover {
 /* Profile leftnav active state — same treatment as filter pills */
 .list-group-item.active,
 .list-group-item.active:focus,
+.list-group-item.active:hover,
 [data-bs-theme=light] .list-group-item.active,
 [data-bs-theme=light] .list-group-item.active:focus {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
 }
 
 .list-group-item.active:hover {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
     filter: brightness(1.3);
 }
 
@@ -1349,7 +1360,7 @@ a:hover {
 .list-group-item.active svg,
 [data-bs-theme=light] .list-group-item.active i,
 [data-bs-theme=light] .list-group-item.active svg {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 /* Topic filter pills (standards/guidance switcher, rankings/map tabs, etc.) */
@@ -1381,29 +1392,29 @@ a:hover {
 }
 
 .nav-tabs.filter .nav-link:not(.active):hover {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
 }
 
 .nav-tabs.filter .nav-link:not(.active):hover i,
 .nav-tabs.filter .nav-link:not(.active):hover svg,
 .nav-tabs.filter .nav-link:not(.active):hover [class*="fa-"] {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 .nav-tabs.filter .nav-link.active,
 .nav-tabs.filter .nav-link.active:focus {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
 }
 
 .nav-tabs.filter .nav-link.active i,
 .nav-tabs.filter .nav-link.active svg,
 .nav-tabs.filter .nav-link.active:hover i,
 .nav-tabs.filter .nav-link.active:hover svg {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 .nav-tabs.filter .nav-link.active:hover {
@@ -1429,21 +1440,21 @@ a:hover {
 }
 
 .nav-tabs.topnav .nav-link:not(.active):hover {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
 }
 
 .nav-tabs.topnav .nav-link.active,
 .nav-tabs.topnav .nav-link.active:focus {
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
 }
 
 .nav-tabs.topnav .nav-link.active i,
 .nav-tabs.topnav .nav-link.active svg {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 .nav-tabs.topnav .nav-link.active:hover {
@@ -1456,64 +1467,64 @@ a:hover {
    (white in light mode), which still contrasts fine against black. */
 [data-bs-theme=light] .nav-pills .nav-link.active,
 [data-bs-theme=light] .nav-pills .nav-link.active:focus {
-    background-color: var(--bs-body-color) !important;
-    border-color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-color);
+    border-color: var(--bs-body-color);
 }
 
 [data-bs-theme=light] .nav-pills .nav-link.active:hover {
-    background-color: var(--bs-body-color) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-color);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-body-color);
     filter: brightness(1.3);
     box-shadow: var(--bs-box-shadow-hover);
 }
 
 [data-bs-theme=light] .list-group-item.active,
 [data-bs-theme=light] .list-group-item.active:focus {
-    background-color: var(--bs-body-color) !important;
-    border-color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-color);
+    border-color: var(--bs-body-color);
 }
 
 [data-bs-theme=light] .list-group-item.active:hover {
-    background-color: var(--bs-body-color) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-color);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-body-color);
     filter: brightness(1.3);
 }
 
 [data-bs-theme=light] .nav-tabs.filter .nav-link.active,
 [data-bs-theme=light] .nav-tabs.filter .nav-link.active:focus {
-    background-color: var(--bs-body-color) !important;
-    border-color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-color);
+    border-color: var(--bs-body-color);
 }
 
 [data-bs-theme=light] .nav-tabs.topnav .nav-link.active,
 [data-bs-theme=light] .nav-tabs.topnav .nav-link.active:focus {
-    background-color: var(--bs-body-color) !important;
-    border-color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-color);
+    border-color: var(--bs-body-color);
 }
 
 /* Per-icon colors (dark mode only) - explicitly theme-gated so light mode isn't
    beaten by this rule's specificity and falls through to the general
    .fa-solid:not([class*="text-"]) inherit rule instead. */
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-bars-progress {
-    color: var(--bs-primary) !important;
+    color: var(--bs-primary);
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-certificate {
-    color: var(--sg-icon-amber) !important;
+    color: var(--sg-icon-amber);
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-diagram-project {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-file-lines {
-    color: var(--sg-icon-cyan) !important;
+    color: var(--sg-icon-cyan);
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-database {
-    color: var(--sg-icon-mint) !important;
+    color: var(--sg-icon-mint);
 }
 
 /* Hover overrides for per-icon colors — must come after default icon rules, with :hover for higher specificity */
@@ -1522,7 +1533,7 @@ a:hover {
 .nav-tabs.topnav .nav-link:not(.active):hover .fa-diagram-project,
 .nav-tabs.topnav .nav-link:not(.active):hover .fa-file-lines,
 .nav-tabs.topnav .nav-link:not(.active):hover .fa-database {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 [data-bs-theme=light] .nav-tabs.topnav .nav-link:not(.active):hover .fa-bars-progress,
@@ -1530,7 +1541,7 @@ a:hover {
 [data-bs-theme=light] .nav-tabs.topnav .nav-link:not(.active):hover .fa-diagram-project,
 [data-bs-theme=light] .nav-tabs.topnav .nav-link:not(.active):hover .fa-file-lines,
 [data-bs-theme=light] .nav-tabs.topnav .nav-link:not(.active):hover .fa-database {
-    color: var(--bs-primary-text) !important;
+    color: var(--bs-primary-text);
 }
 
 /* Pagination */
@@ -1618,13 +1629,13 @@ th.sortable {
 }
 
 .dropdown-toggle svg {
-    color: var(--bs-btn-color) !important;
+    color: var(--bs-btn-color);
     transition: 0.15s color;
 }
 
 .dropdown-toggle:hover svg,
 .dropdown-toggle:focus svg {
-    color: var(--bs-btn-hover-color) !important;
+    color: var(--bs-btn-hover-color);
 }
 
 /* Code blocks */
@@ -1659,8 +1670,8 @@ code.language-plaintext {
 }
 
 .input-group>.btn:not(:first-child) {
-    border-top-right-radius: var(--bs-border-radius-lg) !important;
-    border-bottom-right-radius: var(--bs-border-radius-lg) !important;
+    border-top-right-radius: var(--bs-border-radius-lg);
+    border-bottom-right-radius: var(--bs-border-radius-lg);
 }
 
 .dropdown-menu.show {
@@ -1670,11 +1681,11 @@ code.language-plaintext {
 /* Badge */
 
 .badge {
-    font-family: "Public Sans Regular", sans-serif !important;
-    padding: .55rem !important;
-    font-size: .8rem !important;
+    font-family: "Public Sans Regular", sans-serif;
+    padding: .55rem;
+    font-size: .8rem;
     font-weight: 300;
-    border-radius: var(--bs-border-radius-sm) !important;
+    border-radius: var(--bs-border-radius-sm);
 }
 
 /* Page sections */
@@ -1746,25 +1757,30 @@ a.card {
 /* No fade on link cards: fading blends the text with the page and drops
    secondary text below 7:1 (AAA 1.4.6). */
 .card:has(.stretched-link) {
-    border-color: var(--bs-border-color) !important;
+    border-color: var(--bs-border-color);
     box-shadow: var(--bs-shadow);
     transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .card:has(.stretched-link):not(.text-bg-success):not(.text-bg-warning):not(.text-bg-danger):hover {
-    border-color: var(--bs-border-color) !important;
+    border-color: var(--bs-border-color);
     box-shadow: var(--bs-box-shadow-hover);
     opacity: 1;
+}
+
+/* The brightness shift skips the cards with white text (dark mode info; light
+   mode inaccessible and primary), which keep filter: none (see below). */
+[data-bs-theme=dark] .card:has(.stretched-link):not(.text-bg-success):not(.text-bg-warning):not(.text-bg-danger):not(.text-bg-info):hover {
     filter: brightness(1.3);
 }
 
-[data-bs-theme=light] .card:has(.stretched-link):not(.text-bg-success):not(.text-bg-warning):not(.text-bg-danger):hover {
+[data-bs-theme=light] .card:has(.stretched-link):not(.text-bg-success):not(.text-bg-warning):not(.text-bg-danger):not(.text-bg-inaccessible):not(.text-bg-primary):hover {
     filter: brightness(0.97);
 }
 
 .card-header>a,
 .card-header>a>svg {
-    color: inherit !important;
+    color: inherit;
 }
 
 .card-hover {
@@ -1783,19 +1799,19 @@ a.card {
 /* Status cards — consistent across themes */
 
 .text-bg-success.card {
-    border-color: var(--bs-success) !important;
+    border-color: var(--bs-success);
 }
 
 .text-bg-warning.card {
-    border-color: var(--bs-warning) !important;
+    border-color: var(--bs-warning);
 }
 
 .text-bg-danger.card {
-    border-color: var(--bs-danger) !important;
+    border-color: var(--bs-danger);
 }
 
 .text-bg-info.card {
-    border-color: var(--sg-info-border) !important;
+    border-color: var(--sg-info-border);
 }
 
 .text-bg-success.card:hover,
@@ -1810,32 +1826,32 @@ a.card {
 [data-bs-theme=light] .text-bg-warning.card:hover,
 [data-bs-theme=light] .text-bg-danger.card:hover,
 [data-bs-theme=light] .text-bg-info.card:hover {
-    border-color: var(--bs-border-color) !important;
+    border-color: var(--bs-border-color);
 }
 
 /* Icons and links inside status cards match card text color */
 .card.text-bg-success i, .card.text-bg-success svg,
 .card.text-bg-success a, .card.text-bg-success a:visited, .card.text-bg-success a:hover {
-    color: var(--bs-text-success) !important;
-    fill: var(--bs-text-success) !important;
+    color: var(--bs-text-success);
+    fill: var(--bs-text-success);
 }
 
 .card.text-bg-warning i, .card.text-bg-warning svg,
 .card.text-bg-warning a, .card.text-bg-warning a:visited, .card.text-bg-warning a:hover {
-    color: var(--bs-text-warning) !important;
-    fill: var(--bs-text-warning) !important;
+    color: var(--bs-text-warning);
+    fill: var(--bs-text-warning);
 }
 
 .card.text-bg-danger i, .card.text-bg-danger svg,
 .card.text-bg-danger a, .card.text-bg-danger a:visited, .card.text-bg-danger a:hover {
-    color: var(--bs-text-danger) !important;
-    fill: var(--bs-text-danger) !important;
+    color: var(--bs-text-danger);
+    fill: var(--bs-text-danger);
 }
 
 .card.text-bg-inaccessible i, .card.text-bg-inaccessible svg,
 .card.text-bg-inaccessible a, .card.text-bg-inaccessible a:visited, .card.text-bg-inaccessible a:hover {
-    color: var(--sg-on-inaccessible) !important;
-    fill: var(--sg-on-inaccessible) !important;
+    color: var(--sg-on-inaccessible);
+    fill: var(--sg-on-inaccessible);
 }
 
 /* Padding/font applies to every grade-style card header, colored or not (e.g. the
@@ -1852,8 +1868,8 @@ a.card {
 .text-bg-warning .card-header,
 .text-bg-danger .card-header,
 .text-bg-info .card-header {
-    background-color: var(--sg-tint-light) !important;
-    border-bottom: 1px solid var(--sg-tint-light-border) !important;
+    background-color: var(--sg-tint-light);
+    border-bottom: 1px solid var(--sg-tint-light-border);
     --bs-card-cap-bg: var(--sg-tint-light);
 }
 
@@ -1868,13 +1884,13 @@ a.card {
 [data-bs-theme=dark] .text-bg-info .card-header,
 [data-bs-theme=light] .text-bg-inaccessible .card-header,
 [data-bs-theme=light] .text-bg-primary .card-header {
-    background-color: var(--sg-tint-dark) !important;
+    background-color: var(--sg-tint-dark);
     --bs-card-cap-bg: var(--sg-tint-dark);
 }
 
 [data-bs-theme=dark] .text-bg-inaccessible .card-header {
-    background-color: var(--sg-tint-light) !important;
-    border-bottom: 1px solid var(--sg-tint-light-border) !important;
+    background-color: var(--sg-tint-light);
+    border-bottom: 1px solid var(--sg-tint-light-border);
     --bs-card-cap-bg: var(--sg-tint-light);
 }
 
@@ -1924,7 +1940,7 @@ a.card {
 [data-bs-theme=light] .text-bg-inaccessible.card:hover,
 [data-bs-theme=dark] .text-bg-info.card:hover,
 [data-bs-theme=light] .text-bg-primary.card:hover {
-    filter: none !important;
+    filter: none;
 }
 
 .card-grade .card-body {
@@ -1981,7 +1997,7 @@ td form input[type="submit"] {
 }
 
 .form-control {
-    color: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
     border: 1px solid var(--bs-border-color);
     box-shadow: var(--bs-shadow);
     transition: filter 0.25s ease, box-shadow 0.25s ease;
@@ -2183,7 +2199,7 @@ svg.fa-circle-right {
 /* Anchor links */
 
 a.heading-anchor-text {
-    color: inherit !important;
+    color: inherit;
     text-decoration: none;
     /* A heading line is about 21px tall; the padding makes the link at least
        24px tall without moving the text (WCAG 2.5.8). */
@@ -2202,8 +2218,8 @@ h3 a#heading-hashtag {
 
 h2 a#heading-hashtag svg,
 h3 a#heading-hashtag svg {
-    color: var(--bs-link-color) !important;
-    fill: var(--bs-link-color) !important;
+    color: var(--bs-link-color);
+    fill: var(--bs-link-color);
 }
 
 h2:hover a#heading-hashtag,
@@ -2214,7 +2230,7 @@ h3:hover a#heading-hashtag {
 /* iframe */
 
 iframe {
-    border: 1px solid var(--bs-border-color) !important;
+    border: 1px solid var(--bs-border-color);
 }
 
 /* Video embeds (lite-youtube-embed, see the youtube shortcode). The
@@ -2315,28 +2331,28 @@ a[href$=".mp4"]::after {
 }
 
 .fa-bluesky {
-    color: var(--sg-icon-periwinkle) !important;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-mastodon {
-    color: var(--sg-icon-purple) !important;
+    color: var(--sg-icon-purple);
 }
 
 /* Readability indicator icon (rose). Also the readability docs page and tool. */
 .fa-book-open {
-    color: var(--sg-icon-pink) !important;
+    color: var(--sg-icon-pink);
 }
 
 .fa-book-open-reader {
-    color: var(--sg-icon-pink) !important;
+    color: var(--sg-icon-pink);
 }
 
 .fa-truck-ramp-box {
-    color: var(--sg-icon-ice) !important;
+    color: var(--sg-icon-ice);
 }
 
 .fa-check {
-    color: var(--sg-icon-lime) !important;
+    color: var(--sg-icon-lime);
 }
 
 .fa-circle-exclamation {
@@ -2345,31 +2361,31 @@ a[href$=".mp4"]::after {
 
 .fa-circle-plus,
 .fa-toggle-on {
-    color: var(--bs-success) !important;
+    color: var(--bs-success);
 }
 
 .fa-user-plus {
-    color: var(--bs-success) !important;
+    color: var(--bs-success);
 }
 
 .fa-circle-dot {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-circle-down {
-    color: var(--sg-icon-red) !important;
+    color: var(--sg-icon-red);
 }
 
 .fa-circle-up {
-    color: var(--sg-icon-green-strong) !important;
+    color: var(--sg-icon-green-strong);
 }
 
 .fa-comments {
-    color: var(--sg-icon-purple) !important;
+    color: var(--sg-icon-purple);
 }
 
 .fa-dolly {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 .fa-download {
@@ -2377,27 +2393,27 @@ a[href$=".mp4"]::after {
 }
 
 .fa-expand {
-    color: var(--sg-icon-sky) !important;
+    color: var(--sg-icon-sky);
 }
 
 .fa-file-contract {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 .fa-file-pdf {
-    color: var(--sg-icon-rose) !important;
+    color: var(--sg-icon-rose);
 }
 
 .fa-filter-circle-xmark {
-    color: var(--sg-icon-rose) !important;
+    color: var(--sg-icon-rose);
 }
 
 .fa-box-archive {
-    color: var(--sg-icon-rose) !important;
+    color: var(--sg-icon-rose);
 }
 
 .fa-fire {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-screwdriver-wrench {
@@ -2405,62 +2421,62 @@ a[href$=".mp4"]::after {
 }
 
 .fa-highlighter {
-    color: var(--sg-icon-lime) !important;
+    color: var(--sg-icon-lime);
 }
 
 .fa-plug-circle-bolt {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 .fa-plug-circle-check {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-puzzle-piece {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-rotate {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-share-from-square {
-    color: var(--sg-icon-rose) !important;
+    color: var(--sg-icon-rose);
 }
 
 /* Icons — dark mode (vibrant pastels on dark bg) */
 
 .fa-github {
-    color: var(--sg-icon-periwinkle) !important;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-discord {
-    color: var(--sg-icon-periwinkle) !important;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-linkedin,
 .fa-linkedin-in {
-    color: var(--sg-icon-ice) !important;
+    color: var(--sg-icon-ice);
 }
 
 .fa-x-twitter {
-    color: var(--sg-icon-gray) !important;
+    color: var(--sg-icon-gray);
 }
 
 .fa-youtube {
-    color: var(--sg-icon-coral) !important;
+    color: var(--sg-icon-coral);
 }
 
 .fa-arrows-rotate {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-compact-disc {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-arrow-right-to-bracket {
-    color: var(--bs-success) !important;
+    color: var(--bs-success);
 }
 
 .fa-arrow-right-arrow-left {
@@ -2484,27 +2500,27 @@ a[href$=".mp4"]::after {
 }
 
 .fa-bell {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .fa-bell-concierge {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-life-ring {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-bolt {
-    color: var(--sg-icon-yellow) !important;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-brain {
-    color: var(--sg-icon-rose) !important;
+    color: var(--sg-icon-rose);
 }
 
 .fa-broom {
-    color: var(--sg-icon-yellow) !important;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-bug,
@@ -2513,35 +2529,35 @@ a[href$=".mp4"]::after {
 }
 
 .fa-building {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-binoculars {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .fa-bullhorn {
-    color: var(--sg-icon-periwinkle) !important;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-calendar {
-    color: var(--sg-icon-cyan) !important;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-certificate {
-    color: var(--sg-icon-amber) !important;
+    color: var(--sg-icon-amber);
 }
 
 .fa-check-to-slot {
-    color: var(--sg-icon-pink) !important;
+    color: var(--sg-icon-pink);
 }
 
 .fa-circle-check {
-    color: var(--bs-success) !important;
+    color: var(--bs-success);
 }
 
 .fa-link-slash {
-    color: var(--sg-icon-red) !important;
+    color: var(--sg-icon-red);
 }
 
 .fa-circle-nodes {
@@ -2549,7 +2565,7 @@ a[href$=".mp4"]::after {
 }
 
 .fa-circle-notch {
-    color: var(--sg-icon-gray) !important;
+    color: var(--sg-icon-gray);
 }
 
 .fa-circle-question {
@@ -2560,31 +2576,33 @@ a .fa-circle-question,
 a:hover .fa-circle-question,
 a .fa-circle-info,
 a:hover .fa-circle-info {
-    color: inherit !important;
+    color: inherit;
 }
 
 td a .fa-circle-question,
 td a:hover .fa-circle-question,
 td a .fa-circle-info,
 td a:hover .fa-circle-info {
-    color: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
 }
 
 /* Sidenav link hover comes before the icon-color rules below so those rules -
    same specificity, but later in source - keep winning on hover, instead of the
    icons flashing link-color like the surrounding link text does. */
+/* !important: sidenav links carry Bootstrap's .text-body utility, which sets
+   color with !important. */
 .js-sidenav a:hover {
     color: var(--bs-link-color) !important;
 }
 
 .js-sidenav a .fa-circle-question,
 .js-sidenav a:hover .fa-circle-question {
-    color: var(--sg-icon-ice) !important;
+    color: var(--sg-icon-ice);
 }
 
 .js-sidenav a .fa-circle-info,
 .js-sidenav a:hover .fa-circle-info {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-triangle-exclamation {
@@ -2592,23 +2610,23 @@ td a:hover .fa-circle-info {
 }
 
 .fa-circle-info {
-    color: var(--sg-icon-green) !important;
+    color: var(--sg-icon-green);
 }
 
 .fa-note-sticky {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 .fa-code {
-    color: var(--sg-icon-periwinkle) !important;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-comment {
-    color: var(--sg-icon-purple) !important;
+    color: var(--sg-icon-purple);
 }
 
 .fa-crown {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 .fa-dashboard {
@@ -2616,7 +2634,7 @@ td a:hover .fa-circle-info {
 }
 
 .fa-diagram-project {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .fa-envelope {
@@ -2624,7 +2642,7 @@ td a:hover .fa-circle-info {
 }
 
 .fa-envelope-open-text {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .fa-eye {
@@ -2744,12 +2762,12 @@ td a:hover .fa-circle-info {
 }
 
 .fa-landmark {
-    color: var(--sg-icon-sky) !important;
+    color: var(--sg-icon-sky);
 }
 
 .fa-lightbulb,
 .fa-message {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 .fa-link {
@@ -2795,15 +2813,15 @@ td a:hover .fa-circle-info {
 
 .fa-folder-tree,
 .fa-sitemap {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-right-from-bracket {
-    color: var(--bs-success) !important;
+    color: var(--bs-success);
 }
 
 .fa-robot {
-    color: var(--sg-icon-lime) !important;
+    color: var(--sg-icon-lime);
 }
 
 .fa-rocket {
@@ -2815,7 +2833,7 @@ td a:hover .fa-circle-info {
 }
 
 .fa-satellite-dish {
-    color: var(--sg-icon-ice) !important;
+    color: var(--sg-icon-ice);
 }
 
 .fa-scale-balanced {
@@ -2823,12 +2841,12 @@ td a:hover .fa-circle-info {
 }
 
 .fa-scroll {
-    color: var(--sg-icon-butter) !important;
+    color: var(--sg-icon-butter);
 }
 
 /* Glossary (docs). */
 .fa-spell-check {
-    color: var(--sg-icon-ice) !important;
+    color: var(--sg-icon-ice);
 }
 
 .fa-seedling {
@@ -2876,7 +2894,7 @@ td a:hover .fa-circle-info {
 }
 
 .fa-terminal {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .fa-timeline {
@@ -2929,7 +2947,7 @@ a .fa-up-right-from-square {
 }
 
 .fa-video {
-    color: var(--sg-icon-pink) !important;
+    color: var(--sg-icon-pink);
 }
 
 .fa-wand-magic-sparkles,
@@ -2938,11 +2956,11 @@ a .fa-up-right-from-square {
 }
 
 .fa-wave-square {
-    color: var(--sg-icon-periwinkle) !important;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-wind {
-    color: var(--sg-icon-sky) !important;
+    color: var(--sg-icon-sky);
 }
 
 .fa-window-maximize {
@@ -2950,31 +2968,31 @@ a .fa-up-right-from-square {
 }
 
 .fa-building-columns {
-    color: var(--sg-icon-sky) !important;
+    color: var(--sg-icon-sky);
 }
 
 .fa-chart-simple {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-check-circle {
-    color: var(--bs-success) !important;
+    color: var(--bs-success);
 }
 
 .fa-circle-play {
-    color: var(--sg-icon-teal) !important;
+    color: var(--sg-icon-teal);
 }
 
 .fa-concierge-bell {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-photo-film {
-    color: var(--sg-icon-purple) !important;
+    color: var(--sg-icon-purple);
 }
 
 .fa-stop-circle {
-    color: var(--sg-icon-orange) !important;
+    color: var(--sg-icon-orange);
 }
 
 .fa-calendar-check {
@@ -3018,21 +3036,11 @@ a .fa-up-right-from-square {
     color: inherit;
 }
 
-/* A status color utility on an icon wins over the icon's own color. The element name adds just
-   enough specificity to beat the !important icon rules above. */
-i.text-success,
-svg.text-success {
-    color: rgba(var(--bs-success-rgb), var(--bs-text-opacity, 1)) !important;
-}
-
-i.text-warning,
-svg.text-warning {
-    color: rgba(var(--bs-warning-rgb), var(--bs-text-opacity, 1)) !important;
-}
-
-i.text-danger,
-svg.text-danger {
-    color: rgba(var(--bs-danger-rgb), var(--bs-text-opacity, 1)) !important;
+/* Indicator icons on scangov.com (indicator_list.html) take their color from the
+   indicator data in dark mode. It comes in as a custom property, not an inline
+   color, so the light-mode icon rules below can still reset it. */
+.sg-indicator-icon {
+    color: var(--sg-indicator-color);
 }
 
 /* Icons — light mode: inherit surrounding text color instead of individual accent colors.
@@ -3046,7 +3054,7 @@ svg.text-danger {
 [data-bs-theme=light] .fa-solid:not([class*="text-"]),
 [data-bs-theme=light] .fa-regular:not([class*="text-"]),
 [data-bs-theme=light] .fa-brands:not([class*="text-"]) {
-    color: inherit !important;
+    color: inherit;
 }
 
 /* Sprite icons (<svg class="fa-solid fa-X"><use>) take their color from the outer <svg>.
@@ -3055,7 +3063,7 @@ svg.text-danger {
 
 /* The sprite's shapes carry no fill of their own (_config/slim-html.js), so they paint
    with the outer <svg>'s fill. Set it to the icon's color here, in both themes; the
-   rules above and below that set fill with !important still win. Relying on
+   more specific rules above and below that set fill still win. Relying on
    currentColor inside the sprite file failed in Safari, which drew the icons black. */
 svg.fa-solid,
 svg.fa-regular,
@@ -3073,8 +3081,8 @@ svg.fa-brands {
 [data-bs-theme=light] a:not(.btn):not(.active) .fa-solid:not([class*="text-"]),
 [data-bs-theme=light] a:not(.btn):not(.active) .fa-regular:not([class*="text-"]),
 [data-bs-theme=light] a:not(.btn):not(.active) .fa-brands:not([class*="text-"]) {
-    color: var(--bs-body-color) !important;
-    fill: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
+    fill: var(--bs-body-color);
 }
 
 /* Exceptions to the inherit-text-color rule above: these keep a fixed, meaningful color
@@ -3083,17 +3091,18 @@ svg.fa-brands {
    type selector or combinator isn't enough to beat it, since specificity compares the
    class/attribute tier first regardless of how many type selectors are added. */
 [data-bs-theme=light] .fa-solid.fa-heart {
-    color: var(--sg-icon-red) !important;
+    color: var(--sg-icon-red);
 }
 
 /* Status color is opt-in through .text-success / .text-warning / .text-danger, except the
    pass icon, which stays green. The light-mode values are darker than the card
    backgrounds so text and icons reach 4.5:1 on white. */
 [data-bs-theme=light] .fa-circle-check:not([class*="text-"]) {
-    color: var(--sg-success-text) !important;
-    fill: var(--sg-success-text) !important;
+    color: var(--sg-success-text);
+    fill: var(--sg-success-text);
 }
 
+/* !important: these restyle Bootstrap's .text-success and .text-warning utilities. */
 [data-bs-theme=light] .text-success {
     color: var(--sg-success-text) !important;
 }
@@ -3107,8 +3116,8 @@ svg.fa-brands {
    the "text-" substring match, without forcing a color in dark mode too, so the
    icon's normal (non-light-mode) default color is untouched there. */
 [data-bs-theme=light] .text-neutral-icon {
-    color: var(--bs-body-color) !important;
-    fill: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
+    fill: var(--bs-body-color);
 }
 
 /* Status cards keep their own text color for icons in light mode too: the blanket
@@ -3116,34 +3125,36 @@ svg.fa-brands {
    The anchor selectors out-rank the "a:not(.btn):not(.active) .fa-solid" light-mode rule. */
 [data-bs-theme=light] .card.text-bg-success .fa-solid:not([class*="text-"]),
 [data-bs-theme=light] .card.text-bg-success a:not(.btn):not(.active) .fa-solid:not([class*="text-"]) {
-    color: var(--bs-text-success) !important;
-    fill: var(--bs-text-success) !important;
+    color: var(--bs-text-success);
+    fill: var(--bs-text-success);
 }
 
 [data-bs-theme=light] .card.text-bg-warning .fa-solid:not([class*="text-"]),
 [data-bs-theme=light] .card.text-bg-warning a:not(.btn):not(.active) .fa-solid:not([class*="text-"]) {
-    color: var(--bs-text-warning) !important;
-    fill: var(--bs-text-warning) !important;
+    color: var(--bs-text-warning);
+    fill: var(--bs-text-warning);
 }
 
 [data-bs-theme=light] .card.text-bg-danger .fa-solid:not([class*="text-"]),
 [data-bs-theme=light] .card.text-bg-danger a:not(.btn):not(.active) .fa-solid:not([class*="text-"]) {
-    color: var(--bs-text-danger) !important;
-    fill: var(--bs-text-danger) !important;
+    color: var(--bs-text-danger);
+    fill: var(--bs-text-danger);
 }
 
+/* !important: restyles Bootstrap's .bg-secondary-subtle utility. */
 [data-bs-theme=light] .bg-secondary-subtle {
     color: var(--bs-body-color) !important;
     background-color: var(--bs-body-bg) !important;
 }
 
 [data-bs-theme=light] .breadcrumb-item .fa-solid:not([class*="text-"]) {
-    color: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
 }
 
 /* Light-mode-specific card colors - the Tasks/info card differs from its dark-mode
    value here, unlike red/yellow/green (green now via --bs-success-rgb above) which
-   stay consistent through variables rather than a separate override block. */
+   stay consistent through variables rather than a separate override block.
+   !important: restyles Bootstrap's .text-bg-info utility. */
 [data-bs-theme=light] .text-bg-info {
     background-color: var(--sg-info-bg) !important;
 }
@@ -3159,8 +3170,8 @@ svg.fa-brands {
 [data-bs-theme=light] .card.text-bg-success svg,
 [data-bs-theme=light] .card.text-bg-success a i,
 [data-bs-theme=light] .card.text-bg-success a svg {
-    color: var(--bs-text-success) !important;
-    fill: var(--bs-text-success) !important;
+    color: var(--bs-text-success);
+    fill: var(--bs-text-success);
 }
 
 [data-bs-theme=light] .card.text-bg-warning,
@@ -3173,8 +3184,8 @@ svg.fa-brands {
 [data-bs-theme=light] .card.text-bg-warning svg,
 [data-bs-theme=light] .card.text-bg-warning a i,
 [data-bs-theme=light] .card.text-bg-warning a svg {
-    color: var(--bs-text-warning) !important;
-    fill: var(--bs-text-warning) !important;
+    color: var(--bs-text-warning);
+    fill: var(--bs-text-warning);
 }
 
 [data-bs-theme=light] .card.text-bg-danger,
@@ -3187,15 +3198,15 @@ svg.fa-brands {
 [data-bs-theme=light] .card.text-bg-danger svg,
 [data-bs-theme=light] .card.text-bg-danger a i,
 [data-bs-theme=light] .card.text-bg-danger a svg {
-    color: var(--bs-text-danger) !important;
-    fill: var(--bs-text-danger) !important;
+    color: var(--bs-text-danger);
+    fill: var(--bs-text-danger);
 }
 
 /* Question mark help icons inherit text color via href targeting */
 a[href*="docs.scangov.org"] svg,
 a[href*="docs.scangov.org"] i {
-    color: inherit !important;
-    fill: currentColor !important;
+    color: inherit;
+    fill: currentColor;
 }
 
 /* Font Awesome size utilities */
@@ -3268,12 +3279,12 @@ select.js-subfilters {
     border-radius: 0;
 }
 
-select.js-subfilters:hover {
+[data-bs-theme] select.js-subfilters:hover {
     --bs-body-bg: var(--bs-primary);
-    background-color: var(--bs-primary) !important;
-    color: var(--bs-primary-text) !important;
-    border-color: var(--bs-primary) !important;
-    border-radius: 0 !important;
+    background-color: var(--bs-primary);
+    color: var(--bs-primary-text);
+    border-color: var(--bs-primary);
+    border-radius: 0;
 }
 
 thead th {
@@ -3296,8 +3307,8 @@ th a:link i, th a:link svg,
 th a:visited i, th a:visited svg,
 th a:hover i, th a:hover svg,
 th a:focus i, th a:focus svg {
-    color: var(--bs-body-color) !important;
-    fill: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
+    fill: var(--bs-body-color);
     text-decoration: none;
 }
 
@@ -3308,8 +3319,8 @@ td a:link i:not([class*="text-"]), td a:link svg:not([class*="text-"]),
 td a:visited i:not([class*="text-"]), td a:visited svg:not([class*="text-"]),
 td a:hover i:not([class*="text-"]), td a:hover svg:not([class*="text-"]),
 td a:focus i:not([class*="text-"]), td a:focus svg:not([class*="text-"]) {
-    color: var(--bs-body-color) !important;
-    fill: var(--bs-body-color) !important;
+    color: var(--bs-body-color);
+    fill: var(--bs-body-color);
 }
 
 /* Sortable tables (tablesort library, public/js/tablesort-vendor.js): the icon is
@@ -3320,11 +3331,11 @@ table[data-sortable] th[role="columnheader"] {
 }
 
 th[aria-sort="ascending"] .fa-sort {
-    --fa: "\f0de" !important;
+    --fa: "\f0de";
 }
 
 th[aria-sort="descending"] .fa-sort {
-    --fa: "\f0dd" !important;
+    --fa: "\f0dd";
 }
 
 /* Same aria-sort-driven icon convention, expressed as three sibling icons instead
@@ -3510,7 +3521,8 @@ svg#map a:hover {
         font-family: "Public Sans Regular", sans-serif;
     }
 
-    /* Action buttons, the call-to-action band, and messages are for the screen */
+    /* Action buttons, the call-to-action band, and messages are for the screen.
+       !important: beats display utilities such as .d-flex. */
     [data-actions],
     .actions,
     .cta-band,
@@ -3518,6 +3530,7 @@ svg#map a:hover {
         display: none !important;
     }
 
+    /* Print in black. !important: beats Bootstrap's color utilities. */
     svg {
         fill: black !important;
     }
@@ -3535,6 +3548,7 @@ svg#map a:hover {
         border-top: 1px solid var(--bs-border-color);
     }
 
+    /* !important: beats Bootstrap's color utilities. */
     * {
         color: black !important;
     }
@@ -3641,13 +3655,14 @@ dialog::backdrop { }
 }
 
 .card-body.stretched-link:hover {
-    color: inherit !important;
+    color: inherit;
 }
 
 /* -----------------------------------------------------------------------
    Migrated from my.scangov.com/public/css/style.css (style.css retired).
    ----------------------------------------------------------------------- */
 
+/* !important: restyles Bootstrap's .text-bg-info utility. */
 [data-bs-theme=dark] .text-bg-info {
   color: var(--sg-on-info) !important;
   background-color: var(--sg-info-bg) !important;
@@ -3665,7 +3680,7 @@ body[data-bs-theme='dark'] ul.navbar-nav img {
 }
 
 .card-footer {
-  color: inherit !important;
+  color: inherit;
   font-family: var(--bs-font-monospace);
   text-align: start;
 }
@@ -4263,15 +4278,6 @@ blockquote .lead {
   }
 }
 
-@media print {
-  .sg-area-fill {
-    fill: var(--sg-chart-series-1) !important;
-  }
-  .sg-area-line,
-  .sg-area-marker {
-    fill: none !important;
-  }
-}
 
 /* Screenshot placeholder in the top-three cards on county state pages
    (/rankings/counties/{st}/). It reserves the image's aspect ratio so a future
