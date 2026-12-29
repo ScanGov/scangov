@@ -1,0 +1,14 @@
+{#- Pulse on a domain's dashboard and its indicator details pages, same markup as
+    src/shared/pulsesection.mjs on my.scangov.com. Set pulseSeries to one
+    indicator key for a details page; leave it unset for every series. -#}
+<div class="border-bottom mt-4 mb-3"></div>
+<div class="row">
+  <div class="col-12">
+    <h2 class="h3 mb-2">Pulse</h2>
+    {% if domain | hasScoreTrend %}
+    {% scoreTrend domain, pulseSeries %}
+    {% else %}
+    {% set msgKey = "scan.data.empty" %}{% set msgVars = { section: "pulse data" } %}{% include "message.html" %}
+    {% endif %}
+  </div>
+</div>

@@ -21,7 +21,9 @@ import { renderOgMap } from './scripts/og-map.js';
 import { renderIssueOgMaps } from './scripts/og-issue-map.js';
 import { renderChart } from './scripts/charts/render.js';
 import { domainScoresSpec, pieFromGradeBar, groupsPieSpec, orgGradesPieSpec, orgScoresSpec, orgFailuresSpec, statusTypesPieSpec, statusCodesBarsSpec, statusByGroupSpec, statusCodeFocusSpec } from './scripts/charts/specs.js';
-import { humanizeLabel } from './scripts/charts/format.js';
+import { humanizeLabel, slugify as chartSlugify } from './scripts/charts/format.js';
+import { domainScoreHistory } from './scripts/score-history.js';
+import { renderScoreTrend } from './scripts/charts/score-trend.js';
 import { shortName, byShortName } from './scripts/standard-name.js';
 import { ordinal } from './scripts/counties.js';
 import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure, countNoun, singularNoun } from './scripts/narrative.js';
@@ -124,6 +126,18 @@ export default async function(eleventyConfig) {
             throw new Error(`chart: spec object required (got ${typeof spec} on ${this.page && this.page.url})`)
         }
         return renderChart(spec)
+    })
+    // The Pulse score trend, as on my.scangov.com: every series on the
+    // dashboard, one indicator on its details page. Empty for a domain that
+    // was not scanned, so the template can show the empty message instead.
+    eleventyConfig.addShortcode('scoreTrend', function (domain, only) {
+        const points = domainScoreHistory(domain)
+        if (!points || points.length < 2) return ''
+        return renderScoreTrend({ points, slug: chartSlugify(domain.urlkey), only })
+    })
+    eleventyConfig.addFilter('hasScoreTrend', (domain) => {
+        const points = domainScoreHistory(domain)
+        return !!(points && points.length > 1)
     })
     // The spec for the scores chart on a domain's dashboard (see domainScoresSpec).
     eleventyConfig.addFilter('domainScoresSpec', (domain, topicKeys, topicNames) => domainScoresSpec({ domain, topics: topicKeys, labels: topicNames }))
