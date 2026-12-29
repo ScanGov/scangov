@@ -35,8 +35,10 @@
   "II": "Title II, the part of the Americans with Disabilities Act for state and local governments",
   "IP": "Internet Protocol",
   "IT": "information technology",
+  "JPG": "Joint Photographic Experts Group image",
   "JS": "JavaScript",
   "JSON": "JavaScript Object Notation",
+  "KB": "kilobytes",
   "LCP": "Largest Contentful Paint",
   "MCP": "Model Context Protocol",
   "MIME": "Multipurpose Internet Mail Extensions",
@@ -44,6 +46,7 @@
   "OMB": "Office of Management and Budget",
   "OWASP": "Open Worldwide Application Security Project",
   "PDF": "Portable Document Format",
+  "PNG": "Portable Network Graphics image",
   "RFC": "Request for Comments",
   "RFP": "request for proposals",
   "RSS": "Really Simple Syndication",
@@ -59,5 +62,6 @@
   "VPAT": "Voluntary Product Accessibility Template",
   "WAF": "web application firewall",
   "WCAG": "Web Content Accessibility Guidelines",
+  "XLS": "Microsoft Excel spreadsheet",
   "XML": "Extensible Markup Language"
 }

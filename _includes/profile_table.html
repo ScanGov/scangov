@@ -5,7 +5,7 @@
       <tr>
         <th scope="col" class="text-nowrap" data-sort-default>Status {% include "sort-icons.html" %}</th>
         <th scope="col" class="text-nowrap">Standards {% include "sort-icons.html" %}</th>
-        {% if showWcag %}<th scope="col" class="text-nowrap">WCAG {% include "sort-icons.html" %}</th>{% endif %}
+        {% if showWcag %}<th scope="col" class="text-nowrap">{% abbr "WCAG" %} {% include "sort-icons.html" %}</th>{% endif %}
       </tr>
     </thead>
     <tbody id="table-compliance-{{ scorekey }}">

@@ -18,5 +18,5 @@
   {% for criterion in wcagInfo.criteria %}<div class="small"><a href="https://www.w3.org/WAI/WCAG22/Understanding/{{ criterion.id }}">{{ criterion.num }} {{ criterion.name | escape }}</a>, Level {{ wcagInfo.level }}</div>{% endfor %}
 </td>
 {%- else -%}
-<td{% if wcagCellClass %} class="{{ wcagCellClass }}"{% endif %} data-sort="999999"><span class="small">Not a direct WCAG match</span></td>
+<td{% if wcagCellClass %} class="{{ wcagCellClass }}"{% endif %} data-sort="999999"><span class="small">Not a direct {% abbr "WCAG" %} match</span></td>
 {%- endif %}
