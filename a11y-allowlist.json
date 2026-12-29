@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "check": "keyboard",
+    "rule": "focus-partially-obscured",
+    "target": "a.map-shape*",
+    "reason": "State map shapes are irregular, so the corners of each shape's box sit on the states next to it and the check reads them as covering it. public/js/map-focus.js draws the focus ring on top of the whole map, so nothing covers it.",
+    "expires": "2027-06-30"
+  }
+]

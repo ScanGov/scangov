@@ -22,7 +22,7 @@ https://commons.wikimedia.org/wiki/File:Blank_US_Map_(states_only).svg
 <svg id="{{ mapId if mapId else 'report-map' }}" class="report-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 959 593">
     <g>
         {% for state in mapItems %}
-            <a href="{{ state.href if state.href else '/profile/' + (state.url | slugify) + '/overall/' }}">
+            <a class="map-shape" href="{{ state.href if state.href else '/profile/' + (state.url | slugify) + '/overall/' }}">
                 {% set score = state.scores[mapKey] %}
                 {% if sequential and score >= 0 %}{% set mix = 25 + (75 * (score - range.min) / (range.max - range.min)) if range.max > range.min else 100 %}{% endif %}
                 <path style="fill: {% if sequential %}{% if score >= 0 %}color-mix(in oklab, var(--sg-chart-series-1) {{ mix | round }}%, var(--bs-body-bg)){% else %}var(--bs-inaccessible){% endif %}{% else %}var(--bs-{{ score | colorVar }}){% endif %}" d="{{ state.path }}" {% if state.url == "dc.gov" %}class="report-map-borders"{% endif %}>
@@ -152,3 +152,4 @@ https://commons.wikimedia.org/wiki/File:Blank_US_Map_(states_only).svg
     <span class="text-bg-inaccessible">　</span> Not scanned / no data
     {% endif %}
 </p>
+<script src="/js/map-focus.js" defer></script>

@@ -71,8 +71,12 @@ permalink: "{{ ip.permalink }}"
   {% endif %}
   {% set guidance = t | getCategoryGuidance %}
   {% if guidance.length %}
-  <p>Guidance we follow:
-    {%- for item in guidance %}{% if loop.last and loop.length > 1 %}{% if loop.length > 2 %},{% endif %} and{% elif not loop.first %},{% endif %} <a href="https://standards.scangov.org{{ item.url }}">{{ item.displayName }}</a>{% endfor %}.</p>
+  <p>Guidance we follow:</p>
+  <ul>
+    {%- for item in guidance %}
+    <li><a href="https://standards.scangov.org{{ item.url }}">{{ item.displayName }}</a></li>
+    {%- endfor %}
+  </ul>
   {% endif %}
 </section>
 {% endset %}
