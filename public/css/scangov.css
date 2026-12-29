@@ -2245,6 +2245,11 @@ svg.fa-circle-right {
     font-family: var(--bs-font-bold);
 }
 
+/* The icon column keeps its width when the date is short. */
+.timeline .col-auto {
+    min-width: 4rem;
+}
+
 /* Anchor links */
 
 a.heading-anchor-text {
@@ -2276,7 +2281,7 @@ h3:hover a#heading-hashtag {
     display: inline;
 }
 
-/* iframe */
+/* Embeds */
 
 iframe {
     border: 1px solid var(--bs-border-color);
@@ -2378,6 +2383,10 @@ a[href$=".mp3"]::after {
 a[href$=".mp4"]::after {
     background-image: url(/assets/font-awesome/svgs/solid/file-video.svg);
 }
+
+/* Icon colors
+   Each icon has an accent color. Light mode resets most of them to the text
+   color (see Icons in light mode). */
 
 .fa-bluesky {
     color: var(--sg-icon-periwinkle);
@@ -2492,8 +2501,6 @@ a[href$=".mp4"]::after {
 .fa-share-from-square {
     color: var(--sg-icon-rose);
 }
-
-/* Icons — dark mode (vibrant pastels on dark bg) */
 
 .fa-github {
     color: var(--sg-icon-periwinkle);
@@ -2621,6 +2628,7 @@ a[href$=".mp4"]::after {
     color: var(--sg-icon-ice);
 }
 
+/* Help and info icons in a link take the link's color. */
 a .fa-circle-question,
 a:hover .fa-circle-question,
 a .fa-circle-info,
@@ -3078,21 +3086,29 @@ a .fa-up-right-from-square {
     color: var(--sg-icon-ice);
 }
 
-/* Icons inside alerts and warning text take the surrounding color */
+/* Search no-results icon */
+.fa-signs-post {
+    color: var(--sg-icon-amber);
+}
+
+/* Icons in alerts
+   Icons inside alerts and warning text take the surrounding color. */
 .alert .fa-triangle-exclamation:not([class*="text-"]),
 .alert .fa-circle-exclamation:not([class*="text-"]),
 .text-warning .fa-triangle-exclamation:not([class*="text-"]) {
     color: inherit;
 }
 
-/* Indicator icons on scangov.com (indicator_list.html) take their color from the
+/* Indicator icons
+   Indicator icons on scangov.com (indicator_list.html) take their color from the
    indicator data in dark mode. It comes in as a custom property, not an inline
    color, so the light-mode icon rules below can still reset it. */
 .sg-indicator-icon {
     color: var(--sg-indicator-color);
 }
 
-/* Icons — light mode: inherit surrounding text color instead of individual accent colors.
+/* Icons in light mode
+   Icons inherit the surrounding text color instead of their accent colors.
    Excludes icons that carry their own Bootstrap text-color utility (e.g. the sidebar's
    pass/fail status dots, .text-success/.text-danger up/down changelog arrows) - those are
    semantic status color, not decorative icon color, and must keep winning. */
@@ -3151,15 +3167,6 @@ svg.fa-brands {
     fill: var(--sg-success-text);
 }
 
-/* !important: these restyle Bootstrap's .text-success and .text-warning utilities. */
-[data-bs-theme=light] .text-success {
-    color: var(--sg-success-text) !important;
-}
-
-[data-bs-theme=light] .text-warning {
-    color: var(--sg-warning-text) !important;
-}
-
 /* Opt-out marker for a status icon used decoratively (e.g. a "Risks" card label,
    not an actual warning state) - excludes it from the light-mode rule above via
    the "text-" substring match, without forcing a color in dark mode too, so the
@@ -3190,22 +3197,8 @@ svg.fa-brands {
     fill: var(--bs-text-danger);
 }
 
-/* !important: restyles Bootstrap's .bg-secondary-subtle utility. */
-[data-bs-theme=light] .bg-secondary-subtle {
-    color: var(--bs-body-color) !important;
-    background-color: var(--bs-body-bg) !important;
-}
-
 [data-bs-theme=light] .breadcrumb-item .fa-solid:not([class*="text-"]) {
     color: var(--bs-body-color);
-}
-
-/* Light-mode-specific card colors - the Tasks/info card differs from its dark-mode
-   value here, unlike red/yellow/green (green now via --bs-success-rgb above) which
-   stay consistent through variables rather than a separate override block.
-   !important: restyles Bootstrap's .text-bg-info utility. */
-[data-bs-theme=light] .text-bg-info {
-    background-color: var(--sg-info-bg) !important;
 }
 
 /* Status card icons — must come last to beat FA light mode overrides */
@@ -3251,14 +3244,40 @@ svg.fa-brands {
     fill: var(--bs-text-danger);
 }
 
-/* Question mark help icons inherit text color via href targeting */
+/* Status utilities in light mode */
+
+/* !important: these restyle Bootstrap's .text-success and .text-warning utilities. */
+[data-bs-theme=light] .text-success {
+    color: var(--sg-success-text) !important;
+}
+
+[data-bs-theme=light] .text-warning {
+    color: var(--sg-warning-text) !important;
+}
+
+/* !important: restyles Bootstrap's .bg-secondary-subtle utility. */
+[data-bs-theme=light] .bg-secondary-subtle {
+    color: var(--bs-body-color) !important;
+    background-color: var(--bs-body-bg) !important;
+}
+
+/* Light-mode-specific card colors - the Tasks/info card differs from its dark-mode
+   value here, unlike red/yellow/green (green now via --bs-success-rgb above) which
+   stay consistent through variables rather than a separate override block.
+   !important: restyles Bootstrap's .text-bg-info utility. */
+[data-bs-theme=light] .text-bg-info {
+    background-color: var(--sg-info-bg) !important;
+}
+
+/* Help icons
+   Icons in a link to the docs take the link's text color. */
 a[href*="docs.scangov.org"] svg,
 a[href*="docs.scangov.org"] i {
     color: inherit;
     fill: currentColor;
 }
 
-/* Font Awesome size utilities */
+/* Icon sizes (Font Awesome size utilities) */
 .fa-2xs {
     font-size: 0.625em;
 }
@@ -3323,6 +3342,8 @@ a[href*="docs.scangov.org"] i {
     font-size: 10em;
 }
 
+/* Filter select */
+
 select.js-subfilters {
     width: 100%;
     border-radius: 0;
@@ -3336,11 +3357,13 @@ select.js-subfilters {
     border-radius: 0;
 }
 
+/* Tables */
+
 thead th {
     font-family: var(--bs-font-monospace);
 }
 
-/* Table header links */
+/* Header links */
 th a {
     color: var(--bs-link-color);
     text-decoration: none;
@@ -3372,7 +3395,8 @@ td a:focus i:not([class*="text-"]), td a:focus svg:not([class*="text-"]) {
     fill: var(--bs-body-color);
 }
 
-/* Sortable tables (tablesort library, public/js/tablesort-vendor.js): the icon is
+/* Sortable table icons
+   Sortable tables (tablesort library, public/js/tablesort-vendor.js): the icon is
    driven entirely by the aria-sort attribute the library sets on the sorted <th> -
    a plain CSS rule, not a second piece of JS guessing at sort state. */
 table[data-sortable] th[role="columnheader"] {
@@ -3413,7 +3437,8 @@ th[aria-sort="descending"] .sort-desc {
     display: inline;
 }
 
-/* Docs */
+/* Docs pages */
+
 #post h2 {
     margin-top: 2.5rem;
 }
@@ -3436,7 +3461,9 @@ th[aria-sort="descending"] .sort-desc {
     top: 1rem;
 }
 
-/* Card links: underline on hover only */
+/* Card links
+   Underline on hover only. */
+
 .card a:not(.btn):not(.stretched-link) {
     text-decoration: none;
 }
@@ -3451,6 +3478,11 @@ th[aria-sort="descending"] .sort-desc {
 
 .card .stretched-link:hover {
     text-decoration: underline;
+}
+
+/* A card body that is itself the link keeps the card's text color. */
+.card-body.stretched-link:hover {
+    color: inherit;
 }
 
 /* Card heading links: body color by default, link color on hover */
@@ -3470,12 +3502,8 @@ th[aria-sort="descending"] .sort-desc {
     text-decoration: underline;
 }
 
-/* Search no-results icon */
-.fa-signs-post {
-    color: var(--sg-icon-amber);
-}
+/* Search results (Lunr) */
 
-/* Lunr search results */
 #lunrsearchresults {
     padding-top: 0.2rem;
 }
@@ -3507,6 +3535,7 @@ th[aria-sort="descending"] .sort-desc {
 }
 
 /* SVG maps */
+
 svg#report-map,
 svg.report-map,
 svg#map {
@@ -3540,6 +3569,7 @@ svg#map a:hover {
 }
 
 /* Dataset preview */
+
 .dataset-preview {
     max-height: 400px;
     overflow-y: scroll;
@@ -3547,11 +3577,6 @@ svg#map a:hover {
 
 .dataset-preview--code {
     overflow-x: auto;
-}
-
-/* Timeline icon column min-width */
-.timeline .col-auto {
-    min-width: 4rem;
 }
 
 /* Print */
@@ -3602,6 +3627,7 @@ svg#map a:hover {
 }
 
 /* Issue report modal */
+
 .popoverstyling {
     width: min(700px, 95vw);
     max-width: 700px;
@@ -3669,6 +3695,8 @@ dialog::backdrop { }
     0% { transform: translateY(100%); }
 }
 
+/* Tooltips */
+
 .tooltip.show {
     --bs-tooltip-opacity: 1;
 }
@@ -3695,10 +3723,6 @@ dialog::backdrop { }
 
 .tooltip[data-popper-placement^="right"] .tooltip-arrow::before {
     border-right-color: var(--bs-body-bg);
-}
-
-.card-body.stretched-link:hover {
-    color: inherit;
 }
 
 /* -----------------------------------------------------------------------
