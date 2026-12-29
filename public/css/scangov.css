@@ -567,11 +567,49 @@ body.default h6 {
     color: var(--bs-selection-color);
 }
 
+/* On this page (toc.html, toc-mobile.html, reports' report-toc.html).
+   Same treatment as govfresh-ui's .toc: a muted heading, links in body
+   text, the current section's link in link blue and bold. No tinted
+   background. Contrast on the page background, light / dark:
+   heading #424b5c 8.8:1 / #b8bcc6 8.9:1, links #13171f 17.9:1 / #fff 16.9:1,
+   current link #1e42ad 8.6:1 / #4FB8F0 7.6:1 (WCAG 1.4.3). */
+.js-on-this-page > p {
+    margin-bottom: 1rem;
+    color: var(--bs-secondary-color);
+}
+
+.js-on-this-page li {
+    margin-bottom: 0.5rem;
+    font-size: 0.875em;
+}
+
+.js-on-this-page li[data-level="3"] {
+    margin-inline-start: 1rem;
+}
+
+.js-on-this-page a {
+    /* 24px tall at least, so a short link meets target size (WCAG 2.5.8). */
+    display: inline-block;
+    min-height: 24px;
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.js-on-this-page a:hover {
+    color: var(--bs-link-color);
+    text-decoration: underline;
+}
+
 .js-on-this-page a.active {
-    background-color: var(--bs-selection-bg);
-    /* Body text on the tint: link blue on it falls under 4.5:1 (WCAG 1.4.3). */
-    color: var(--bs-selection-color);
-    border-radius: 0.25rem;
+    color: var(--bs-link-color);
+    font-family: var(--bs-font-bold);
+}
+
+/* High contrast mode drops the colors, so underline the current link. */
+@media (forced-colors: active) {
+    .js-on-this-page a.active {
+        text-decoration: underline;
+    }
 }
 
 /* Keyboard focus stays above the fixed Get started band (cta.html) when the
