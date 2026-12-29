@@ -54,6 +54,10 @@ export default async function(eleventyConfig) {
     // Use symlinks on dev server to avoid race condition with eleventy.before writes to ./public/data/
     eleventyConfig.setServerPassthroughCopyBehavior('passthrough');
 
+    // GitHub Pages sends this header, so scangov.com's compare tool can read
+    // /data/compare.json. Send it on the dev server too, for local testing.
+    eleventyConfig.setServerOptions({ headers: { 'Access-Control-Allow-Origin': '*' } });
+
     // Sharded builds (see _config/build-role.js): the core role skips the
     // per-domain profile templates, a profiles shard skips everything else.
     console.log(`build role: ${describeRole()}`);
