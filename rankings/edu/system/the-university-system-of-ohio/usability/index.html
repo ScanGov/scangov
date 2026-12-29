@@ -782,7 +782,7 @@ We couldn&#39;t scan your site because it showed our bot a puzzle or a browser c
 </ul>
 </div>
 <script>
-  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3');
+  const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3:not(.accordion-header)');
   if (headings.length > 0) {
     document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
       headings.forEach(function (heading) {

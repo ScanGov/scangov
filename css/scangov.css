@@ -573,6 +573,13 @@ html {
     position: relative;
 }
 
+/* Long names in table links, such as code like [role="columnheader"], may
+   break, so a table fits a phone screen and a focused link never sits past
+   its edge (WCAG 1.4.10, AAA 2.4.12). */
+.table td a {
+    overflow-wrap: anywhere;
+}
+
 /* Accessibility */
 
 /* Focus indicators (WCAG 2.4.7, 2.4.11, AAA 2.4.13): a 3px solid ring, 2px
