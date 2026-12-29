@@ -22,15 +22,17 @@
   {%- else %}
   <p>It passes every standard.</p>
   {%- endif %}
-  {%- if siteContext %}
   <div>
+    {%- if siteContext %}
     {%- if siteContext.statePageUrl %}
     <a href="{{ siteContext.statePageUrl }}">See how it ranks against {% if siteContext.stateSiteCount > 1 %}the other {{ siteContext.stateSiteCount - 1 }}{% else %}other{% endif %} {{ siteContext.stateName }} county websites</a>.
     {%- else %}
     <a href="{{ siteContext.hubUrl }}">See how it ranks against other {{ siteContext.categoryLabel }} websites</a>.
     {%- endif %}
+    {%- endif %}
+    {#- The compare tool on scangov.com, starting with this site. #}
+    <a href="https://scangov.com/tools/compare/?sites={{ domain.urlkey | urlencode }}">Compare it with other websites</a>.
   </div>
-  {%- endif %}
 </div>
 {% elif domain.status %}
 {% include "profile-status.html" %}

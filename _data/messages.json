@@ -329,6 +329,22 @@
       "sites": ["scangov-com"],
       "trigger": "Readability scan form: the address is localhost or another address only the person's computer can open."
     },
+    "compare.site.invalid": {
+      "type": "field",
+      "severity": "danger",
+      "text": "We don't have scores for {domain}. Check the web address, such as example.gov.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Compare scores form: a website is not on the ScanGov list."
+    },
+    "compare.scores.failed": {
+      "type": "toast",
+      "severity": "danger",
+      "text": "We couldn't load the scores. Try again.",
+      "client": true,
+      "sites": ["scangov-com"],
+      "trigger": "Compare scores form: the list of scores did not load."
+    },
     "settings.save.done": {
       "type": "instant",
       "severity": "success",
