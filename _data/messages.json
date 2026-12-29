@@ -143,10 +143,20 @@
     "scan.newSite.done": {
       "type": "page",
       "severity": "success",
-      "text": "Scan done. Taking you to your dashboard...",
+      "text": "Scan done.",
+      "action": { "label": "See your dashboard", "href": "/profile/{slug}/overview" },
       "client": true,
       "sites": ["my.scangov.com"],
-      "trigger": "Add a site form: the first scan finished and the page is about to go to the dashboard."
+      "trigger": "Add a site form: the first scan finished. The page stays put and links to the dashboard (WCAG 3.2.5)."
+    },
+    "scan.newSite.notice": {
+      "type": "page",
+      "severity": "info",
+      "text": "Your scan is taking longer than usual. It keeps running, and its status page shows how it's going.",
+      "action": { "label": "Check scan status", "href": "/profile/{slug}/status" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Add a site form: the first scan has not finished after about a minute. The page stays put and links to the Status page."
     },
     "scan.page.done": {
       "type": "page",
@@ -216,10 +226,11 @@
     "scan.newSite.failed": {
       "type": "page",
       "severity": "danger",
-      "text": "We couldn't scan {domain}. Taking you to its status page...",
+      "text": "We couldn't scan {domain}.",
+      "action": { "label": "Learn how to fix this", "href": "/profile/{slug}/status" },
       "client": true,
       "sites": ["my.scangov.com"],
-      "trigger": "Add a site form: the site was added but could not be scanned, and the page is about to go to its Status page."
+      "trigger": "Add a site form: the site was added but could not be scanned. The page stays put and links to its Status page."
     },
     "scan.redirect.notice": {
       "type": "page",
@@ -483,6 +494,36 @@
       "client": true,
       "sites": ["my.scangov.com"],
       "trigger": "Site settings: the Remove site button, before the site is removed."
+    },
+    "member.remove.confirm": {
+      "type": "confirm",
+      "severity": "danger",
+      "title": "Remove {email}?",
+      "text": "They'll lose access to your organization's sites. You can invite them again later.",
+      "action": { "label": "Remove person" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "People page: a person's Remove button, before they are taken off the organization (WCAG 3.3.6)."
+    },
+    "filter.delete.confirm": {
+      "type": "confirm",
+      "severity": "danger",
+      "title": "Delete this filter?",
+      "text": "It will be gone for everyone it's assigned to. This can't be undone.",
+      "action": { "label": "Delete filter" },
+      "client": false,
+      "sites": ["my.scangov.com"],
+      "trigger": "Filters page: a filter's Delete button, before the filter is deleted (WCAG 3.3.6)."
+    },
+    "sso.save.confirm": {
+      "type": "confirm",
+      "severity": "warning",
+      "title": "Save these sign-in settings?",
+      "text": "Your team will sign in through Okta with them. If one is wrong, they can't sign in until you fix it.",
+      "action": { "label": "Save sign-in settings" },
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "SSO settings: the Save button, before the settings are saved (WCAG 3.3.6)."
     },
     "site.remove.done": {
       "type": "page",
@@ -837,6 +878,14 @@
       "client": true,
       "sites": ["all"],
       "trigger": "Any form: two or more fields have errors. The summary lists each one and links to its field."
+    },
+    "form.restore.notice": {
+      "type": "page",
+      "severity": "info",
+      "text": "You were signed out, so we kept what you entered. Check it, then send it again.",
+      "client": true,
+      "sites": ["my.scangov.com"],
+      "trigger": "Any form: the session ended before it was sent, and the person signed in again and is back on the form (WCAG 2.2.5)."
     },
     "form.field.invalid": {
       "type": "field",
