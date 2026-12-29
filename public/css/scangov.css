@@ -195,6 +195,14 @@
     --sg-indicator-security: #d95926;
     --sg-indicator-usability: #b565d1;
     --sg-indicator-readability: #e63b7a;
+    /* Pulse score trend lines (.sg-trend): the series colors of the score
+       chart on my.scangov.com, each topic's icon color. Overall uses the
+       link color. */
+    --sg-trend-accessibility: #a8f2ff;
+    --sg-trend-botability: #e7f434;
+    --sg-trend-security: #ff8d7b;
+    --sg-trend-usability: #d5bfff;
+    --sg-trend-readability: #ffb3d1;
 }
 
 /* Light mode */
@@ -319,6 +327,11 @@
     --sg-indicator-security: #eb6834;
     --sg-indicator-usability: #4a3aa7;
     --sg-indicator-readability: #c2185b;
+    --sg-trend-accessibility: #1a6fa0;
+    --sg-trend-botability: #8a6500;
+    --sg-trend-security: #c0392b;
+    --sg-trend-usability: #6b3fa0;
+    --sg-trend-readability: #c2185b;
 }
 
 /* Status badge overrides */
@@ -590,6 +603,14 @@ html {
     outline: 3px solid var(--bs-link-color);
     outline-offset: 2px;
     border-radius: 2px;
+}
+
+/* Bootstrap's .accordion-button:focus sets outline: 0, which beats the rule
+   above, and its focus shadow is transparent here, so a chart's Data table
+   button showed no focus at all (WCAG 2.4.7). */
+.accordion-button:focus-visible {
+    outline: 3px solid var(--bs-link-color);
+    outline-offset: 2px;
 }
 
 /* Bootstrap's .nav-link:focus-visible swaps the outline for a faint 25% box
@@ -4058,6 +4079,113 @@ blockquote .lead {
   height: 0;
 }
 
+/* Pulse score trend (.sg-trend): a build-time copy of the score chart on
+   my.scangov.com, no chart script. Grid, labels and legend are HTML; the
+   lines are one SVG stretched over the plot, with strokes that keep their
+   width. Sizes are Chart.js's: 12px labels, 8px tick marks, 16px side
+   padding. */
+.sg-trend {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  color: var(--bs-secondary-color);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.sg-trend-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-top: 4px;
+}
+.sg-trend-yaxis {
+  position: relative;
+  min-width: 2.5em;
+  margin-right: 11px;
+}
+.sg-trend-ytick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.sg-trend-plot {
+  position: relative;
+  margin-right: 8px;
+}
+.sg-trend-hgrid,
+.sg-trend-vgrid {
+  position: absolute;
+  background: var(--bs-border-color);
+}
+.sg-trend-hgrid {
+  left: -8px;
+  right: 0;
+  height: 1px;
+}
+.sg-trend-vgrid {
+  top: 0;
+  bottom: -8px;
+  width: 1px;
+}
+.sg-trend-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sg-trend-line,
+.sg-trend-dot {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sg-trend-dot {
+  stroke-linecap: round;
+}
+.sg-trend-xaxis {
+  position: relative;
+  height: calc(8px + 3px + 1.2em);
+  margin-right: 8px;
+}
+.sg-trend-xtick {
+  position: absolute;
+  top: 11px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.sg-trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+}
+.sg-trend-legend li {
+  display: flex;
+  align-items: center;
+}
+.sg-trend-box {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  background: currentColor;
+  print-color-adjust: exact;
+}
+.sg-trend--overall { stroke: var(--bs-link-color); color: var(--bs-link-color); }
+.sg-trend--accessibility { stroke: var(--sg-trend-accessibility); color: var(--sg-trend-accessibility); }
+.sg-trend--botability { stroke: var(--sg-trend-botability); color: var(--sg-trend-botability); }
+.sg-trend--security { stroke: var(--sg-trend-security); color: var(--sg-trend-security); }
+.sg-trend--usability { stroke: var(--sg-trend-usability); color: var(--sg-trend-usability); }
+.sg-trend--readability { stroke: var(--sg-trend-readability); color: var(--sg-trend-readability); }
+
 /* Legend and data table */
 .sg-legend {
   display: flex;
@@ -4145,8 +4273,19 @@ blockquote .lead {
     fill: CanvasText;
   }
   .sg-area-line,
-  .sg-area-marker {
+  .sg-area-marker,
+  .sg-trend-line,
+  .sg-trend-dot {
     stroke: CanvasText;
+  }
+  .sg-trend-box {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .sg-trend-hgrid,
+  .sg-trend-vgrid {
+    forced-color-adjust: none;
+    background: GrayText;
   }
   /* Pie slices keep their grade colors, as the legend swatches do, with a
      Canvas line between them; forced, every slice would paint one color. The

@@ -71,4 +71,9 @@ eleventyComputed:
     </div>
   </div>
 
+  {# Pulse, as on the my.scangov.com dashboard: score trends from the change log, drawn at build time. #}
+  {% set pulseSeries = "" %}
+  {% include "pulse-section.html" %}
+  {% set msgKey = "" %}{% set msgVars = {} %}
+
 </div>

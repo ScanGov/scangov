@@ -51,6 +51,22 @@ function binRows(spec) {
     return { columns, body };
 }
 
+// The closed "Data table" accordion every chart uses, around one table.
+// headerRow and body are table markup; id prefixes the generated ids.
+export function accordionTable({ id, caption, headerRow, body, headingLevel = 2, label = 'Data table' }) {
+    const base = `${id}-table`;
+    const th = headingLevel;
+    return `<div class="accordion"><div class="accordion-item">`
+        + `<h${th} class="accordion-header" id="${esc(base)}-heading">`
+        + `<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${esc(base)}-collapse" aria-expanded="false" aria-controls="${esc(base)}-collapse">`
+        + `<i class="fa-solid fa-table me-2" aria-hidden="true"></i>${esc(label)}</button></h${th}>`
+        + `<div id="${esc(base)}-collapse" class="accordion-collapse collapse" aria-labelledby="${esc(base)}-heading"><div class="accordion-body">`
+        + `<div class="table-responsive"><table class="table table-sm table-bordered small">`
+        + `<caption class="visually-hidden">${esc(caption)}</caption>`
+        + `<thead>${headerRow}</thead><tbody>${body}</tbody></table></div>`
+        + `</div></div></div></div>`;
+}
+
 export function renderTable(spec) {
     let parts;
     switch (spec.type) {
@@ -59,16 +75,12 @@ export function renderTable(spec) {
         case 'area': parts = binRows(spec); break;
         default: parts = barRows(spec);
     }
-    const label = spec.tableSummary || 'Data table';
-    const base = `${spec.id}-table`;
-    const th = spec.tableHeadingLevel || 2;
-    return `<div class="accordion"><div class="accordion-item">`
-        + `<h${th} class="accordion-header" id="${esc(base)}-heading">`
-        + `<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${esc(base)}-collapse" aria-expanded="false" aria-controls="${esc(base)}-collapse">`
-        + `<i class="fa-solid fa-table me-2" aria-hidden="true"></i>${esc(label)}</button></h${th}>`
-        + `<div id="${esc(base)}-collapse" class="accordion-collapse collapse" aria-labelledby="${esc(base)}-heading"><div class="accordion-body">`
-        + `<div class="table-responsive"><table class="table table-sm table-bordered small">`
-        + `<caption class="visually-hidden">${esc(spec.title)}</caption>`
-        + `<thead>${headers(parts.columns)}</thead><tbody>${parts.body}</tbody></table></div>`
-        + `</div></div></div></div>`;
+    return accordionTable({
+        id: spec.id,
+        caption: spec.title,
+        headerRow: headers(parts.columns),
+        body: parts.body,
+        headingLevel: spec.tableHeadingLevel || 2,
+        label: spec.tableSummary || 'Data table',
+    });
 }

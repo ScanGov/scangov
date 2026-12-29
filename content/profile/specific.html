@@ -170,6 +170,9 @@ eleventyComputed:
             {% include "profile_table.html" %}
         </div>
       </div>
+      {% set pulseSeries = scorekey %}
+      {% include "pulse-section.html" %}
+      {% set msgKey = "" %}{% set msgVars = {} %}
       {% set catInfo = audits[scorekey] %}
       {% if catInfo %}
       <div class="alert alert-info mt-4" role="note">
