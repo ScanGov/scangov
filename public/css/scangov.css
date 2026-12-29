@@ -203,6 +203,52 @@
     --sg-trend-security: #ff8d7b;
     --sg-trend-usability: #d5bfff;
     --sg-trend-readability: #ffb3d1;
+    /* Pulse report bars (.report-chart): bar = the flagged category, muted =
+       everything else. Non-text 1.4.11 on #1a1b2e: #ff6b5b = 6.05:1,
+       #4fd17a = 8.66:1. */
+    --report-chart-bar: #ff6b5b;
+    --report-chart-muted: #4fd17a;
+    /* Info fill (.text-bg-info, the Tasks card): #fff on #2672de = 4.62:1
+       (AA 1.4.3). The card edge #0dcaf0 is decorative. */
+    --sg-info-bg: #2672de;
+    --sg-info-border: #0dcaf0;
+    --sg-on-info: #fff;
+    /* Nav pill hover edge: decorative, the hover also changes the fill. */
+    --sg-nav-pills-hover-border: #1a2130;
+    /* Radio and checkbox edges, non-text 1.4.11: #9ca3ab on #1a1b2e = 6.64:1. */
+    --sg-control-border: #9ca3ab;
+    /* Timeline line and dots, non-text 1.4.11: #e6e6e6 on #1a1b2e = 13.57:1. */
+    --sg-timeline: #e6e6e6;
+    /* Same in both themes. Card header tints on status fills: a white tint
+       on fills with dark text, a dark tint on fills with white text (see Cards). */
+    --sg-tint-light: rgba(255, 255, 255, 0.15);
+    --sg-tint-light-border: rgba(255, 255, 255, 0.2);
+    --sg-tint-dark: rgba(0, 0, 0, 0.12);
+    /* Focus ring drawn on top of a video poster, whatever the theme. */
+    --sg-focus-on-media: #fff;
+    /* Icon accents (dark mode). In light mode icons take the text color (see
+       "Icons — light mode"), except the red ones, which stay red. Non-text
+       1.4.11 on #1a1b2e: red #e41d3d = 3.66:1 (4.62:1 on #fff), coral and
+       periwinkle 7.54:1, green-strong 7.56:1, every other step 10:1 or more. */
+    --sg-icon-pink: #ffb4cf;
+    --sg-icon-rose: #f8b9c5;
+    --sg-icon-coral: #ff8d7b;
+    --sg-icon-red: #e41d3d;
+    --sg-icon-orange: #ffbc78;
+    --sg-icon-amber: #ffbe2e;
+    --sg-icon-yellow: #face00;
+    --sg-icon-butter: #ffe396;
+    --sg-icon-lime: #e7f434;
+    --sg-icon-green: #c5ee93;
+    --sg-icon-green-strong: #21c834;
+    --sg-icon-mint: #a8f5d5;
+    --sg-icon-teal: #7efbe1;
+    --sg-icon-cyan: #a8f2ff;
+    --sg-icon-ice: #c3ebfa;
+    --sg-icon-sky: #a1d3ff;
+    --sg-icon-periwinkle: #96abee;
+    --sg-icon-purple: #d5bfff;
+    --sg-icon-gray: #e4e4e4;
 }
 
 /* Light mode */
@@ -332,6 +378,20 @@
     --sg-trend-security: #c0392b;
     --sg-trend-usability: #6b3fa0;
     --sg-trend-readability: #c2185b;
+    /* Non-text 1.4.11 on #fff: #d6362a = 4.75:1, #1e8a4c = 4.38:1. */
+    --report-chart-bar: #d6362a;
+    --report-chart-muted: #1e8a4c;
+    /* #13171f text (Bootstrap's dark .text-bg-info text) on #58b4ff = 8.02:1. */
+    --sg-info-bg: #58b4ff;
+    --sg-info-border: #58b4ff;
+    --sg-nav-pills-hover-border: #b0bac8;
+    /* #6b7280 on #fff = 4.83:1 (was #9ca3ab, 2.55:1, below 3:1). */
+    --sg-control-border: #6b7280;
+    /* #8a93a3 on #fff = 3.10:1 (was #e6e6e6, 1.25:1). */
+    --sg-timeline: #8a93a3;
+    /* Light-mode status text: #4f7a14 on #fff = 5.09:1, #8a6d00 = 4.92:1. */
+    --sg-success-text: #4f7a14;
+    --sg-warning-text: #8a6d00;
 }
 
 /* Status badge overrides */
@@ -948,7 +1008,7 @@ a.list-group-item:hover {
 }
 
 .bc-sep {
-    color: white;
+    color: var(--bs-body-color);
 }
 
 .breadcrumb-item a.bc-org,
@@ -960,31 +1020,11 @@ a.list-group-item:hover {
 .breadcrumb-item a.bc-domain:visited,
 .breadcrumb-item a.bc-org-current,
 .breadcrumb-item a.bc-org-current:visited {
-    color: white;
+    color: var(--bs-body-color);
 }
 
 /* Org name with no org page: plain text, so not link blue. */
 .breadcrumb-item span.bc-org {
-    color: white;
-}
-
-[data-bs-theme=light] .bc-sep {
-    color: var(--bs-body-color);
-}
-
-[data-bs-theme=light] .breadcrumb-item a.bc-org,
-[data-bs-theme=light] .breadcrumb-item a.bc-org:visited {
-    color: var(--bs-link-color);
-}
-
-[data-bs-theme=light] .breadcrumb-item a.bc-domain,
-[data-bs-theme=light] .breadcrumb-item a.bc-domain:visited,
-[data-bs-theme=light] .breadcrumb-item a.bc-org-current,
-[data-bs-theme=light] .breadcrumb-item a.bc-org-current:visited {
-    color: var(--bs-body-color);
-}
-
-[data-bs-theme=light] .breadcrumb-item span.bc-org {
     color: var(--bs-body-color);
 }
 
@@ -1199,11 +1239,7 @@ a:hover {
 
 .nav-pills {
     --bs-nav-pills-link-active-bg: var(--bs-primary);
-    --bs-nav-link-hover-border-color: #1a2130;
-}
-
-[data-bs-theme=light] .nav-pills {
-    --bs-nav-link-hover-border-color: #b0bac8;
+    --bs-nav-link-hover-border-color: var(--sg-nav-pills-hover-border);
 }
 
 .nav-pills .nav-link svg {
@@ -1269,19 +1305,19 @@ a:hover {
 }
 
 .nav-pills .fa-certificate {
-    color: #ffbe2e !important;
+    color: var(--sg-icon-amber) !important;
 }
 
 .nav-pills .fa-diagram-project {
-    color: #7efbe1 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .nav-pills .fa-file-lines {
-    color: #a8f2ff !important;
+    color: var(--sg-icon-cyan) !important;
 }
 
 .nav-pills .fa-database {
-    color: #a8f5d5 !important;
+    color: var(--sg-icon-mint) !important;
 }
 .nav-pills .nav-link.active i,
 .nav-pills .nav-link.active svg,
@@ -1465,19 +1501,19 @@ a:hover {
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-certificate {
-    color: #ffbe2e !important;
+    color: var(--sg-icon-amber) !important;
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-diagram-project {
-    color: #7efbe1 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-file-lines {
-    color: #a8f2ff !important;
+    color: var(--sg-icon-cyan) !important;
 }
 
 [data-bs-theme=dark] .nav-tabs.topnav .nav-link:not(.active) .fa-database {
-    color: #a8f5d5 !important;
+    color: var(--sg-icon-mint) !important;
 }
 
 /* Hover overrides for per-icon colors — must come after default icon rules, with :hover for higher specificity */
@@ -1641,12 +1677,6 @@ code.language-plaintext {
     border-radius: var(--bs-border-radius-sm) !important;
 }
 
-.badge-primary:hover {
-    background-color: #fee685 !important;
-    /* WCAG 2.2 AA: #13171f on #fee685 = 14.42:1 ✓ */
-    color: #13171f !important;
-}
-
 /* Page sections */
 
 .page-section {
@@ -1765,7 +1795,7 @@ a.card {
 }
 
 .text-bg-info.card {
-    border-color: #0dcaf0 !important;
+    border-color: var(--sg-info-border) !important;
 }
 
 .text-bg-success.card:hover,
@@ -1822,9 +1852,9 @@ a.card {
 .text-bg-warning .card-header,
 .text-bg-danger .card-header,
 .text-bg-info .card-header {
-    background-color: rgba(255, 255, 255, 0.15) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
-    --bs-card-cap-bg: rgba(255, 255, 255, 0.15);
+    background-color: var(--sg-tint-light) !important;
+    border-bottom: 1px solid var(--sg-tint-light-border) !important;
+    --bs-card-cap-bg: var(--sg-tint-light);
 }
 
 /* A header tint must move away from the text color: a white tint on a fill
@@ -1838,14 +1868,14 @@ a.card {
 [data-bs-theme=dark] .text-bg-info .card-header,
 [data-bs-theme=light] .text-bg-inaccessible .card-header,
 [data-bs-theme=light] .text-bg-primary .card-header {
-    background-color: rgba(0, 0, 0, 0.12) !important;
-    --bs-card-cap-bg: rgba(0, 0, 0, 0.12);
+    background-color: var(--sg-tint-dark) !important;
+    --bs-card-cap-bg: var(--sg-tint-dark);
 }
 
 [data-bs-theme=dark] .text-bg-inaccessible .card-header {
-    background-color: rgba(255, 255, 255, 0.15) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
-    --bs-card-cap-bg: rgba(255, 255, 255, 0.15);
+    background-color: var(--sg-tint-light) !important;
+    border-bottom: 1px solid var(--sg-tint-light-border) !important;
+    --bs-card-cap-bg: var(--sg-tint-light);
 }
 
 [data-bs-theme=light] .text-bg-success .card-footer,
@@ -2121,7 +2151,7 @@ svg.fa-circle-right {
 /* Timeline */
 
 .timeline {
-    border-left: 1px solid hsl(0, 0%, 90%);
+    border-left: 1px solid var(--sg-timeline);
     position: relative;
     list-style: none;
 }
@@ -2134,7 +2164,7 @@ svg.fa-circle-right {
     position: absolute;
     display: block;
     top: 0;
-    background-color: hsl(0, 0%, 90%);
+    background-color: var(--sg-timeline);
     left: -38px;
     border-radius: 50%;
     height: 11px;
@@ -2196,7 +2226,7 @@ lite-youtube {
 /* The play button covers the whole poster and the component clips paint at
    its edge, so the site's offset focus ring would be cut off. Draw it inset. */
 lite-youtube > .lyt-playbtn:focus-visible {
-    outline: 3px solid #fff;
+    outline: 3px solid var(--sg-focus-on-media);
     outline-offset: -5px;
 }
 
@@ -2220,90 +2250,6 @@ lite-youtube > .lyt-playbtn:focus-visible {
 
 .post-content ul, .post-content p {
     margin-bottom: 1.75rem;
-}
-
-/* Autocomplete search */
-
-.awesomplete [hidden] {
-    display: none;
-}
-
-.awesomplete .visually-hidden {
-    position: absolute;
-    clip: rect(0, 0, 0, 0);
-}
-
-.awesomplete {
-    display: block;
-    position: relative;
-}
-
-.awesomplete>input {
-    display: block;
-}
-
-.awesomplete>ul {
-    position: absolute;
-    left: 0;
-    z-index: 1;
-    min-width: 100%;
-    box-sizing: border-box;
-    list-style: none;
-    padding: 0;
-    margin: 0.2em 0 0;
-    color: var(--bs-body-color);
-    background-color: var(--bs-body-bg);
-    border: var(--bs-border-width) solid var(--bs-border-color);
-    border-radius: var(--bs-border-radius);
-    text-shadow: none;
-}
-
-.awesomplete>ul:empty {
-    display: none;
-}
-
-@supports (transform: scale(0)) {
-    .awesomplete>ul {
-        transition: 0.3s cubic-bezier(0.4, 0.2, 0.5, 1.4);
-    }
-
-    .awesomplete>ul[hidden],
-    .awesomplete>ul:empty {
-        opacity: 0;
-        transform: scale(0);
-        display: block;
-        visibility: hidden;
-        transition-timing-function: ease;
-    }
-}
-
-.awesomplete>ul>li {
-    position: relative;
-    padding: 0.7em 1em;
-    cursor: pointer;
-}
-
-.awesomplete>ul>li:hover {
-    background: hsl(200, 40%, 80%);
-    color: black;
-}
-
-.awesomplete>ul>li[aria-selected='true'] {
-    background: hsl(205, 40%, 40%);
-    color: white;
-}
-
-.awesomplete mark {
-    background: hsl(65, 100%, 50%);
-}
-
-.awesomplete li:hover mark {
-    background: hsl(68, 100%, 41%);
-}
-
-.awesomplete li[aria-selected='true'] mark {
-    background: hsl(86, 100%, 21%);
-    color: inherit;
 }
 
 /* File types */
@@ -2369,32 +2315,32 @@ a[href$=".mp4"]::after {
 }
 
 .fa-bluesky {
-    color: #96abee !important;
+    color: var(--sg-icon-periwinkle) !important;
 }
 
 .fa-mastodon {
-    color: #d5bfff !important;
+    color: var(--sg-icon-purple) !important;
 }
 
 /* Readability indicator icon (rose). Also the readability docs page and tool. */
 .fa-book-open {
-    color: #ffb3d1 !important;
+    color: var(--sg-icon-pink) !important;
 }
 
 .fa-book-open-reader {
-    color: #ffb3d1 !important;
+    color: var(--sg-icon-pink) !important;
 }
 
 .fa-truck-ramp-box {
-    color: #c3ebfa !important;
+    color: var(--sg-icon-ice) !important;
 }
 
 .fa-check {
-    color: #e7f434 !important;
+    color: var(--sg-icon-lime) !important;
 }
 
 .fa-circle-exclamation {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-circle-plus,
@@ -2407,110 +2353,110 @@ a[href$=".mp4"]::after {
 }
 
 .fa-circle-dot {
-    color: #f3bf90 !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-circle-down {
-    color: #e41d3d !important;
+    color: var(--sg-icon-red) !important;
 }
 
 .fa-circle-up {
-    color: #21c834 !important;
+    color: var(--sg-icon-green-strong) !important;
 }
 
 .fa-comments {
-    color: #c5c5f3 !important;
+    color: var(--sg-icon-purple) !important;
 }
 
 .fa-dolly {
-    color: #f5fbc1 !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 .fa-download {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-expand {
-    color: #7ecbff !important;
+    color: var(--sg-icon-sky) !important;
 }
 
 .fa-file-contract {
-    color: #fee685 !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 .fa-file-pdf {
-    color: #f8b9c5 !important;
+    color: var(--sg-icon-rose) !important;
 }
 
 .fa-filter-circle-xmark {
-    color: #f8b9c5 !important;
+    color: var(--sg-icon-rose) !important;
 }
 
 .fa-box-archive {
-    color: #f8b9c5 !important;
+    color: var(--sg-icon-rose) !important;
 }
 
 .fa-fire {
-    color: #ffbc78 !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-screwdriver-wrench {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-highlighter {
-    color: #e7f434 !important;
+    color: var(--sg-icon-lime) !important;
 }
 
 .fa-plug-circle-bolt {
-    color: #fff5c2 !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 .fa-plug-circle-check {
-    color: #b7e4a0 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-puzzle-piece {
-    color: #98d035 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-rotate {
-    color: #c5ee93 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-share-from-square {
-    color: #f8b9c5 !important;
+    color: var(--sg-icon-rose) !important;
 }
 
 /* Icons — dark mode (vibrant pastels on dark bg) */
 
 .fa-github {
-    color: #96abee !important;
+    color: var(--sg-icon-periwinkle) !important;
 }
 
 .fa-discord {
-    color: #96abee !important;
+    color: var(--sg-icon-periwinkle) !important;
 }
 
 .fa-linkedin,
 .fa-linkedin-in {
-    color: #c3ebfa !important;
+    color: var(--sg-icon-ice) !important;
 }
 
 .fa-x-twitter {
-    color: #e4e4e4 !important;
+    color: var(--sg-icon-gray) !important;
 }
 
 .fa-youtube {
-    color: #fd8ba0 !important;
+    color: var(--sg-icon-coral) !important;
 }
 
 .fa-arrows-rotate {
-    color: #c5ee93 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-compact-disc {
-    color: #c5ee93 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-arrow-right-to-bracket {
@@ -2518,76 +2464,76 @@ a[href$=".mp4"]::after {
 }
 
 .fa-arrow-right-arrow-left {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-arrow-pointer {
-    color: #d5bfff;
+    color: var(--sg-icon-purple);
 }
 
 .fa-asterisk {
-    color: #face00;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-bars-progress {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-star-half-stroke {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-bell {
-    color: #29e1cb !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .fa-bell-concierge {
-    color: #dec69a !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-life-ring {
-    color: #dec69a !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-bolt {
-    color: #face00 !important;
+    color: var(--sg-icon-yellow) !important;
 }
 
 .fa-brain {
-    color: #fdb8ae !important;
+    color: var(--sg-icon-rose) !important;
 }
 
 .fa-broom {
-    color: #face00 !important;
+    color: var(--sg-icon-yellow) !important;
 }
 
 .fa-bug,
 .fa-code-branch {
-    color: #fbbaa7;
+    color: var(--sg-icon-rose);
 }
 
 .fa-building {
-    color: #b7f5bd !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-binoculars {
-    color: #7de8d0 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .fa-bullhorn {
-    color: #96abee !important;
+    color: var(--sg-icon-periwinkle) !important;
 }
 
 .fa-calendar {
-    color: #a8f2ff !important;
+    color: var(--sg-icon-cyan) !important;
 }
 
 .fa-certificate {
-    color: #ffbe2e !important;
+    color: var(--sg-icon-amber) !important;
 }
 
 .fa-check-to-slot {
-    color: #ffb4cf !important;
+    color: var(--sg-icon-pink) !important;
 }
 
 .fa-circle-check {
@@ -2595,19 +2541,19 @@ a[href$=".mp4"]::after {
 }
 
 .fa-link-slash {
-    color: #e41d3d !important;
+    color: var(--sg-icon-red) !important;
 }
 
 .fa-circle-nodes {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-circle-notch {
-    color: #e6e6e6 !important;
+    color: var(--sg-icon-gray) !important;
 }
 
 .fa-circle-question {
-    color: #97d4ea;
+    color: var(--sg-icon-ice);
 }
 
 a .fa-circle-question,
@@ -2633,135 +2579,135 @@ td a:hover .fa-circle-info {
 
 .js-sidenav a .fa-circle-question,
 .js-sidenav a:hover .fa-circle-question {
-    color: #97d4ea !important;
+    color: var(--sg-icon-ice) !important;
 }
 
 .js-sidenav a .fa-circle-info,
 .js-sidenav a:hover .fa-circle-info {
-    color: #b8d293 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-triangle-exclamation {
-    color: #f4a0a0;
+    color: var(--sg-icon-rose);
 }
 
 .fa-circle-info {
-    color: #b8d293 !important;
+    color: var(--sg-icon-green) !important;
 }
 
 .fa-note-sticky {
-    color: #ffe29a !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 .fa-code {
-    color: #bbc8f5 !important;
+    color: var(--sg-icon-periwinkle) !important;
 }
 
 .fa-comment {
-    color: #c5c5f3 !important;
+    color: var(--sg-icon-purple) !important;
 }
 
 .fa-crown {
-    color: #ffe396 !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 .fa-dashboard {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-diagram-project {
-    color: #7efbe1 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .fa-envelope {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-envelope-open-text {
-    color: #7efbe1 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .fa-eye {
-    color: #7de8d0;
+    color: var(--sg-icon-teal);
 }
 
 .fa-face-sad-tear {
-    color: #face00;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-dove,
 .fa-face-grin-hearts,
 .fa-face-smile {
-    color: #fffb00;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-file {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-file-lines {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-file-arrow-down {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-file-csv {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-file-code {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-markdown {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-filter {
-    color: #cbc4f2;
+    color: var(--sg-icon-purple);
 }
 
 .fa-flag {
-    color: #f45d79;
+    color: var(--sg-icon-coral);
 }
 
 .fa-gauge {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-gauge-simple {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-gauge-high {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-chart-line {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-sliders {
-    color: #a1d3ff;
+    color: var(--sg-icon-sky);
 }
 
 .fa-gavel {
-    color: #f0c9a0;
+    color: var(--sg-icon-orange);
 }
 
 .fa-gear,
 .fa-gears {
-    color: #a1d3ff;
+    color: var(--sg-icon-sky);
 }
 
 .fa-network-wired {
-    color: #a1d3ff;
+    color: var(--sg-icon-sky);
 }
 
 .fa-graduation-cap {
-    color: #c7efe2;
+    color: var(--sg-icon-mint);
 }
 
 .fa-hand, .fa-hands, .fa-hands-clapping,
@@ -2770,86 +2716,86 @@ td a:hover .fa-circle-info {
 .fa-hand-peace,
 .fa-hand-point-up, .fa-hand-point-down,
 .fa-hand-point-right, .fa-hand-point-left {
-    color: #face00;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-hand-pointer {
-    color: #d5bfff;
+    color: var(--sg-icon-purple);
 }
 
 .fa-heart {
-    color: #ff8d7b;
+    color: var(--sg-icon-coral);
 }
 
 .fa-heart-crack {
-    color: #ff8d7b;
+    color: var(--sg-icon-coral);
 }
 
 .fa-house {
-    color: #f4b2ff;
+    color: var(--sg-icon-pink);
 }
 
 .fa-key {
-    color: #fee685;
+    color: var(--sg-icon-butter);
 }
 
 .fa-laptop {
-    color: #9bd4cf;
+    color: var(--sg-icon-teal);
 }
 
 .fa-landmark {
-    color: #b0d0f0 !important;
+    color: var(--sg-icon-sky) !important;
 }
 
 .fa-lightbulb,
 .fa-message {
-    color: #ffe396 !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 .fa-link {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 .fa-list-check {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-lock {
-    color: #ff8d7b;
+    color: var(--sg-icon-coral);
 }
 
 .fa-magnifying-glass,
 .fa-magnifying-glass-chart {
-    color: #ffe396;
+    color: var(--sg-icon-butter);
 }
 
 .fa-map {
-    color: #fdb8ae;
+    color: var(--sg-icon-rose);
 }
 
 .fa-newspaper {
-    color: #b0d0f0;
+    color: var(--sg-icon-sky);
 }
 
 .fa-paper-plane {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-percent {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-ranking-star {
-    color: #83fcd4;
+    color: var(--sg-icon-mint);
 }
 
 .fa-rectangle-list {
-    color: #f8b9c5;
+    color: var(--sg-icon-rose);
 }
 
 .fa-folder-tree,
 .fa-sitemap {
-    color: #ffbc78 !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-right-from-bracket {
@@ -2857,113 +2803,113 @@ td a:hover .fa-circle-info {
 }
 
 .fa-robot {
-    color: #e7f434 !important;
+    color: var(--sg-icon-lime) !important;
 }
 
 .fa-rocket {
-    color: #d0c3e9;
+    color: var(--sg-icon-purple);
 }
 
 .fa-rss {
-    color: #ffbc78;
+    color: var(--sg-icon-orange);
 }
 
 .fa-satellite-dish {
-    color: #c3ebfa !important;
+    color: var(--sg-icon-ice) !important;
 }
 
 .fa-scale-balanced {
-    color: #e6c74c;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-scroll {
-    color: #fee685 !important;
+    color: var(--sg-icon-butter) !important;
 }
 
 /* Glossary (docs). */
 .fa-spell-check {
-    color: #c3ebfa !important;
+    color: var(--sg-icon-ice) !important;
 }
 
 .fa-seedling {
-    color: #c5ee93;
+    color: var(--sg-icon-green);
 }
 
 .fa-server {
-    color: #fbbaa7;
+    color: var(--sg-icon-rose);
 }
 
 .fa-share-nodes {
-    color: #ffb4cf;
+    color: var(--sg-icon-pink);
 }
 
 .fa-shield-halved {
-    color: #ff8d7b;
+    color: var(--sg-icon-coral);
 }
 
 .fa-spray-can-sparkles {
-    color: #d0b4f5;
+    color: var(--sg-icon-purple);
 }
 
 .fa-square {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-square-check {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-star {
-    color: #e6c74c;
+    color: var(--sg-icon-yellow);
 }
 
 .fa-table {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 .fa-table-columns {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 .fa-database {
-    color: #a8f5d5;
+    color: var(--sg-icon-mint);
 }
 
 .fa-terminal {
-    color: #8fd9c4 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .fa-timeline {
-    color: #ffb4cf;
+    color: var(--sg-icon-pink);
 }
 
 .fa-universal-access {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-arrow-right,
 .fa-arrow-right-long {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 .fa-copy {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 .fa-rotate-left {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 .fa-face-frown {
-    color: #fbbaa7;
+    color: var(--sg-icon-rose);
 }
 
 .fa-print {
-    color: #d0c3e9;
+    color: var(--sg-icon-purple);
 }
 
 .fa-up-right-from-square {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 a .fa-up-right-from-square {
@@ -2971,44 +2917,44 @@ a .fa-up-right-from-square {
 }
 
 .fa-user-astronaut {
-    color: #f8b9c5;
+    color: var(--sg-icon-rose);
 }
 
 .fa-user-group {
-    color: #96abee;
+    color: var(--sg-icon-periwinkle);
 }
 
 .fa-user-shield {
-    color: #f3bf90;
+    color: var(--sg-icon-orange);
 }
 
 .fa-video {
-    color: #e8a0bf !important;
+    color: var(--sg-icon-pink) !important;
 }
 
 .fa-wand-magic-sparkles,
 .fa-wand-sparkles {
-    color: #ffe396;
+    color: var(--sg-icon-butter);
 }
 
 .fa-wave-square {
-    color: #96abee !important;
+    color: var(--sg-icon-periwinkle) !important;
 }
 
 .fa-wind {
-    color: #a8c8e8 !important;
+    color: var(--sg-icon-sky) !important;
 }
 
 .fa-window-maximize {
-    color: #ffcdd5;
+    color: var(--sg-icon-rose);
 }
 
 .fa-building-columns {
-    color: #b0d0f0 !important;
+    color: var(--sg-icon-sky) !important;
 }
 
 .fa-chart-simple {
-    color: #ffbc78 !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-check-circle {
@@ -3016,53 +2962,53 @@ a .fa-up-right-from-square {
 }
 
 .fa-circle-play {
-    color: #7de8d0 !important;
+    color: var(--sg-icon-teal) !important;
 }
 
 .fa-concierge-bell {
-    color: #dec69a !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-photo-film {
-    color: #d5bfff !important;
+    color: var(--sg-icon-purple) !important;
 }
 
 .fa-stop-circle {
-    color: #ffbc78 !important;
+    color: var(--sg-icon-orange) !important;
 }
 
 .fa-calendar-check {
-    color: #a8f2ff;
+    color: var(--sg-icon-cyan);
 }
 
 .fa-city {
-    color: #b7f5bd;
+    color: var(--sg-icon-green);
 }
 
 .fa-clipboard,
 .fa-table-list {
-    color: #7efbe1;
+    color: var(--sg-icon-teal);
 }
 
 .fa-coins,
 .fa-trophy {
-    color: #ffe396;
+    color: var(--sg-icon-butter);
 }
 
 .fa-flag-usa {
-    color: #b0d0f0;
+    color: var(--sg-icon-sky);
 }
 
 .fa-gift {
-    color: #ffb4cf;
+    color: var(--sg-icon-pink);
 }
 
 .fa-pen {
-    color: #d5bfff;
+    color: var(--sg-icon-purple);
 }
 
 .fa-volume-high {
-    color: #c3ebfa;
+    color: var(--sg-icon-ice);
 }
 
 /* Icons inside alerts and warning text take the surrounding color */
@@ -3137,23 +3083,23 @@ svg.fa-brands {
    type selector or combinator isn't enough to beat it, since specificity compares the
    class/attribute tier first regardless of how many type selectors are added. */
 [data-bs-theme=light] .fa-solid.fa-heart {
-    color: #e41d3d !important;
+    color: var(--sg-icon-red) !important;
 }
 
 /* Status color is opt-in through .text-success / .text-warning / .text-danger, except the
    pass icon, which stays green. The light-mode values are darker than the card
    backgrounds so text and icons reach 4.5:1 on white. */
 [data-bs-theme=light] .fa-circle-check:not([class*="text-"]) {
-    color: #4f7a14 !important;
-    fill: #4f7a14 !important;
+    color: var(--sg-success-text) !important;
+    fill: var(--sg-success-text) !important;
 }
 
 [data-bs-theme=light] .text-success {
-    color: #4f7a14 !important;
+    color: var(--sg-success-text) !important;
 }
 
 [data-bs-theme=light] .text-warning {
-    color: #8a6d00 !important;
+    color: var(--sg-warning-text) !important;
 }
 
 /* Opt-out marker for a status icon used decoratively (e.g. a "Risks" card label,
@@ -3182,13 +3128,13 @@ svg.fa-brands {
 
 [data-bs-theme=light] .card.text-bg-danger .fa-solid:not([class*="text-"]),
 [data-bs-theme=light] .card.text-bg-danger a:not(.btn):not(.active) .fa-solid:not([class*="text-"]) {
-    color: #ffffff !important;
-    fill: #ffffff !important;
+    color: var(--bs-text-danger) !important;
+    fill: var(--bs-text-danger) !important;
 }
 
 [data-bs-theme=light] .bg-secondary-subtle {
     color: var(--bs-body-color) !important;
-    background-color: #ffffff !important;
+    background-color: var(--bs-body-bg) !important;
 }
 
 [data-bs-theme=light] .breadcrumb-item .fa-solid:not([class*="text-"]) {
@@ -3199,11 +3145,7 @@ svg.fa-brands {
    value here, unlike red/yellow/green (green now via --bs-success-rgb above) which
    stay consistent through variables rather than a separate override block. */
 [data-bs-theme=light] .text-bg-info {
-    background-color: #58b4ff !important;
-}
-
-[data-bs-theme=light] .text-bg-info.card {
-    border-color: #58b4ff !important;
+    background-color: var(--sg-info-bg) !important;
 }
 
 /* Status card icons — must come last to beat FA light mode overrides */
@@ -3245,22 +3187,8 @@ svg.fa-brands {
 [data-bs-theme=light] .card.text-bg-danger svg,
 [data-bs-theme=light] .card.text-bg-danger a i,
 [data-bs-theme=light] .card.text-bg-danger a svg {
-    color: #ffffff !important;
-    fill: #ffffff !important;
-}
-
-/* text-bg-dark card icons match white text */
-.card.text-bg-dark a,
-.card.text-bg-dark a:link,
-.card.text-bg-dark a:visited,
-.card.text-bg-dark a:hover,
-.card.text-bg-dark a:focus,
-.card.text-bg-dark i,
-.card.text-bg-dark svg,
-.card.text-bg-dark a i,
-.card.text-bg-dark a svg {
-    color: #ffffff !important;
-    fill: #ffffff !important;
+    color: var(--bs-text-danger) !important;
+    fill: var(--bs-text-danger) !important;
 }
 
 /* Question mark help icons inherit text color via href targeting */
@@ -3484,7 +3412,7 @@ th[aria-sort="descending"] .sort-desc {
 
 /* Search no-results icon */
 .fa-signs-post {
-    color: #ffbe2e;
+    color: var(--sg-icon-amber);
 }
 
 /* Lunr search results */
@@ -3721,13 +3649,13 @@ dialog::backdrop { }
    ----------------------------------------------------------------------- */
 
 [data-bs-theme=dark] .text-bg-info {
-  color: #fff !important;
-  background-color: #2672de !important;
+  color: var(--sg-on-info) !important;
+  background-color: var(--sg-info-bg) !important;
 }
 
 input[type="radio"],
 .form-check-input {
-  border-color: #9ca3ab;
+  border-color: var(--sg-control-border);
   border-width: 2px;
 }
 
@@ -3744,7 +3672,7 @@ body[data-bs-theme='dark'] ul.navbar-nav img {
 
 a.cardlink {
   text-decoration: none;
-  color: #fff;
+  color: var(--bs-body-color);
 }
 
 /* Bootstrap dark mode WCAG compliance override */
@@ -3817,25 +3745,12 @@ blockquote .lead {
    Bar = the highlighted/flagged category (bold red); muted = everything
    else (bold green) — not a light/dark pair, a deliberate red/green
    semantic contrast, so pick colors per report accordingly.
-   Defined on :root, not .report-chart: report-charts-init.js reads these
+   --report-chart-bar and --report-chart-muted live in the theme blocks at the
+   top of this file, on :root, not .report-chart: report-charts-init.js reads these
    via getComputedStyle(document.documentElement), which only sees custom
    properties set on an ancestor of <html> — scoping them to .report-chart
    itself made them invisible to the script, which silently fell back to
    its own hardcoded old blue/gray defaults instead. */
-:root {
-  --report-chart-bar: #d6362a;
-  --report-chart-muted: #1e8a4c;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --report-chart-bar: #ff6b5b;
-    --report-chart-muted: #4fd17a;
-  }
-}
-[data-bs-theme="dark"] {
-  --report-chart-bar: #ff6b5b;
-  --report-chart-muted: #4fd17a;
-}
 .report-chart {
   margin: 2rem 0;
 }
