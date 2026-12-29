@@ -1,17 +1,16 @@
-<div class="d-none js-on-this-page js-on-this-page-desktop">
-  <p class="border-bottom pb-3">On this page</p>
+<nav class="d-none js-on-this-page js-on-this-page-desktop" aria-label="On this page">
+  <p>On this page</p>
   <ul class="nav flex-column">
   </ul>
-</div>
+</nav>
 <script>
   const headings = document.querySelectorAll('#post h2:not(.accordion-header), #post h3:not(.accordion-header)');
   if (headings.length > 0) {
     document.querySelectorAll('.js-on-this-page ul').forEach(function (tocContainer) {
       headings.forEach(function (heading) {
         const li = document.createElement('li');
-        li.className = 'mb-2 small';
         if (heading.tagName === 'H3') {
-          li.classList.add('ms-3');
+          li.dataset.level = '3';
         }
         const a = document.createElement('a');
         a.href = '#' + heading.id;
@@ -35,9 +34,13 @@
     const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        tocLinks.forEach(function (link) { link.classList.remove('active'); });
+        tocLinks.forEach(function (link) {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
+        });
         document.querySelectorAll('.js-on-this-page a[href="#' + entry.target.id + '"]').forEach(function (link) {
           link.classList.add('active');
+          link.setAttribute('aria-current', 'location');
         });
       });
     }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
