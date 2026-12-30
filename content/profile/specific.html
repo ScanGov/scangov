@@ -33,6 +33,16 @@ eleventyComputed:
     {% set headingPrefix = domainSlug %}
     {% include "page-heading.html" %}
   </div>
+  <div class="d-none" id="heading-tasklist">
+    {% set pageHeading = "Tasklist" %}
+    {% set headingPrefix = domainSlug %}
+    {% include "page-heading.html" %}
+  </div>
+  <div class="d-none" id="heading-compare">
+    {% set pageHeading = "Compare" %}
+    {% set headingPrefix = domainSlug %}
+    {% include "page-heading.html" %}
+  </div>
   {% for card in cards %}
     {% set scorekey = card.toLowerCase() %}
     <div class="d-none" id="heading-{{ scorekey }}">
@@ -51,11 +61,12 @@ eleventyComputed:
   </div>
   <div class="d-none" id="details-pages">
     <ul class="nav nav-tabs filter small mb-0">
-      <li class="nav-item"><a class="nav-link js-filter-trigger active mx-1" href="#all" data-topic-key="all">
-        <i class="fa-solid fa-circle-notch" aria-hidden="true"></i> All</a></li>
+      {#- Buttons, not links: they filter the table on this page and go nowhere. #}
+      <li class="nav-item"><button type="button" class="nav-link js-filter-trigger active mx-1" data-topic-key="all" aria-pressed="true">
+        <i class="fa-solid fa-circle-notch" aria-hidden="true"></i> All</button></li>
       {% for t in profileLinks.topics %}
-      <li class="nav-item"><a class="nav-link js-filter-trigger mx-1" href="#{{ t.key }}" data-topic-key="{{ t.key }}">
-        <i class="fa-solid fa-{{ t.icon }} me-2" aria-hidden="true" title="{{ t.title }}"></i>{{ t.title }}</a></li>
+      <li class="nav-item"><button type="button" class="nav-link js-filter-trigger mx-1" data-topic-key="{{ t.key }}" aria-pressed="false">
+        <i class="fa-solid fa-{{ t.icon }} me-2" aria-hidden="true"></i>{{ t.title }}</button></li>
       {% endfor %}
     </ul>
     {% for t in profileLinks.topics %}
@@ -81,7 +92,7 @@ eleventyComputed:
         </thead>
         <tbody>
           <tr>
-            <td id="pages-issues"></td>
+            <td id="pages-issues" data-href="/profile/{{ domain.urlkey | slugify }}/details/?attr=tasklist"></td>
             <td><a href="/profile/{{ domain.urlkey | slugify }}/overall/">{{ domain.title or domain.urlkey }}</a><br>
               <span class="small text-body-secondary font-monospace">/</span></td>
           </tr>
@@ -89,6 +100,114 @@ eleventyComputed:
       </table>
     </div>
     <script src="/js/pages-view.js" defer></script>
+  </div>
+  {% set allIssues = domain | domainIssues(topics.keys) %}
+  {# Tasklist, like my.scangov.com's: every failing standard, with a tab per indicator. #}
+  <div class="d-none" id="details-tasklist">
+    {% if domain.status != 200 %}
+    <p>This site was not scanned, so there are no tasks to list. <a href="/profile/{{ domain.urlkey | slugify }}/details/?attr=status">See why</a>.</p>
+    {% else %}
+    <ul class="nav nav-tabs filter small mb-0">
+      {#- Buttons, not links: they filter the table on this page and go nowhere. #}
+      <li class="nav-item"><button type="button" class="nav-link js-task-tab active mx-1" data-topic-key="all" aria-pressed="true">
+        <i class="fa-solid fa-circle-notch" aria-hidden="true"></i> All</button></li>
+      {% for t in profileLinks.topics %}
+      <li class="nav-item"><button type="button" class="nav-link js-task-tab mx-1" data-topic-key="{{ t.key }}" aria-pressed="false">
+        <i class="fa-solid fa-{{ t.icon }} me-2" aria-hidden="true"></i>{{ t.title }}</button></li>
+      {% endfor %}
+    </ul>
+    <div class="d-none mt-3" data-task-empty="all">{% set msgKey = "issues.all.empty" %}{% set msgVars = {} %}{% include "message.html" %}</div>
+    {% for t in profileLinks.topics %}
+    <div class="d-none mt-3" data-task-empty="{{ t.key }}">{% set msgKey = "issues.list.empty" %}{% set msgVars = { topic: t.title | lower } %}{% include "message.html" %}</div>
+    {% endfor %}
+    {% set msgKey = "" %}{% set msgVars = {} %}
+    <div class="table-responsive" id="tasklist-table-wrap">
+      <table class="table" id="tasklist-table">
+        <caption class="visually-hidden">Tasklist of issues</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="text-nowrap" style="width:5rem">Pages</th>
+            <th scope="col">Issue</th>
+            <th scope="col">Indicator</th>
+            <th scope="col" class="text-nowrap d-none" data-task-wcag>{% abbr "WCAG" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for issue in allIssues %}
+          {% set topicInfo = audits[issue.topic] %}
+          <tr data-topic="{{ issue.topic }}">
+            <td><a href="/profile/{{ domain.urlkey | slugify }}/details/?attr=pages#{{ issue.topic }}:{{ issue.attribute }}">{% if issue.sitewide %}Sitewide{% else %}1<span class="visually-hidden"> page</span>{% endif %}<span class="visually-hidden">: {{ issue.name }}</span></a></td>
+            <td>
+              {{ issue.name }}
+              {% set infoHref = "https://standards.scangov.org/" + issue.key %}
+              {% set infoLabel = issue.name %}
+              {% set infoDescription = issue.description %}
+              {% include "info-icon.html" %}<br>
+              <span class="small text-body-secondary font-monospace">{{ issue.description }}</span>
+            </td>
+            <td><a href="/profile/{{ domain.urlkey | slugify }}/details/?attr={{ issue.topic }}">{{ topicInfo.displayName if topicInfo else issue.topic }}</a></td>
+            {% set wcagInfo = issue.wcag | directWcag %}
+            {% set wcagCellClass = "d-none" %}
+            {% include "wcag-cell.html" %}
+            {% set wcagCellClass = "" %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <script src="/js/tasklist-view.js" defer></script>
+    {% endif %}
+  </div>
+  {# Compare: this site, fixed, beside up to 3 more. The shared compare script (ScanGov/components). #}
+  <div class="d-none" id="details-compare">
+    <p>Compare <code>{{ domain.urlkey }}</code> with up to 3 other websites.</p>
+    <div class="d-print-none">
+      {% set toolFormId = "compare-form" %}
+      {% set toolFieldLabel = "Compare with" %}
+      {% set toolPlaceholder = "example.gov" %}
+      {% set toolFieldHint = "Add up to 3 websites." %}
+      {% set toolButtonLabel = "Compare" %}
+      {% set toolFormExtra %}
+        <div class="col-12">
+          <div class="d-flex flex-column align-items-start gap-2">
+            <div id="site-list" class="d-flex flex-column gap-2 w-100"></div>
+            <button type="button" id="add-site" class="btn btn-outline-primary btn-sm" aria-describedby="site-help" disabled>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add website
+            </button>
+          </div>
+          <datalist id="compare-sites"></datalist>
+        </div>
+      {% endset %}
+      {% include "tool-form.html" %}
+    </div>
+    <div id="compare-results" class="mt-4 d-none" data-source="/data/compare.json" data-profiles="/profile/" data-fixed-site="{{ domain.urlkey }}">
+      <h2 id="compare-heading" tabindex="-1">Scores</h2>
+      <div id="compare-actions"></div>
+      <div id="compare-table-wrap" class="table-responsive" role="region" aria-labelledby="compare-heading" tabindex="0"></div>
+    </div>
+    {#- The action bar is cloned in once there is a table. The page header already has
+        actions.html, so the menu ids get a prefix and the bar shares its status region. -#}
+    <template id="compare-actions-template">
+      {% set actionsContentId = "#compare-table" %}
+      {% set actionsFileName = "scangov-compare" %}
+      {% set actionsCopy = ["text", "md"] %}
+      {% set actionsDownload = ["csv", "json", "md"] %}
+      {% set actionsWrapperClass = "d-print-none" %}
+      {% set actionsIdPrefix = "compare-" %}
+      {% set actionsSharedStatus = true %}
+      {% include "action-buttons.html" %}
+    </template>
+    {% set compareTopics = [] %}
+    {% for key in topics.keys %}{% set ignored = compareTopics.push({ key: key, name: audits[key].displayName, url: "/" + key + "/", icon: audits[key].icon }) %}{% endfor %}
+    <script type="application/json" id="compare-topics">{{ compareTopics | dump | safe }}</script>
+    {% set compareStatuses = [] %}
+    {% for code, def in statusDefinitions %}{% if def.code != 200 %}{% set ignored = compareStatuses.push({ code: def.code, label: def.label, text: def.statusDescription | replace("fully scan", "scan") | replace("your site", "this site") }) %}{% endif %}{% endfor %}
+    <script type="application/json" id="compare-statuses">{{ compareStatuses | dump | safe }}</script>
+    {#- A plain link to the scangov.com tool, the address the summary linked to before. #}
+    <p class="mt-4">Compare any websites with the <a href="https://scangov.com/tools/compare/?sites={{ domain.urlkey | urlencode }}">ScanGov compare tool</a>.</p>
+    <script src="/js/messages.js" defer></script>
+    <script src="/js/field-errors.js" defer></script>
+    <script type="module" src="/js/compare.js"></script>
   </div>
   {% for card in cards %}
     {% set scorekey = card.toLowerCase() %}
@@ -106,11 +225,11 @@ eleventyComputed:
               {% include "info-icon.html" %}
             </div>
             <div class="card-body">
-              <p class="display-1" id="grade-{{ scorekey }}">
+              <div class="display-1" id="grade-{{ scorekey }}">
                 {% if (domain.status != 200) or (domain.scores[scorekey] | length === 0) %}-
                 {% else %}
                   {{ domain.scores[scorekey].score | gradify }}{% endif %}
-              </p>
+              </div>
             </div>
           </div>
         </div>
@@ -124,7 +243,7 @@ eleventyComputed:
               {% include "info-icon.html" %}
             </div>
             <div class="card-body text-center">
-              <p class="display-1">
+              <div class="display-1">
                 <span id="percent-{{ scorekey }}">
                   {% if domain.status != 200 %}-{% else %}
                     {% if (domain.scores[scorekey] | length === 0) %}N/A
@@ -132,7 +251,7 @@ eleventyComputed:
                       {{ domain.scores[scorekey].score }}%{% endif %}
                   {% endif %}
                 </span>
-              </p>
+              </div>
             </div>
             <div class="card-footer" id="amount-{{ scorekey }}">
               {% if (domain.status != 200) or (domain.scores[scorekey] | length === 0) %}-
@@ -154,7 +273,7 @@ eleventyComputed:
               {% include "info-icon.html" %}
             </div>
             <div class="card-body text-center">
-              <p class="display-1">{% if noWcag %}-{% else %}{{ wcag.failing }}{% endif %}</p>
+              <div class="display-1">{% if noWcag %}-{% else %}{{ wcag.failing }}{% endif %}</div>
             </div>
             <div class="card-footer">
               {% if noWcag %}-{% else %}Out of {{ wcag.tested }} automated Web Content Accessibility Guidelines (WCAG) Level A and AA checks on the homepage. Automated checks can't find every issue.{% endif %}
@@ -163,76 +282,61 @@ eleventyComputed:
         </div>
         {% endif %}
       </div>
+      {# Issues, like my.scangov.com's indicator page: the failing standards only. #}
+      {% set showWcag = scorekey == "accessibility" %}
+      {% set topicIssues = domain | domainIssues(topics.keys, scorekey) %}
       <div class="row">
         <div class="col-12">
-          <h2 class="my-3">Standards</h2>
-            {% set showWcag = scorekey == "accessibility" %}
-            {% include "profile_table.html" %}
+          <h2 class="h3" id="issues-{{ scorekey }}">Issues</h2>
+          {% if domain.status != 200 %}
+          <p>This site was not scanned, so there are no issues to list. <a href="/profile/{{ domain.urlkey | slugify }}/details/?attr=status">See why</a>.</p>
+          {% elif domain.scores[scorekey] | length === 0 %}
+          <p>This site has no {{ card | lower }} score, so there are no issues to list.</p>
+          {% elif topicIssues.length == 0 %}
+          {% set msgKey = "issues.list.empty" %}{% set msgVars = { topic: card | lower } %}{% include "message.html" %}{% set msgKey = "" %}{% set msgVars = {} %}
+          {% else %}
+          <div class="table-responsive">
+            <table class="table" data-sortable>
+              <caption class="visually-hidden">Standards for {{ card }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="text-nowrap" style="width:5rem">Pages {% include "sort-icons.html" %}</th>
+                  <th scope="col" class="text-nowrap" data-sort-default>Issues {% include "sort-icons.html" %}</th>
+                  {% if showWcag %}<th scope="col" class="text-nowrap">{% abbr "WCAG" %} {% include "sort-icons.html" %}</th>{% endif %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for issue in topicIssues %}
+                <tr>
+                  <td data-sort="{{ 0 if issue.sitewide else 1 }}"><a href="/profile/{{ domain.urlkey | slugify }}/details/?attr=pages#{{ scorekey }}:{{ issue.attribute }}">{% if issue.sitewide %}Sitewide{% else %}1<span class="visually-hidden"> page</span>{% endif %}<span class="visually-hidden">: {{ issue.name }}</span></a></td>
+                  <td data-sort="{{ issue.name }}">
+                    {{ issue.name }}
+                    {% set infoHref = "https://standards.scangov.org/" + issue.key %}
+                    {% set infoLabel = issue.name %}
+                    {% set infoDescription = issue.description %}
+                    {% include "info-icon.html" %}<br>
+                    <span class="small text-body-secondary font-monospace">{{ issue.description }}</span>
+                  </td>
+                  {% if showWcag %}
+                  {% set wcagInfo = issue.wcag | directWcag %}
+                  {% include "wcag-cell.html" %}
+                  {% endif %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endif %}
         </div>
       </div>
       {% set pulseSeries = scorekey %}
       {% include "pulse-section.html" %}
       {% set msgKey = "" %}{% set msgVars = {} %}
-      {% set catInfo = audits[scorekey] %}
-      {% if catInfo %}
-      <div class="alert alert-info mt-4" role="note">
-        <i class="fa-solid fa-{{ catInfo.icon }} fa-2x d-block mb-3" aria-hidden="true"></i>
-        <h2>About {{ catInfo.displayName | lower }}</h2>
-        <p class="pb-3 mb-3 border-bottom">{{ catInfo.description }}</p>
-        <h3>Why it's important</h3>
-        <p>{{ catInfo.why }}</p>
-        <h3>Risks</h3>
-        <ul>
-          <li>{{ catInfo.risk }}</li>
-        </ul>
-        <h3>Guidance</h3>
-        <p>What we use to grade {{ catInfo.displayName | lower }}:</p>
-        <ul>
-          {% for item in scorekey | getCategoryGuidance %}
-          <li><a href="https://standards.scangov.org{{ item.url }}">{{ item.displayName }}</a></li>
-          {% endfor %}
-        </ul>
-        <h3>Grades/scores</h3>
-        <ul>
-          <li><a href="{{ site.url }}/rankings/{{ scorekey }}/">{{ catInfo.displayName }} grades/scores on Project ScanGov</a></li>
-        </ul>
-        <h3>ScanGov</h3>
-        <ul>
-          <li><a href="https://scangov.com{{ catInfo.scangovUrl }}">How ScanGov supports {{ catInfo.displayName | lower }}</a></li>
-        </ul>
-      </div>
-      {% endif %}
     </div>
   </div>
 {% endfor %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {% for card in topics.names %}
-    {% set sk = card | lower %}
-    {% set ci = audits[sk] %}
-    {
-      "@type": "Question",
-      "name": "Why is {{ sk }} important for your website?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": {{ ci.why | dump | safe }}
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are the risks of poor {{ sk }} on your website?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": {{ ("If not implemented correctly: " + ci.risk) | dump | safe }}
-      }
-    }{% if not loop.last %},{% endif %}
-    {% endfor %}
-  ]
-}
-</script>
+  {% include "upgrade-cta.html" %}
+</div>
 <script>
   // generating these all during build was ballooning the file count too much so doing minimal show/hide here
   (function () {

@@ -162,10 +162,10 @@ export function possessive(name) {
   return /[^aiosu]s$/i.test(name) ? `${name}'` : `${name}'s`;
 }
 
-// "Santa Cruz County's website, santacruzcountyca.gov, gets a B, with a score
+// "Santa Cruz County's homepage, santacruzcountyca.gov, gets a B, with a score
 // of 81 out of 100", or "example.gov gets a B, ..." when there is no org name.
 // The lead sentence in parts, so the page can link the domain:
-// orgPrefix ("Santa Cruz County's website, " or ""), key, and rest
+// orgPrefix ("Santa Cruz County's homepage, " or ""), key, and rest
 // ("gets a B, with a score of 81 out of 100"). rest starts with a comma
 // when there is an org name, closing the phrase around the domain.
 export function leadParts(domain, stateNames = {}) {
@@ -174,7 +174,7 @@ export function leadParts(domain, stateNames = {}) {
   const hasOrg = !!org && org.toLowerCase() !== key.toLowerCase();
   const grade = gradeThis(domain.overallScore);
   return {
-    orgPrefix: hasOrg ? `${possessive(org)} website, ` : '',
+    orgPrefix: hasOrg ? `${possessive(org)} homepage, ` : '',
     key,
     rest: `${hasOrg ? ',' : ''} gets ${grade === 'A' || grade === 'F' ? 'an' : 'a'} ${grade}, with a score of ${domain.overallScore} out of 100`,
   };

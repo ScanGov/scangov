@@ -8,7 +8,8 @@
     {% if domain | hasScoreTrend %}
     {% scoreTrend domain, pulseSeries %}
     {% else %}
-    {% set msgKey = "scan.data.empty" %}{% set msgVars = { section: "pulse data" } %}{% include "message.html" %}
+    {#- No "Scan your site again" link: scangov.org visitors can't start a scan. #}
+    {% set msgKey = "scan.data.empty" %}{% set msgVars = { section: "pulse data" } %}{% set msgAction = { label: "" } %}{% include "message.html" %}{% set msgAction = undefined %}
     {% endif %}
   </div>
 </div>
