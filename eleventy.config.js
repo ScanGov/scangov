@@ -25,6 +25,7 @@ import { humanizeLabel, slugify as chartSlugify } from './scripts/charts/format.
 import { domainScoreHistory } from './scripts/score-history.js';
 import { renderScoreTrend } from './scripts/charts/score-trend.js';
 import { shortName, byShortName } from './scripts/standard-name.js';
+import { domainIssues } from './scripts/domain-issues.js';
 import { ordinal } from './scripts/counties.js';
 import { gradeSentence, groupsSentence, indicatorPatternSentence, topFailureSentence, scoreSummary, topFailure, countNoun, singularNoun } from './scripts/narrative.js';
 import { readdirSync, statSync } from 'fs';
@@ -236,6 +237,8 @@ export default async function(eleventyConfig) {
     // mapping for the WCAG column (scripts/wcag.js).
     eleventyConfig.addFilter('wcagSummary', (results) => wcagSummary(results, attributeIndex.get('accessibility')))
     eleventyConfig.addFilter('directWcag', (wcag) => directWcag(wcag))
+    // A domain's failing standards (scripts/domain-issues.js), all or one indicator.
+    eleventyConfig.addFilter('domainIssues', (domain, topicKeys, topic) => domainIssues(domain, topicKeys, attributeIndex, topic))
 
     eleventyConfig.addFilter('getCategoryGuidance', (scorekey) => {
         const seen = new Set()

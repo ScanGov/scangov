@@ -1,0 +1,18 @@
+{#
+  The upgrade box at the end of every domain page (dashboard, Pulse, Changelog
+  and each details view). scangov.org scans the homepage only; this says so and
+  points to ScanGov plans. Built like the closing card on the scangov.com
+  homepage. Needs `domain`; not shown on organization pages.
+#}
+{% if domain and not orgPage %}
+<section class="card p-4 p-md-5 text-center mt-5 mb-5 d-print-none" aria-labelledby="upgrade-heading">
+  <h2 id="upgrade-heading" class="mb-3">Scan more <code>{{ domain.urlkey }}</code> pages</h2>
+  <p>This is a scan of the homepage only. ScanGov scans every page of your site, tracks changes and gives your team a tasklist.</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <a href="https://scangov.com/plans/" class="btn btn-primary">
+      <i class="fa-solid fa-rocket" aria-hidden="true"></i>Get started</a>
+    <a href="https://scangov.com/demo/" class="btn btn-outline-primary">
+      <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Schedule demo</a>
+  </div>
+</section>
+{% endif %}

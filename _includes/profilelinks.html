@@ -3,8 +3,10 @@
   reads profilelinks.json in the ScanGov/data repo. my.scangov.com builds its
   left nav from the same file. Edit the list there, not here.
 #}
-{# Counts for the badges `my` shows. scangov.org scans the homepage only, so Pages is 1. #}
+{# Counts for the badges `my` shows. scangov.org scans the homepage only, so Pages is 1.
+   Tasks is the failing standards (scripts/domain-issues.js); none for a site that was not scanned. #}
 {% set linkCounts = { "pages": 1 } %}
+{% if domain and domain.status == 200 and not orgPage %}{% set linkCounts = { "pages": 1, "tasks": (domain | domainIssues(topics.keys)).length } %}{% endif %}
 {% set linkSite = "scangov-org" if orgPage else "scangov" %}
 {% set linkSlug = org.name | slugify if orgPage else domainSlug | slugify %}
 <div class="col-12 col-sm-12 col-md-2 col-lg-2 col-xl-2">

@@ -1,12 +1,19 @@
 {#- Generated summary for a profile overview page. `summary` is computed in
     content/profile/profile.11tydata.js (text from scripts/profile-summary.js);
-    absent when the homepage could not be scanned. The last line is a div so the
-    box needs no margin class to end flush. -#}
+    absent when the homepage could not be scanned. An accordion headed "The big
+    picture", open by default (its text is in the page, so search engines read it),
+    like _includes/summary-note.html on the report pages. The last line is a div so
+    the body needs no margin class to end flush. -#}
 {% if summary %}
-{# A data summary, not a message: a callout (messages skill), so it uses the info color with role="note". #}
-<div class="alert alert-info mt-3 mb-4" role="note" id="profile-summary">
+<div class="accordion mt-3 mb-4" id="profile-summary">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="the-big-picture">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#the-big-picture-body" aria-expanded="true" aria-controls="the-big-picture-body"><i class="fa-solid fa-maximize me-2" aria-hidden="true"></i>The big picture</button>
+    </h2>
+    <div id="the-big-picture-body" class="accordion-collapse collapse show" aria-labelledby="the-big-picture">
+      <div class="accordion-body">
   {%- set lp = summary.leadParts %}
-  <p><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> {{ lp.orgPrefix | escape }}<a href="{{ lp.url }}">{{ lp.key | escape }}</a>{{ lp.rest | escape }}.{% if summary.compare %} {{ summary.compare | escape }}{% endif %}</p>
+  <p>{{ lp.orgPrefix | escape }}<a href="{{ lp.url }}">{{ lp.key | escape }}</a>{{ lp.rest | escape }}.{% if summary.compare %} {{ summary.compare | escape }}{% endif %}</p>
   {#- Topics joined as "a, b, and c" (or "a and b"), each linked to its standards page. #}
   <p>{{ summary.checkedIntro | escape }}
     {%- for t in summary.topicLinks %}
@@ -30,8 +37,11 @@
     <a href="{{ siteContext.hubUrl }}">See how it ranks against other {{ siteContext.categoryLabel }} websites</a>.
     {%- endif %}
     {%- endif %}
-    {#- The compare tool on scangov.com, starting with this site. #}
-    <a href="https://scangov.com/tools/compare/?sites={{ domain.urlkey | urlencode }}">Compare it with other websites</a>.
+    {#- This domain's Compare view; it links on to the scangov.com compare tool. #}
+    <a href="/profile/{{ domain.urlkey | slugify }}/details/?attr=compare">Compare it with other websites</a>.
+  </div>
+      </div>
+    </div>
   </div>
 </div>
 {% elif domain.status %}

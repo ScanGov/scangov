@@ -1,0 +1,44 @@
+{#
+Shared form for single-field tools (good bot scan, readability scan).
+Set these before including:
+  toolFormId       form id (the tool's script binds to it)
+  toolFieldLabel   label text, e.g. "Domain" or "Page URL"
+  toolPlaceholder  input placeholder
+  toolButtonLabel  submit button text
+Optional, for tools whose main field is not a site:
+  toolFieldName    input name and id (default "site")
+  toolFieldHint    a hint under the field, tied to it with aria-describedby (WCAG 3.3.5)
+  toolFormAction   form action, for tools that submit to another page
+  toolFormExtra    extra fields, each in a col-* div, rendered between the input and the button
+                   (capture with {% set toolFormExtra %}...{% endset %})
+The submit button is always id="submitbutton", followed by a Reset button (id="resetbutton").
+#}
+<form id="{{ toolFormId }}"{% if toolFormAction %} action="{{ toolFormAction }}"{% endif %}>
+  <div class="row g-3">
+  <div class="col-12">
+    <label for="{{ toolFieldName or 'site' }}" class="form-label">{{ toolFieldLabel }}
+      <i class="fa-solid fa-asterisk" aria-hidden="true"></i>
+    </label>
+    <input
+      type="text"
+      class="form-control form-control-lg"
+      name="{{ toolFieldName or 'site' }}"
+      id="{{ toolFieldName or 'site' }}"
+      placeholder="{{ toolPlaceholder }}"{% if toolFieldHint %}
+      aria-describedby="{{ toolFieldName or 'site' }}-help"{% endif %}
+      required>
+    {% if toolFieldHint %}<div id="{{ toolFieldName or 'site' }}-help" class="form-text">{{ toolFieldHint }}</div>{% endif %}
+  </div>
+  {% if toolFormExtra %}{{ toolFormExtra | safe }}{% endif %}
+  <div class="col-12 d-flex flex-wrap gap-2">
+    <button
+      type="submit"
+      class="btn btn-primary"
+      id="submitbutton">{{ toolButtonLabel }}</button>
+    <button
+      type="reset"
+      class="btn btn-outline-primary"
+      id="resetbutton"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
+  </div>
+  </div>
+</form>

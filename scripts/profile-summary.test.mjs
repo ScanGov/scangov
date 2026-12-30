@@ -59,10 +59,10 @@ test('possessive', () => {
 });
 
 test('leadSentence names the org, or falls back to the domain', () => {
-  assert.equal(leadSentence(site(), stateNames), "Santa Cruz County's website, santacruzcountyca.gov, gets a B, with a score of 81 out of 100");
+  assert.equal(leadSentence(site(), stateNames), "Santa Cruz County's homepage, santacruzcountyca.gov, gets a B, with a score of 81 out of 100");
   assert.equal(leadSentence(site({ name: '' }), stateNames), 'santacruzcountyca.gov gets a B, with a score of 81 out of 100');
-  assert.equal(leadSentence(site({ overallScore: 95 }), stateNames), "Santa Cruz County's website, santacruzcountyca.gov, gets an A, with a score of 95 out of 100");
-  assert.equal(leadSentence(site({ overallScore: 40 }), stateNames), "Santa Cruz County's website, santacruzcountyca.gov, gets an F, with a score of 40 out of 100");
+  assert.equal(leadSentence(site({ overallScore: 95 }), stateNames), "Santa Cruz County's homepage, santacruzcountyca.gov, gets an A, with a score of 95 out of 100");
+  assert.equal(leadSentence(site({ overallScore: 40 }), stateNames), "Santa Cruz County's homepage, santacruzcountyca.gov, gets an F, with a score of 40 out of 100");
 });
 
 test('failingStandards sorts by impact, then topic order, names each by its short name, and carries descriptions', () => {
@@ -75,7 +75,7 @@ test('failingStandards sorts by impact, then topic order, names each by its shor
 
 test('summarizeProfile builds the summary text', () => {
   const s = summarizeProfile(site(), audits, { all: 81, counties: 76 }, 'counties', stateNames);
-  assert.equal(s.lead, "Santa Cruz County's website, santacruzcountyca.gov, gets a B, with a score of 81 out of 100.");
+  assert.equal(s.lead, "Santa Cruz County's homepage, santacruzcountyca.gov, gets a B, with a score of 81 out of 100.");
   assert.equal(s.compare, 'That is higher than the typical county website (76) and the same as the typical site on Project ScanGov (81).');
   assert.equal(s.checked, 'We checked its homepage on October 28, 2026. It passes 3 of 6 standards for botability and security.');
   assert.equal(s.failing.length, 3);
@@ -110,6 +110,6 @@ test('summarizeProfile edge cases', () => {
 test('overview meta description matches the first summary sentence', () => {
   assert.equal(
     describeProfile(site(), 'overview', audits, stateNames),
-    "Santa Cruz County's website, santacruzcountyca.gov, gets a B, with a score of 81 out of 100 on Project ScanGov. Homepage scanned October 28, 2026.",
+    "Santa Cruz County's homepage, santacruzcountyca.gov, gets a B, with a score of 81 out of 100 on Project ScanGov. Homepage scanned October 28, 2026.",
   );
 });
