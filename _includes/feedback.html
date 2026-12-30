@@ -22,7 +22,7 @@
     feedbackButton.setAttribute('tabindex', visible ? '0' : '-1');
   }
 
-  const hiddenPaths = ['/plans/', '/demo/', '/demo-confirm/', '/contact/'];
+  const hiddenPaths = ['/plans/', '/demo/', '/contact/'];
   if (window.location.hostname !== 'my.scangov.com' && !hiddenPaths.includes(window.location.pathname)) {
     let ticking = false;
     window.addEventListener('scroll', function() {
