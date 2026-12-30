@@ -546,6 +546,11 @@ main :is(p, li, dd, blockquote, figcaption):not(table *) {
     max-width: 80ch;
 }
 
+/* In centered text, a capped paragraph sits in the middle, not at the left. */
+main .text-center p:not(table *) {
+    margin-inline: auto;
+}
+
 strong {
     font-family: var(--bs-font-bold);
 }
@@ -2672,6 +2677,14 @@ td a:hover .fa-circle-info {
 
 .fa-note-sticky {
     color: var(--sg-icon-butter);
+}
+
+.fa-maximize {
+    color: var(--sg-icon-sky);
+}
+
+.fa-code-compare {
+    color: var(--sg-icon-sky);
 }
 
 .fa-code {

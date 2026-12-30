@@ -259,6 +259,10 @@ Email
 <span><svg class="fa-solid fa-file" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-file" xlink:href="/assets/fa-sprite.svg#fas-fa-file"></use></svg> <small>Pages</small></span>
 <span class="badge border bg-secondary-subtle border-secondary-subtle">1</span>
 </a>
+<a href="/profile/tm-edu/details/?attr=tasklist" class="list-group-item list-group-item-action">
+<svg class="fa-solid fa-square-check" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-square-check" xlink:href="/assets/fa-sprite.svg#fas-fa-square-check"></use></svg>
+<small>Tasklist</small>
+</a>
 <a href="/profile/tm-edu/details/?attr=accessibility" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between">
 <span><svg class="fa-solid fa-universal-access" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-universal-access" xlink:href="/assets/fa-sprite.svg#fas-fa-universal-access"></use></svg> <small>Accessibility</small></span>
 </a>
@@ -281,6 +285,10 @@ Email
 <a href="/profile/tm-edu/pulse/" class="list-group-item list-group-item-action">
 <svg class="fa-solid fa-wave-square" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-wave-square" xlink:href="/assets/fa-sprite.svg#fas-fa-wave-square"></use></svg>
 <small>Pulse</small>
+</a>
+<a href="/profile/tm-edu/details/?attr=compare" class="list-group-item list-group-item-action">
+<svg class="fa-solid fa-code-compare" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-code-compare" xlink:href="/assets/fa-sprite.svg#fas-fa-code-compare"></use></svg>
+<small>Compare</small>
 </a>
 <a href="/profile/tm-edu/changelog/" class="list-group-item list-group-item-action">
 <svg class="fa-solid fa-timeline" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-timeline" xlink:href="/assets/fa-sprite.svg#fas-fa-timeline"></use></svg>
@@ -318,6 +326,19 @@ Email
 <div id="overall-section">
 <div class="row g-3">
 <div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
+<div class="card card-grade text-bg-secondary" id="tasks-card">
+<div class="card-header">
+Tasks
+<a href="https://docs.scangov.org/tasklist/" class="icon-link" style="position: relative; z-index: 2;" aria-label="More about Tasks" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="How to use the ScanGov tasklist to prioritize fixes. <a href=&quot;https://docs.scangov.org/tasklist/&quot;>Learn more</a>">
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg>
+</a>
+</div>
+<a href="/profile/tm-edu/details/?attr=tasklist" class="card-body text-decoration-none stretched-link" style="position: relative;">
+<div class="display-1" id="tasks-count">-</div>
+</a>
+</div>
+</div>
+<div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 <div class="card card-grade text-bg-danger" id="overall-card" score="">
 <div class="card-header">
 Overall
@@ -326,7 +347,7 @@ Overall
 </a>
 </div>
 <a href="/profile/tm-edu/details/?attr=status" class="card-body text-decoration-none stretched-link" style="position: relative;">
-<p class="display-1" id="overall-grade">-</p>
+<div class="display-1" id="overall-grade">-</div>
 </a>
 <div class="card-footer">Scan skipped</div>
 </div>
@@ -340,8 +361,8 @@ Accessibility
 </a>
 </div>
 <a href="/profile/tm-edu/details/?attr=accessibility" class="card-body text-decoration-none stretched-link" style="position: relative;">
-<p class="display-1" id="accessibility-grade">
--</p>
+<div class="display-1" id="accessibility-grade">
+-</div>
 </a>
 </div>
 </div>
@@ -354,8 +375,8 @@ Botability
 </a>
 </div>
 <a href="/profile/tm-edu/details/?attr=botability" class="card-body text-decoration-none stretched-link" style="position: relative;">
-<p class="display-1" id="botability-grade">
--</p>
+<div class="display-1" id="botability-grade">
+-</div>
 </a>
 </div>
 </div>
@@ -368,8 +389,8 @@ Security
 </a>
 </div>
 <a href="/profile/tm-edu/details/?attr=security" class="card-body text-decoration-none stretched-link" style="position: relative;">
-<p class="display-1" id="security-grade">
--</p>
+<div class="display-1" id="security-grade">
+-</div>
 </a>
 </div>
 </div>
@@ -382,8 +403,8 @@ Usability
 </a>
 </div>
 <a href="/profile/tm-edu/details/?attr=usability" class="card-body text-decoration-none stretched-link" style="position: relative;">
-<p class="display-1" id="usability-grade">
--</p>
+<div class="display-1" id="usability-grade">
+-</div>
 </a>
 </div>
 </div>
@@ -396,8 +417,8 @@ Readability
 </a>
 </div>
 <a href="/profile/tm-edu/details/?attr=readability" class="card-body text-decoration-none stretched-link" style="position: relative;">
-<p class="display-1" id="readability-grade">
--</p>
+<div class="display-1" id="readability-grade">
+-</div>
 </a>
 </div>
 </div>
@@ -408,10 +429,20 @@ Readability
 <div class="col-12">
 <h2 class="h3 mb-2" id="pulse">Pulse</h2>
 <div class="alert alert-info" data-message="scan.data.empty">
-<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg> No pulse data yet. <a href="/profile/{slug}/scans" class="alert-link">Scan your site again</a>.
+<svg class="fa-solid fa-circle-info" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-circle-info" xlink:href="/assets/fa-sprite.svg#fas-fa-circle-info"></use></svg> No pulse data yet.
 </div>
 </div>
 </div>
+<section class="card p-4 p-md-5 text-center mt-5 mb-5 d-print-none" aria-labelledby="upgrade-heading">
+<h2 id="upgrade-heading" class="mb-3">Scan more <code>tm.edu</code> pages</h2>
+<p>This is a scan of the homepage only. ScanGov scans every page of your site, tracks changes and gives your team a tasklist.</p>
+<div class="d-flex flex-wrap justify-content-center gap-2">
+<a href="https://scangov.com/plans/" class="btn btn-primary">
+<svg class="fa-solid fa-rocket" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-rocket" xlink:href="/assets/fa-sprite.svg#fas-fa-rocket"></use></svg>Get started</a>
+<a href="https://scangov.com/demo/" class="btn btn-outline-primary">
+<svg class="fa-solid fa-calendar-check" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar-check" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar-check"></use></svg>Schedule demo</a>
+</div>
+</section>
 </div>
 </div>
 </div>

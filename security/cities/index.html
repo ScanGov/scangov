@@ -272,8 +272,13 @@ Education</a>
 <li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
 <li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 5, 2026</li>
 </ul>
-<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
-<h2 id="the-big-picture">The big picture</h2>
+<div class="accordion mt-3 mb-4">
+<div class="accordion-item">
+<h2 class="accordion-header" id="the-big-picture">
+<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#the-big-picture-body" aria-expanded="true" aria-controls="the-big-picture-body"><svg class="fa-solid fa-maximize me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-maximize"></use></svg>The big picture</button>
+</h2>
+<div id="the-big-picture-body" class="accordion-collapse collapse show" aria-labelledby="the-big-picture">
+<div class="accordion-body">
 <p>City sites on Project ScanGov get a B on average for security, with a score of 89 out of 100.</p>
 <p>We checked 212 homepages for <a href="https://standards.scangov.org/security/">security</a>. 36% earn an A.</p>
 <p>Most common failures:</p>
@@ -284,6 +289,9 @@ Education</a>
 </ul>
 <div>
 <a href="/rankings/cities/security/">Find out how each city site ranks for security</a>.
+</div>
+</div>
+</div>
 </div>
 </div>
 <div class="sg-charts-large">
@@ -589,7 +597,7 @@ Security:
 <li><a href="https://standards.scangov.org/csp">Content security policy</a>: The site has a policy that limits what external content can load on its pages.</li>
 <li><a href="https://standards.scangov.org/xcontenttypeoptions">File type protection</a>: The site tells browsers not to guess the type of files it serves.</li>
 <li><a href="https://standards.scangov.org/dotgov">Government domain</a>: The site uses a government-issued domain (.gov, .edu, or .mil).</li>
-<li><a href="https://standards.scangov.org/https">HTTPS</a>: The site uses HTTPS to encrypt data between the server and users.</li>
+<li><a href="https://standards.scangov.org/https">HTTPS</a>: The page and all resources it loads use HTTPS to encrypt data in transit.</li>
 <li><a href="https://standards.scangov.org/paste-preventing-inputs">Pasting allowed</a>: The page lets users paste content into form fields.</li>
 <li><a href="https://standards.scangov.org/securitytxt">security.txt</a>: The site has a security.txt file so researchers know how to report issues.</li>
 <li><a href="https://standards.scangov.org/hsts">Strict HTTPS</a>: The site forces an encrypted HTTPS connection for all users.</li>

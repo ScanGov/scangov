@@ -263,8 +263,13 @@ Education</a>
 <li><svg class="fa-solid fa-calendar" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-calendar" xlink:href="/assets/fa-sprite.svg#fas-fa-calendar"></use></svg> Results published: <time datetime="2026-11-08">November 8, 2026</time></li>
 <li><svg class="fa-solid fa-bars-progress" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-bars-progress" xlink:href="/assets/fa-sprite.svg#fas-fa-bars-progress"></use></svg> Sites scanned: September 30 to November 8, 2026</li>
 </ul>
-<div class="alert alert-info mt-3 mb-4" role="note" aria-labelledby="the-big-picture">
-<h2 id="the-big-picture">The big picture</h2>
+<div class="accordion mt-3 mb-4">
+<div class="accordion-item">
+<h2 class="accordion-header" id="the-big-picture">
+<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#the-big-picture-body" aria-expanded="true" aria-controls="the-big-picture-body"><svg class="fa-solid fa-maximize me-2" aria-hidden="true"><use href="/assets/fa-sprite.svg#fas-fa-maximize" xlink:href="/assets/fa-sprite.svg#fas-fa-maximize"></use></svg>The big picture</button>
+</h2>
+<div id="the-big-picture-body" class="accordion-collapse collapse show" aria-labelledby="the-big-picture">
+<div class="accordion-body">
 <p>4% of education sites fail the robots.txt checks.</p>
 <p>Of the 2,629 scanned education sites we tested, 95 (4%) have a robots.txt problem.
 Another 191 (7%) have no robots.txt file at all. No check fails for that, so they count as passing here.
@@ -272,6 +277,9 @@ Another 191 (7%) have no robots.txt file at all. No check fails for that, so the
 <p>A robots.txt file tells search engines and AI agents which parts of a site they may crawl and where to find the sitemap. When a site has one, it has to follow the format and not block the whole site. A site fails if it fails any of these checks: <a href="https://standards.scangov.org/valid">Robots valid</a>and <a href="https://standards.scangov.org/allowed">Robots allowed</a>.</p>
 <div>
 <a href="/rankings/edu/botability/">Find out how each education site ranks for botability</a>.
+</div>
+</div>
+</div>
 </div>
 </div>
 <div class="sg-charts-large">
