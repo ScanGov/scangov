@@ -36,6 +36,7 @@
   {% if statusDef.type == "inaccessible" %}
   <h3>ScanGovBot</h3>
   <p>Our scanner identifies itself as ScanGovBot. If your site uses a firewall or bot protection, allow it through: <a href="https://scangov.com/bot" class="font-monospace">https://scangov.com/bot</a></p>
+  {% if statusSite %}<p>Check what ScanGovBot gets back from this site with the <a href="https://scangov.com/tools/good-bot-scan/#{{ statusSite | urlencode }}">good bot scan</a>.</p>{% endif %}
   {% endif %}
 {% endset %}
 {% include "scan-state.html" %}
